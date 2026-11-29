@@ -10,15 +10,15 @@
 }
 
 .site-header {
-  background: var(--color-ink);
-  color: #fff;
+  border-top: 0.35rem solid var(--color-rule);
+  border-bottom: 1px solid var(--color-border);
 }
 
 .header-inner {
   width: min(100% - 2rem, 72rem);
   margin: 0 auto;
   display: flex;
-  min-height: 4.25rem;
+  min-height: 4.5rem;
   padding-block: 0.5rem;
   flex-wrap: wrap;
   justify-content: space-between;
@@ -30,10 +30,9 @@
   display: inline-flex;
   align-items: center;
   gap: 0.7rem;
-  font-size: 1.075rem;
-  font-weight: 750;
+  font: 700 clamp(1.25rem, 3vw, 1.9rem) / 1 var(--font-editorial);
   text-decoration: none;
-  color: #fff;
+  color: var(--color-text);
 }
 
 .wordmark-icon {
@@ -41,9 +40,15 @@
   width: 2rem;
   height: 2rem;
   place-items: center;
-  border-radius: 0.5rem;
-  background: var(--color-accent);
-  color: #092631;
+  border: 1px solid var(--color-link);
+  color: var(--color-link);
+  font: 700 1.25rem/1 var(--font-editorial);
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
 }
 
 nav a {
@@ -51,21 +56,21 @@ nav a {
   min-height: 2.75rem;
   align-items: center;
   padding: 0 0.9rem;
-  border-radius: 0.5rem;
   text-decoration: none;
-  color: #eaf3f3;
+  color: var(--color-text);
   font-weight: 600;
 }
 
 nav a.active {
-  background: #365a66;
+  box-shadow: inset 0 -2px var(--color-link);
+  color: var(--color-link);
 }
 
 .main-content {
   width: min(100% - 2rem, 72rem);
   margin: 0 auto;
   flex: 1;
-  padding: clamp(1.5rem, 5vw, 4rem) 0;
+  padding: clamp(1.1rem, 3vw, 2.4rem) 0 3rem;
 }
 
 .site-footer {

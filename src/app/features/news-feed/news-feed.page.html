@@ -1,11 +1,9 @@
 <section aria-labelledby="feed-title">
   <div class="intro">
-    <p class="eyebrow">Perspective-aware news</p>
     <h1 id="feed-title">Latest news</h1>
-    <p class="lede">
-      Follow the sources you choose. A media perspective describes who covered a
-      story, not necessarily where that story happened.
-    </p>
+    <a class="outlook-link" routerLink="/digests/rossiya-24"
+      >Rossiya 24 outlook →</a
+    >
   </div>
 
   @if (state(); as feed) { @switch (feed.kind) { @case ('loading') {
@@ -47,9 +45,6 @@
       Next
     </button>
   </nav>
-  <p class="catalog-scope">
-    Filters and sorting apply to the complete indexed archive.
-  </p>
   @if (paging.coverage_status === 'unknown') {
   <p role="status" class="catalog-scope">
     Collection coverage has not been verified for this revision.

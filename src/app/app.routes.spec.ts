@@ -8,6 +8,24 @@ import { NewsFeedPage } from "./features/news-feed/news-feed.page";
 import { routes } from "./app.routes";
 
 describe("App routing", () => {
+  it("opens the Rossiya 24 outlook as its own reporting sample", async () => {
+    TestBed.configureTestingModule({ providers: [provideRouter(routes)] });
+    const harness = await RouterTestingHarness.create();
+
+    await harness.navigateByUrl("/digests/rossiya-24");
+
+    const outlook = harness.routeNativeElement;
+    expect(outlook?.querySelector("h1")?.textContent).toBe(
+      "Russian state-aligned outlook",
+    );
+    expect(outlook?.textContent).toContain(
+      "ten episode titles and publisher descriptions",
+    );
+    expect(
+      outlook?.querySelector("time[datetime='2026-11-29T07:30:47Z']"),
+    ).not.toBeNull();
+  });
+
   it("restores combined filters from a deep-link URL and updates on navigation", async () => {
     const common = {
       source_name: "Example publisher",

@@ -7,7 +7,7 @@ import {
   signal,
 } from "@angular/core";
 import { takeUntilDestroyed, toSignal } from "@angular/core/rxjs-interop";
-import { ActivatedRoute, Router } from "@angular/router";
+import { ActivatedRoute, Router, RouterLink } from "@angular/router";
 import { distinctUntilChanged, map, Subscription } from "rxjs";
 import { DiscoveryItem, NewsItem } from "../../core/models/news";
 import { NEWS_READ_REPOSITORY } from "../../core/data-access/news-read-repository";
@@ -40,7 +40,7 @@ type FeedState =
 
 @Component({
   selector: "app-news-feed",
-  imports: [NewsCard, NewsFiltersPanel],
+  imports: [NewsCard, NewsFiltersPanel, RouterLink],
   host: {
     "(window:focus)": "refreshOnReturn()",
     "(window:online)": "refreshOnReturn()",
