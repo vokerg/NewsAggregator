@@ -65,3 +65,43 @@ citations and preserves other digests. It makes no model requests. Review
 the resulting `data/public/digests.json` diff and commit it through the
 normal Pages release workflow. The existing reader shows the reviewed
 synthesis, sources, provenance and body coverage.
+
+## Run on GitHub Actions
+
+The **Luna news digest** workflow is manually dispatched. It reads the
+committed catalog, freezes one day and perspective, and defaults to a plan
+with zero model requests. For a paid run, select `main` and enable `live`.
+The job uses the `OPENAI_API_KEY` Actions secret and rejects estimates above
+$0.02. The optional `verify` input adds one request within that ceiling.
+[GitHub Actions secrets](https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-secrets).
+
+The public repository stores the reviewer's public RSA certificate in the
+`DIGEST_REVIEW_CERTIFICATE` Actions variable. Keep the corresponding
+private key with the reviewer. A setup example using OpenSSL 3 or later:
+
+```sh
+mkdir -m 700 -p .local/luna-actions-review
+openssl req -x509 -newkey rsa:3072 -nodes -days 365 \
+  -subj '/CN=NewsAggregator digest review' \
+  -keyout .local/luna-actions-review/key.pem \
+  -out .local/luna-actions-review/certificate.pem
+gh variable set DIGEST_REVIEW_CERTIFICATE < .local/luna-actions-review/certificate.pem
+```
+
+The runner encrypts the draft, frozen input IDs, usage journal, and any
+verification findings before uploading the seven-day review artifact. A
+failed run with a journal also uploads the encrypted journal and any completed
+draft. Use the matching private key to decrypt a run into an ignored directory.
+
+```sh
+gh run download RUN_ID --name luna-review --dir .local/luna-actions-RUN_ID
+openssl cms -decrypt -binary -inform DER \
+  -in .local/luna-actions-RUN_ID/luna-review.cms \
+  -inkey .local/luna-actions-review/key.pem \
+  -out .local/luna-actions-RUN_ID/luna-review.tar.gz
+tar -xzf .local/luna-actions-RUN_ID/luna-review.tar.gz -C .local/luna-actions-RUN_ID
+```
+
+Review the extracted `luna-run/draft.json`, then use the approval command
+above. The runner has read-only repository permissions. Publication uses the
+reviewed digest commit and regular Pages release.
