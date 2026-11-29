@@ -44,11 +44,7 @@ export const routes: Routes = [
   },
   {
     path: "digests/rossiya-24",
-    title: "Russian state-aligned outlook | NewsAggregator",
-    loadComponent: () =>
-      import("./features/rossiya-outlook/rossiya-outlook.page").then(
-        (module) => module.RossiyaOutlookPage,
-      ),
+    redirectTo: "/news?view=ru-state-propaganda",
   },
   { path: "**", redirectTo: "news" },
 ];

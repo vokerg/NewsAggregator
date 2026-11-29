@@ -1,9 +1,6 @@
 <section aria-labelledby="feed-title">
   <div class="intro">
     <h1 id="feed-title">Latest news</h1>
-    <a class="outlook-link" routerLink="/digests/rossiya-24"
-      >Rossiya 24 outlook →</a
-    >
   </div>
 
   @if (state(); as feed) { @switch (feed.kind) { @case ('loading') {
@@ -24,7 +21,9 @@
     [options]="options()"
     (filtersChanged)="updateFilters($event)"
   />
-  @if (feed.pageInfo; as paging) {
+  @if (showStateOutlook()) {
+  <app-state-propaganda-outlook />
+  } @if (feed.pageInfo; as paging) { @if (paging.total_pages > 0) {
   <nav aria-label="Catalog pages" class="catalog-pages">
     <button
       type="button"
@@ -45,7 +44,7 @@
       Next
     </button>
   </nav>
-  @if (paging.coverage_status === 'unknown') {
+  } @if (paging.coverage_status === 'unknown') {
   <p role="status" class="catalog-scope">
     Collection coverage has not been verified for this revision.
   </p>
@@ -64,19 +63,23 @@
       collected automatically by this website.
     </p>
   </div>
-  } @else {
+  } @else { @if (!showStateOutlook() || count() > 0) {
   <p class="result-count" role="status" aria-live="polite">
     {{ count() }} {{ count() === 1 ? 'article' : 'articles' }} on this page of
     {{ feed.pageInfo?.total_matching ?? feed.items.length }} matching
   </p>
-  @if (filters().from && filters().to && filters().from > filters().to) {
+  } @if (filters().from && filters().to && filters().from > filters().to) {
   <p role="alert">The From date is later than the To date.</p>
-  } @if (visibleItems().length === 0) {
+  } @if (visibleItems().length === 0) { @if (showStateOutlook()) {
+  <p class="catalog-scope" role="status">
+    No matching article records in the public catalog for this perspective.
+  </p>
+  } @else {
   <div class="status-panel" role="status">
     <h2>No matching articles</h2>
     <p>Try changing or clearing the selected filters.</p>
   </div>
-  } @else {
+  } } @else {
   <ul class="card-grid" aria-label="News articles">
     @for (item of visibleItems(); track item.id) {
     <li><app-news-card [item]="item" /></li>

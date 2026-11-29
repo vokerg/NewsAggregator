@@ -8,21 +8,53 @@ import { NewsFeedPage } from "./features/news-feed/news-feed.page";
 import { routes } from "./app.routes";
 
 describe("App routing", () => {
-  it("opens the Rossiya 24 outlook as its own reporting sample", async () => {
-    TestBed.configureTestingModule({ providers: [provideRouter(routes)] });
+  it("shows the state propaganda outlook through View from and redirects its old link", async () => {
+    TestBed.configureTestingModule({
+      providers: [
+        provideRouter(routes),
+        {
+          provide: NEWS_READ_REPOSITORY,
+          useValue: {
+            loadCatalog: () =>
+              of({ schema_version: 1, revision: "test", items: [] }),
+          },
+        },
+      ],
+    });
     const harness = await RouterTestingHarness.create();
 
-    await harness.navigateByUrl("/digests/rossiya-24");
+    await harness.navigateByUrl("/news", NewsFeedPage);
+    const view =
+      harness.routeNativeElement?.querySelector<HTMLSelectElement>(
+        "#filter-view",
+      );
+    expect(
+      Array.from(view?.options ?? []).map((option) =>
+        option.textContent?.trim(),
+      ),
+    ).toContain("RU state propaganda");
+    expect(
+      harness.routeNativeElement?.querySelector("#outlook-title"),
+    ).toBeNull();
 
+    await harness.navigateByUrl("/digests/rossiya-24", NewsFeedPage);
+    expect(TestBed.inject(Router).url).toBe("/news?view=ru-state-propaganda");
     const outlook = harness.routeNativeElement;
-    expect(outlook?.querySelector("h1")?.textContent).toBe(
-      "Russian state-aligned outlook",
+    expect(outlook?.querySelector("#outlook-title")?.textContent).toBe(
+      "RU state propaganda outlook",
     );
     expect(outlook?.textContent).toContain(
       "ten episode titles and publisher descriptions",
     );
     expect(
-      outlook?.querySelector("time[datetime='2026-11-29T07:30:47Z']"),
+      outlook
+        ?.querySelector<HTMLSelectElement>("#filter-view")
+        ?.selectedOptions[0]?.textContent?.trim(),
+    ).toBe("RU state propaganda");
+
+    await harness.navigateByUrl("/news?view=ru-state-media", NewsFeedPage);
+    expect(
+      harness.routeNativeElement?.querySelector("#outlook-title"),
     ).not.toBeNull();
   });
 
