@@ -163,7 +163,9 @@ The producer and browser schema validators agreed on revision
 320, 375, 768, 1024 and 1440 CSS pixels verified pagination, perspective
 and source filters, keyboard skip focus, detail deep-link reload, original
 links, coverage and body availability, schema-error recovery, and cached
-offline reload. On the same service-worker-controlled session, refreshing
+offline reload. A direct reload with combined VIEW FROM and ABOUT filters
+exposed a mismatch between rendered selections and filtered results. The fix
+sets the selection as each option renders, with a regression test. On the same service-worker-controlled session, refreshing
 a prior 161-item capture picked up the new 140-item revision. The Pages
 workflow checks the live manifest revision after deployment. Updates use
 reviewed commits to the public archive and status paths.

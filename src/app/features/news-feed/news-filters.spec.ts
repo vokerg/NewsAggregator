@@ -48,4 +48,32 @@ describe("NewsFiltersPanel", () => {
     expect(emitted).toHaveBeenLastCalledWith(DEFAULT_FEED_FILTERS);
     subscription.unsubscribe();
   });
+
+  it("shows URL-selected facets when their options first render", () => {
+    TestBed.configureTestingModule({ imports: [NewsFiltersPanel] });
+    const fixture = TestBed.createComponent(NewsFiltersPanel);
+    const filters = {
+      ...DEFAULT_FEED_FILTERS,
+      view: "dk-media",
+      about: "UA",
+    };
+    fixture.componentRef.setInput("filters", filters);
+    fixture.componentRef.setInput("options", buildFilterOptions([], filters));
+    fixture.detectChanges();
+
+    const element = fixture.nativeElement as HTMLElement;
+    const view = element.querySelector<HTMLSelectElement>("#filter-view");
+    const about = element.querySelector<HTMLSelectElement>("#filter-about");
+    expect(view?.value).toBe("dk-media");
+    expect(about?.value).toBe("UA");
+
+    fixture.componentRef.setInput("filters", DEFAULT_FEED_FILTERS);
+    fixture.componentRef.setInput(
+      "options",
+      buildFilterOptions([], DEFAULT_FEED_FILTERS),
+    );
+    fixture.detectChanges();
+    expect(view?.value).toBe("");
+    expect(about?.value).toBe("");
+  });
 });
