@@ -105,3 +105,21 @@ tar -xzf .local/luna-actions-RUN_ID/luna-review.tar.gz -C .local/luna-actions-RU
 Review the extracted `luna-run/draft.json`, then use the approval command
 above. The runner has read-only repository permissions. Publication uses the
 reviewed digest commit and regular Pages release.
+
+### First GitHub-hosted digest
+
+On 2026-11-29 the runner completed selection, synthesis, and verification
+for the 2026-11-28 Danish perspective. It used the same 39 frozen input IDs
+and effective timestamps as the earlier two-pass local run. The runner
+fetched usable excerpts for all eight shortlisted articles. The third pass
+returned no findings and added $0.0006651 at standard rates. The total
+estimate from 12,771 input tokens and 1,470 output tokens was $0.0020121.
+[Actions run](https://github.com/vokerg/NewsAggregator/actions/runs/46295693751).
+
+Editorial review matched all eight publisher excerpt hashes to excerpts
+retrieved through the collector. The published wording and order were
+edited, with the eight citations preserved. TV 2 supplied 26 of the 39
+frozen inputs and six of the eight citations. DR supplied the other two
+citations. The newer Danish digest revises the earlier manual 38-item
+freeze with one later-observed article that was eligible for the same
+closed window. The original freeze remains in the repository history.
