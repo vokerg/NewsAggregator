@@ -186,3 +186,12 @@ fallback, retry stability, and invalid evidence. Angular tests exercise
 day/perspective routes, the missing and empty states, partial coverage,
 original links, and a rejected citation. Topic labels organize attributed
 publisher headlines. No model was called or evaluated in this experiment.
+
+## 2026-11-29 — Rossiya 24 state-aligned outlook
+
+A Rossiya 24-only run of the standard live collector started at 07:30:47 UTC.
+It captured 10 dated Факты listings, all with publisher descriptions, with
+zero skips or source errors. The sample covers uploads from 11 to 26 November.
+The matched item IDs agreed with the previous 07:01:46 UTC run. The reader's
+outlook is an original, attributed analysis of this specific sample. The
+publisher's descriptions and video remain outside the public dataset.

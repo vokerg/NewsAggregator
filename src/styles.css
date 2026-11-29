@@ -9,14 +9,16 @@
     "Segoe UI",
     sans-serif;
   font-synthesis: none;
-  --color-ink: #123545;
-  --color-accent: #94ebd4;
-  --color-text: #172d38;
-  --color-muted: #4d616c;
-  --color-border: #cfdbdd;
-  --color-surface: #fff;
-  --color-background: #f5f8f7;
-  --color-link: #126386;
+  --font-editorial: Iowan Old Style, New York, Georgia, serif;
+  --color-rule: #362e28;
+  --color-control: #9e8e7e;
+  --color-accent: #ecdfd1;
+  --color-text: #252320;
+  --color-muted: #5f5750;
+  --color-border: #c9beb1;
+  --color-surface: #fffdf8;
+  --color-background: #f7f3ec;
+  --color-link: #8d302d;
   background: var(--color-background);
   color: var(--color-text);
 }
@@ -36,12 +38,17 @@ a {
   text-underline-offset: 0.17em;
 }
 
+h1,
+h2 {
+  font-family: var(--font-editorial);
+}
+
 a:hover {
   text-decoration-thickness: 0.13em;
 }
 
-:where(a, button):focus-visible {
-  outline: 3px solid #d76c15;
+:where(a, button, input, select, summary):focus-visible {
+  outline: 3px solid var(--color-link);
   outline-offset: 3px;
 }
 
@@ -62,8 +69,8 @@ p {
   top: -8rem;
   left: 1rem;
   padding: 0.7rem 1rem;
-  background: #fff;
-  color: #082b3a;
+  background: #fffdf8;
+  color: #252320;
   font-weight: 700;
 }
 
@@ -74,12 +81,14 @@ p {
 @media (prefers-color-scheme: dark) {
   :root {
     color-scheme: dark;
-    --color-text: #eff6f8;
-    --color-muted: #bacbd3;
-    --color-border: #42616b;
-    --color-background: #0c2029;
-    --color-surface: #17343e;
-    --color-link: #94ebd4;
+    --color-text: #f0e8dd;
+    --color-muted: #c6b9ab;
+    --color-border: #665c51;
+    --color-background: #211f1c;
+    --color-surface: #292520;
+    --color-link: #ffb7a8;
+    --color-rule: #bcae9d;
+    --color-control: #958576;
   }
 }
 

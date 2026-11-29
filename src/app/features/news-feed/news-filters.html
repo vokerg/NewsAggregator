@@ -1,9 +1,6 @@
 <section class="filter-panel" aria-labelledby="filter-title">
   <div class="filter-heading">
-    <div>
-      <h2 id="filter-title">Explore the catalog</h2>
-      <p>Filters combine; unknown classifications are kept separate.</p>
-    </div>
+    <h2 id="filter-title">Filters</h2>
     <button type="button" class="clear-button" (click)="clear()">
       Clear filters
     </button>
@@ -65,7 +62,7 @@
     </div>
   </div>
   <p class="filter-hint">
-    Date range uses the publication date if present, otherwise the first-seen
-    date. Both are interpreted in UTC. VIEW FROM does not imply ABOUT.
+    Dates use publication time, or first observation when publication is
+    unknown.
   </p>
 </section>

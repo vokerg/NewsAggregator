@@ -26,10 +26,10 @@ export class NewsFiltersPanel {
     readonly key: FacetKey;
     readonly title: string;
   }[] = [
-    { key: "view", title: "VIEW FROM (media perspective)" },
-    { key: "about", title: "ABOUT (event country)" },
+    { key: "view", title: "VIEW FROM" },
+    { key: "about", title: "ABOUT" },
     { key: "source", title: "Source" },
-    { key: "language", title: "Article language" },
+    { key: "language", title: "Language" },
     { key: "publisher", title: "Publisher country" },
     { key: "tag", title: "Topic tag" },
     { key: "editorial", title: "Editorial label" },
