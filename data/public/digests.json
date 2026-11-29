@@ -1,0 +1,419 @@
+{
+  "schema_version": 1,
+  "digests": [
+    {
+      "day": "2026-11-28",
+      "perspective_id": "dk-media",
+      "timezone": "Europe/Copenhagen",
+      "window_start": "2026-11-27T23:00:00Z",
+      "window_end": "2026-11-28T23:00:00Z",
+      "frozen_at": "2026-11-29T07:18:13Z",
+      "input_revision": "data-d511115479bb691e7970801b",
+      "coverage_status": "partial",
+      "inputs": [
+        {
+          "id": "dr-nyheder-22efceecab3be6215bf3ab65",
+          "timestamp": "2026-11-28T17:54:47Z"
+        },
+        {
+          "id": "dr-nyheder-2cfb8682e48d6bc4dc07838d",
+          "timestamp": "2026-11-28T20:57:41Z"
+        },
+        {
+          "id": "dr-nyheder-3679dfe1c25c6429ea3e7cf8",
+          "timestamp": "2026-11-28T16:20:38Z"
+        },
+        {
+          "id": "dr-nyheder-5daebee56aff1282d6ab36ec",
+          "timestamp": "2026-11-28T19:54:01Z"
+        },
+        {
+          "id": "dr-nyheder-6bb97662c2fc5589d459650d",
+          "timestamp": "2026-11-28T02:35:39Z"
+        },
+        {
+          "id": "dr-nyheder-7cae4ef2745d051cc628a9fe",
+          "timestamp": "2026-11-28T16:50:14Z"
+        },
+        {
+          "id": "dr-nyheder-895a160a5103813a5b118c3e",
+          "timestamp": "2026-11-28T19:23:38Z"
+        },
+        {
+          "id": "dr-nyheder-a8cf446d3e15a992c5278f53",
+          "timestamp": "2026-11-28T13:55:49Z"
+        },
+        {
+          "id": "dr-nyheder-ab16c568725c2ceec734cf0d",
+          "timestamp": "2026-11-28T04:11:16Z"
+        },
+        {
+          "id": "dr-nyheder-b5320f574af94f4ff5f70e12",
+          "timestamp": "2026-11-28T10:55:59Z"
+        },
+        {
+          "id": "dr-nyheder-d069e83911f430eb65b3ac7e",
+          "timestamp": "2026-11-28T13:22:21Z"
+        },
+        {
+          "id": "dr-nyheder-dc9dc2ac5bf0c1f1ba381627",
+          "timestamp": "2026-11-28T09:57:29Z"
+        },
+        {
+          "id": "dr-nyheder-e395b01a705205773a807350",
+          "timestamp": "2026-11-28T16:54:25Z"
+        },
+        {
+          "id": "tv2-nyheder-12971cddcdaa76fd2dab1655",
+          "timestamp": "2026-11-28T12:29:39Z"
+        },
+        {
+          "id": "tv2-nyheder-17a991c78a1f4fb3e8c3f6de",
+          "timestamp": "2026-11-28T12:19:54Z"
+        },
+        {
+          "id": "tv2-nyheder-1cbf52fbf2675800050522c8",
+          "timestamp": "2026-11-28T09:06:04Z"
+        },
+        {
+          "id": "tv2-nyheder-2a7c2c55209fc7ad97eebc80",
+          "timestamp": "2026-11-28T08:01:29Z"
+        },
+        {
+          "id": "tv2-nyheder-4b4cf2c3df6e8ae922a5bf53",
+          "timestamp": "2026-11-28T10:32:18Z"
+        },
+        {
+          "id": "tv2-nyheder-5652387906b00fd862309412",
+          "timestamp": "2026-11-28T12:05:32Z"
+        },
+        {
+          "id": "tv2-nyheder-5cfa4689b5cf604f332a0f9f",
+          "timestamp": "2026-11-28T08:13:30Z"
+        },
+        {
+          "id": "tv2-nyheder-63f60b011e50b9f57e3b010e",
+          "timestamp": "2026-11-28T18:54:35Z"
+        },
+        {
+          "id": "tv2-nyheder-6b818fe9c65eda34b461d954",
+          "timestamp": "2026-11-28T20:40:29Z"
+        },
+        {
+          "id": "tv2-nyheder-70b292152c7e1909e448971b",
+          "timestamp": "2026-11-28T16:34:22Z"
+        },
+        {
+          "id": "tv2-nyheder-74327e4ab2ec822edaf7aab1",
+          "timestamp": "2026-11-28T08:33:45Z"
+        },
+        {
+          "id": "tv2-nyheder-80868aac890b65e9524393bd",
+          "timestamp": "2026-11-28T12:12:50Z"
+        },
+        {
+          "id": "tv2-nyheder-8213eaccab0254048d887419",
+          "timestamp": "2026-11-28T09:35:47Z"
+        },
+        {
+          "id": "tv2-nyheder-8706ef39b77cbb6eb7578105",
+          "timestamp": "2026-11-28T10:58:34Z"
+        },
+        {
+          "id": "tv2-nyheder-8960787482a1f5f36c53f57d",
+          "timestamp": "2026-11-28T13:38:27Z"
+        },
+        {
+          "id": "tv2-nyheder-a807498c57e23192a75f36e6",
+          "timestamp": "2026-11-28T11:18:26Z"
+        },
+        {
+          "id": "tv2-nyheder-a8638f066fd28b04f3deebeb",
+          "timestamp": "2026-11-28T04:45:19Z"
+        },
+        {
+          "id": "tv2-nyheder-ab9f92b528f85c0270bbf507",
+          "timestamp": "2026-11-28T10:05:59Z"
+        },
+        {
+          "id": "tv2-nyheder-b83d3ba4e4abd7b61bd7c30c",
+          "timestamp": "2026-11-28T11:51:17Z"
+        },
+        {
+          "id": "tv2-nyheder-c997d74c5f0bac54a00e0d80",
+          "timestamp": "2026-11-28T07:05:57Z"
+        },
+        {
+          "id": "tv2-nyheder-d2ebce23b747d7eddfbf2de1",
+          "timestamp": "2026-11-28T12:33:23Z"
+        },
+        {
+          "id": "tv2-nyheder-dace418a4e83c3ee5cfdcadc",
+          "timestamp": "2026-11-28T09:38:44Z"
+        },
+        {
+          "id": "tv2-nyheder-f0b336d8315249bc2002add7",
+          "timestamp": "2026-11-28T17:31:39Z"
+        },
+        {
+          "id": "tv2-nyheder-f4f803e5f24b2ab3346bc5fe",
+          "timestamp": "2026-11-28T10:42:13Z"
+        },
+        {
+          "id": "tv2-nyheder-f7374eddfe53fe99f1f4d008",
+          "timestamp": "2026-11-28T13:26:12Z"
+        }
+      ],
+      "groups": [
+        {
+          "label": "Data breaches at utilities and telecom providers",
+          "item_ids": [
+            "dr-nyheder-dc9dc2ac5bf0c1f1ba381627",
+            "tv2-nyheder-8213eaccab0254048d887419",
+            "tv2-nyheder-63f60b011e50b9f57e3b010e"
+          ]
+        },
+        {
+          "label": "Household emergency preparedness",
+          "item_ids": [
+            "dr-nyheder-d069e83911f430eb65b3ac7e"
+          ]
+        },
+        {
+          "label": "Sport and fan safety",
+          "item_ids": [
+            "dr-nyheder-5daebee56aff1282d6ab36ec",
+            "dr-nyheder-6bb97662c2fc5589d459650d"
+          ]
+        }
+      ]
+    },
+    {
+      "day": "2026-11-28",
+      "perspective_id": "md-media",
+      "timezone": "Europe/Copenhagen",
+      "window_start": "2026-11-27T23:00:00Z",
+      "window_end": "2026-11-28T23:00:00Z",
+      "frozen_at": "2026-11-29T07:18:13Z",
+      "input_revision": "data-d511115479bb691e7970801b",
+      "coverage_status": "partial",
+      "inputs": [
+        {
+          "id": "newsmaker-ro-1bc16e8f65c142209f34de4a",
+          "timestamp": "2026-11-28T16:00:39Z"
+        },
+        {
+          "id": "newsmaker-ro-4a3c02289fcc3608e8336470",
+          "timestamp": "2026-11-28T14:20:32Z"
+        },
+        {
+          "id": "newsmaker-ro-51d4652d8aae20333e2ac835",
+          "timestamp": "2026-11-28T08:01:11Z"
+        },
+        {
+          "id": "newsmaker-ro-61ab2bf0c9c7f164905e4a43",
+          "timestamp": "2026-11-28T07:38:09Z"
+        },
+        {
+          "id": "newsmaker-ro-842e9de1eb3da2d5d9cd7ece",
+          "timestamp": "2026-11-28T08:45:34Z"
+        },
+        {
+          "id": "newsmaker-ro-8c3edefddf040c7e5283d633",
+          "timestamp": "2026-11-28T09:50:37Z"
+        },
+        {
+          "id": "newsmaker-ro-8d9790bc0b4ff3cff2b10b06",
+          "timestamp": "2026-11-28T11:02:08Z"
+        },
+        {
+          "id": "newsmaker-ro-c7472ae2911192e37f8919d0",
+          "timestamp": "2026-11-28T13:39:29Z"
+        },
+        {
+          "id": "newsmaker-ro-e59bd7958a38940308b5f623",
+          "timestamp": "2026-11-28T12:07:16Z"
+        },
+        {
+          "id": "newsmaker-ro-f179f52e320b331ce51f4c66",
+          "timestamp": "2026-11-28T10:19:42Z"
+        },
+        {
+          "id": "newsmaker-ru-23c4cf61b15238cc5e346cd9",
+          "timestamp": "2026-11-28T08:48:38Z"
+        },
+        {
+          "id": "newsmaker-ru-2962062913d5e83ed917cc97",
+          "timestamp": "2026-11-28T10:24:20Z"
+        },
+        {
+          "id": "newsmaker-ru-54afaac0e47ea3bbbf736ffa",
+          "timestamp": "2026-11-28T08:00:00Z"
+        },
+        {
+          "id": "newsmaker-ru-6d6f6c70de37f99799f908ee",
+          "timestamp": "2026-11-28T07:32:15Z"
+        },
+        {
+          "id": "newsmaker-ru-6da4d7ab1343ce5df370af46",
+          "timestamp": "2026-11-28T08:21:01Z"
+        },
+        {
+          "id": "newsmaker-ru-71f699b789f7907ab9023ba5",
+          "timestamp": "2026-11-28T12:57:40Z"
+        },
+        {
+          "id": "newsmaker-ru-8a9f9911db78f304b16b6a2c",
+          "timestamp": "2026-11-28T16:36:33Z"
+        },
+        {
+          "id": "newsmaker-ru-9bf3d8451cd23f4ea0a4379b",
+          "timestamp": "2026-11-28T13:44:12Z"
+        },
+        {
+          "id": "newsmaker-ru-dfce0029f726103d7669b76d",
+          "timestamp": "2026-11-28T16:16:49Z"
+        },
+        {
+          "id": "newsmaker-ru-ebe41641d91bcc74ff53c4d3",
+          "timestamp": "2026-11-28T11:16:39Z"
+        }
+      ],
+      "groups": [
+        {
+          "label": "Election preparations in Gagauzia",
+          "item_ids": [
+            "newsmaker-ro-4a3c02289fcc3608e8336470",
+            "newsmaker-ru-71f699b789f7907ab9023ba5"
+          ]
+        },
+        {
+          "label": "Winter weather and road conditions",
+          "item_ids": [
+            "newsmaker-ro-61ab2bf0c9c7f164905e4a43",
+            "newsmaker-ru-6da4d7ab1343ce5df370af46",
+            "newsmaker-ro-f179f52e320b331ce51f4c66"
+          ]
+        },
+        {
+          "label": "PAS leadership in Chișinău",
+          "item_ids": [
+            "newsmaker-ro-1bc16e8f65c142209f34de4a",
+            "newsmaker-ru-dfce0029f726103d7669b76d"
+          ]
+        }
+      ]
+    },
+    {
+      "day": "2026-11-28",
+      "perspective_id": "ru-independent-media",
+      "timezone": "Europe/Copenhagen",
+      "window_start": "2026-11-27T23:00:00Z",
+      "window_end": "2026-11-28T23:00:00Z",
+      "frozen_at": "2026-11-29T07:18:13Z",
+      "input_revision": "data-d511115479bb691e7970801b",
+      "coverage_status": "partial",
+      "inputs": [
+        {
+          "id": "meduza-ru-0cbf58ed02e654b763af3f52",
+          "timestamp": "2026-11-28T09:00:34Z"
+        },
+        {
+          "id": "meduza-ru-2ecb64532551d9e0a477fe11",
+          "timestamp": "2026-11-28T12:55:07Z"
+        },
+        {
+          "id": "meduza-ru-2f5530b664ef852dd2ac1357",
+          "timestamp": "2026-11-28T08:41:51Z"
+        },
+        {
+          "id": "meduza-ru-31eee2b24e0c9a4a8551e299",
+          "timestamp": "2026-11-28T18:07:24Z"
+        },
+        {
+          "id": "meduza-ru-49d4393f5afadc749b1f9e2e",
+          "timestamp": "2026-11-28T09:22:28Z"
+        },
+        {
+          "id": "meduza-ru-4ecc7119b03c338987e2532c",
+          "timestamp": "2026-11-28T14:12:42Z"
+        },
+        {
+          "id": "meduza-ru-831568f9950e67e280647b50",
+          "timestamp": "2026-11-28T06:52:41Z"
+        },
+        {
+          "id": "meduza-ru-8b2e39d08b8601b7e885c146",
+          "timestamp": "2026-11-28T17:41:09Z"
+        },
+        {
+          "id": "meduza-ru-9c8f8f64bbfb3fef3a11f0f0",
+          "timestamp": "2026-11-28T07:40:09Z"
+        },
+        {
+          "id": "meduza-ru-a9e185ec836daff62d15fe0f",
+          "timestamp": "2026-11-28T06:00:04Z"
+        },
+        {
+          "id": "meduza-ru-ac414f67f40977d3ae0318e1",
+          "timestamp": "2026-11-28T12:52:43Z"
+        },
+        {
+          "id": "meduza-ru-afe90d428fa03766ebc8d389",
+          "timestamp": "2026-11-28T10:00:33Z"
+        },
+        {
+          "id": "meduza-ru-b1d431d66f2aee790b5782a2",
+          "timestamp": "2026-11-28T16:06:14Z"
+        },
+        {
+          "id": "meduza-ru-c68c09096db618c907f5f861",
+          "timestamp": "2026-11-28T11:04:08Z"
+        },
+        {
+          "id": "meduza-ru-c7413d0eee16e6050f6adeb6",
+          "timestamp": "2026-11-28T15:15:55Z"
+        },
+        {
+          "id": "meduza-ru-ce807fc7c908f6f4b8bdf55b",
+          "timestamp": "2026-11-28T11:00:04Z"
+        },
+        {
+          "id": "meduza-ru-dd6050043329f79d15dfb0df",
+          "timestamp": "2026-11-28T17:25:51Z"
+        },
+        {
+          "id": "meduza-ru-ead3575aebfa8a80f20301e9",
+          "timestamp": "2026-11-28T13:30:51Z"
+        },
+        {
+          "id": "meduza-ru-ff9fd21187fbbbe4fafb5649",
+          "timestamp": "2026-11-28T07:31:48Z"
+        }
+      ],
+      "groups": [
+        {
+          "label": "Russian legal and political developments",
+          "item_ids": [
+            "meduza-ru-4ecc7119b03c338987e2532c",
+            "meduza-ru-c68c09096db618c907f5f861"
+          ]
+        },
+        {
+          "label": "Russian and Brazilian ties",
+          "item_ids": [
+            "meduza-ru-0cbf58ed02e654b763af3f52",
+            "meduza-ru-8b2e39d08b8601b7e885c146"
+          ]
+        },
+        {
+          "label": "Books, business and culture",
+          "item_ids": [
+            "meduza-ru-a9e185ec836daff62d15fe0f",
+            "meduza-ru-49d4393f5afadc749b1f9e2e"
+          ]
+        }
+      ]
+    }
+  ]
+}

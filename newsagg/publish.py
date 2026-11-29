@@ -17,6 +17,7 @@ import tempfile
 from uuid import uuid4
 from urllib.parse import urlsplit, unquote
 
+from .digests import project_digests
 from .models import ValidationError, load_registry, parse_timestamp, check_public_text, _has_sensitive_query_name
 from .runtime import ERROR_CODES, SOURCE_STATES, validate_public_item
 
@@ -173,19 +174,27 @@ def _coverage(status_path: Path | None, sources: dict, timezone_name: str,
     return derived
 
 
-def publish(archive: Path, registry: Path, output: Path, *, status: Path | None = None) -> dict:
+def catalog_revision(items: list[dict], coverage_status: str) -> str:
+    payload = _json({"format": 2, "page_size": PAGE_SIZE, "items": items,
+                     "coverage_status": coverage_status}).encode("utf-8")
+    return "data-" + hashlib.sha256(payload).hexdigest()[:24]
+
+
+def publish(archive: Path, registry: Path, output: Path, *, status: Path | None = None,
+            digests: Path | None = None) -> dict:
     """Generate a full, independently validated projection or leave output unchanged."""
     timezone_name, configured = load_registry(registry)
     sources = {s.source_id: s for s in configured}
     items = _load_rows(archive, sources)
     coverage_status = _coverage(status, sources, timezone_name, len(items))
+    digest_document = (json.loads(digests.read_text(encoding="utf-8")) if digests
+                       else {"schema_version": 1, "digests": []})
+    digest_index, digest_entries = project_digests(digest_document, items)
     by_day: dict[str, list[dict]] = defaultdict(list)
     for item in items:
         by_day[(item["published_at"] or item["first_seen_at"])[:10]].append(item)
     # Revision is content-addressed, not a wall-clock publishing timestamp.
-    payload = _json({"format": 2, "page_size": PAGE_SIZE, "items": items,
-                     "coverage_status": coverage_status}).encode("utf-8")
-    revision = "data-" + hashlib.sha256(payload).hexdigest()[:24]
+    revision = catalog_revision(items, coverage_status)
     pages: list[dict] = []
     for day in sorted(by_day, reverse=True):
         for offset in range(0, len(by_day[day]), PAGE_SIZE):
@@ -203,13 +212,17 @@ def publish(archive: Path, registry: Path, output: Path, *, status: Path | None 
     output = output.resolve()
     if (output == Path(output.anchor) or archive.resolve().is_relative_to(output)
             or registry.resolve().is_relative_to(output)
-            or (status is not None and status.resolve().is_relative_to(output))):
+            or (status is not None and status.resolve().is_relative_to(output))
+            or (digests is not None and digests.resolve().is_relative_to(output))):
         raise ValidationError("unsafe output location")
     output.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix=".catalog-stage-", dir=output.parent) as stage:
         root = Path(stage) / "catalog"
         root.mkdir()
         _write(root, "manifest.json", manifest)
+        _write(root, "digests/index.json", digest_index)
+        for digest in digest_entries:
+            _write(root, f"digests/{digest['day']}/{digest['perspective_id']}.json", digest)
         # Compact discovery index: no headlines, URLs, or article text.
         search_fields = ("id", "source_id", "source_name", "published_at", "first_seen_at",
                          "perspective_ids", "about_country_codes", "language", "publisher_country",
@@ -257,9 +270,10 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--registry", type=Path, default=Path("config/sources.json"))
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--status", type=Path, help="matching collector public/status.json")
+    parser.add_argument("--digests", type=Path, help="reviewed frozen public digests")
     args = parser.parse_args(argv)
     try:
-        result = publish(args.archive, args.registry, args.output, status=args.status)
+        result = publish(args.archive, args.registry, args.output, status=args.status, digests=args.digests)
     except (ValueError, OSError, TypeError, KeyError, json.JSONDecodeError) as exc:
         print(f"publish rejected: {type(exc).__name__}", file=sys.stderr)
         return 1

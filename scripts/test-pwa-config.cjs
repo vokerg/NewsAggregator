@@ -30,6 +30,7 @@ for (const required of [
   "/catalog/days/**",
   "/catalog/metadata/**",
   "/catalog/items/**",
+  "/catalog/digests/**",
 ]) assert(groups[1].urls.includes(required));
 assert.equal(manifest.start_url, "/NewsAggregator/#/news");
 assert.equal(manifest.scope, "/NewsAggregator/");
@@ -93,6 +94,8 @@ if (dist) {
     "/NewsAggregator/catalog/search.json",
     "/NewsAggregator/catalog/days/2026-11-18/0.json",
     "/NewsAggregator/catalog/metadata/example-1.json",
+    "/NewsAggregator/catalog/digests/index.json",
+    "/NewsAggregator/catalog/digests/2026-11-28/dk-media.json",
     "/NewsAggregator/catalog/items/example-1.json",
   ]) {
     assert(

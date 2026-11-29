@@ -35,7 +35,8 @@
         "/catalog/search.json",
         "/catalog/days/**",
         "/catalog/metadata/**",
-        "/catalog/items/**"
+        "/catalog/items/**",
+        "/catalog/digests/**"
       ],
       "cacheConfig": {
         "strategy": "freshness",

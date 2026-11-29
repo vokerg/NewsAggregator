@@ -19,6 +19,7 @@ jobs:
     timeout-minutes: 20
     outputs:
       catalog_revision: ${{ steps.dataset.outputs.catalog_revision }}
+      digest_revision: ${{ steps.dataset.outputs.digest_revision }}
     permissions:
       contents: read
       pages: read
@@ -60,11 +61,14 @@ jobs:
         shell: bash
         run: |
           if test -f data/public/items.ndjson; then
-            status=()
+            options=()
             if test -f data/public/status.json; then
-              status=(--status data/public/status.json)
+              options+=(--status data/public/status.json)
             fi
-            python -m newsagg.publish --archive data/public/items.ndjson --registry config/sources.json "${status[@]}" --output public/catalog
+            if test -f data/public/digests.json; then
+              options+=(--digests data/public/digests.json)
+            fi
+            python -m newsagg.publish --archive data/public/items.ndjson --registry config/sources.json "${options[@]}" --output public/catalog
           else
             echo "No committed public dataset; using explicitly labelled synthetic demo."
           fi
@@ -76,6 +80,10 @@ jobs:
           grep -q '<base href="/NewsAggregator/">' dist/news-aggregator/browser/index.html
           revision=$(jq -er '.revision' dist/news-aggregator/browser/catalog/manifest.json)
           echo "catalog_revision=$revision" >> "$GITHUB_OUTPUT"
+          if test -f dist/news-aggregator/browser/catalog/digests/index.json; then
+            digest_revision=$(jq -er '.revision' dist/news-aggregator/browser/catalog/digests/index.json)
+            echo "digest_revision=$digest_revision" >> "$GITHUB_OUTPUT"
+          fi
       - uses: actions/configure-pages@v5
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
       - uses: actions/upload-pages-artifact@v3
@@ -98,21 +106,28 @@ jobs:
       - name: Publish validated GitHub Pages artifact
         id: deployment
         uses: actions/deploy-pages@v4
-      - name: Verify published catalog revision
+      - name: Verify published catalog and digest revisions
         env:
           SITE_URL: ${{ steps.deployment.outputs.page_url }}
           EXPECTED_REVISION: ${{ needs.build.outputs.catalog_revision }}
+          DIGEST_REVISION: ${{ needs.build.outputs.digest_revision }}
         shell: bash
         run: |
           test -n "$SITE_URL" && test -n "$EXPECTED_REVISION" || exit 1
-          manifest_url="${SITE_URL%/}/catalog/manifest.json?release=$EXPECTED_REVISION"
-          for attempt in {1..12}; do
-            if curl --fail --silent --show-error --max-time 10 "$manifest_url" |
-              jq -e --arg revision "$EXPECTED_REVISION" '.revision == $revision' > /dev/null; then
-              echo "Published catalog revision $EXPECTED_REVISION verified."
-              exit 0
-            fi
-            if (( attempt < 12 )); then sleep 5; fi
-          done
-          echo "::error::Pages did not serve catalog revision $EXPECTED_REVISION."
-          exit 1
+          verify_revision() {
+            local path="$1" expected="$2"
+            for attempt in {1..12}; do
+              if curl --fail --silent --show-error --max-time 10 "${SITE_URL%/}/catalog/$path?release=$expected" |
+                jq -e --arg revision "$expected" '.revision == $revision' > /dev/null; then
+                echo "Published $path revision $expected verified."
+                return 0
+              fi
+              if (( attempt < 12 )); then sleep 5; fi
+            done
+            echo "::error::Pages did not serve $path revision $expected."
+            return 1
+          }
+          verify_revision manifest.json "$EXPECTED_REVISION"
+          if test -n "$DIGEST_REVISION"; then
+            verify_revision digests/index.json "$DIGEST_REVISION"
+          fi

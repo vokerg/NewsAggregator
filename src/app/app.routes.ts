@@ -26,5 +26,21 @@ export const routes: Routes = [
         (module) => module.SourceBrowserPage,
       ),
   },
+  {
+    path: "digests",
+    title: "Daily digests | NewsAggregator",
+    loadComponent: () =>
+      import("./features/digests/digest-list.page").then(
+        (module) => module.DigestListPage,
+      ),
+  },
+  {
+    path: "digests/:day/:perspective",
+    title: "Daily digest | NewsAggregator",
+    loadComponent: () =>
+      import("./features/digests/digest-detail.page").then(
+        (module) => module.DigestDetailPage,
+      ),
+  },
   { path: "**", redirectTo: "news" },
 ];

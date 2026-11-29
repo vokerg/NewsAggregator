@@ -27,11 +27,11 @@ const ITEM_KEYS = [
 // Large, partitioned read models will get their own schema in issue #4.
 const MAX_CATALOG_ITEMS = 500;
 
-function isRecord(value: unknown): value is Record<string, unknown> {
+export function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
-function hasExactKeys(
+export function hasExactKeys(
   value: Record<string, unknown>,
   keys: readonly string[],
 ): boolean {
@@ -41,7 +41,10 @@ function hasExactKeys(
   );
 }
 
-function isPublicText(value: unknown, maxLength: number): value is string {
+export function isPublicText(
+  value: unknown,
+  maxLength: number,
+): value is string {
   return (
     typeof value === "string" &&
     value.length > 0 &&
@@ -60,7 +63,7 @@ function isStringList(value: unknown): value is string[] {
   );
 }
 
-function isZonedTimestamp(value: unknown): value is string {
+export function isZonedTimestamp(value: unknown): value is string {
   if (
     !isPublicText(value, 40) ||
     !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/.test(
