@@ -188,8 +188,6 @@ class Source:
             raise ValidationError("invalid link_path_prefix")
         if data["rights_profile"] not in ("unknown", "metadata_only", "licensed_text", "local_only"):
             raise ValidationError("invalid rights_profile")
-        if data["adapter"] == "rossiya24-episodes" and data["rights_profile"] != "local_only":
-            raise ValidationError("Rossiya 24 episode records require local_only rights")
         return cls(sid, name, data["enabled"], home, index, data["adapter"], country, langs,
                    perspectives, tuple(labels), hosts, data["cadence_minutes"], data["max_pages"],
                    data["max_items"], data["extract_body"], tag, prefix, data["rights_profile"])

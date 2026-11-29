@@ -258,6 +258,15 @@ class AdapterTests(unittest.TestCase):
             Candidate(base + "/video/1", "First episode", "2026-11-24T19:00:00Z", "Publisher episode description."),
             Candidate(base + "/video/2", "Second episode", None),
         ])
+        _, registry = load_registry(Path("config/sources.json"))
+        rossiya = next(entry for entry in registry if entry.source_id == "rossiya-24")
+        public_episode = make_item(rossiya, result.items[0], AT, "not_requested", None,
+                                   result.items[0].published_at)
+        validate_public_item(public_episode)
+        self.assertEqual(public_episode["original_url"], base + "/video/1")
+        self.assertEqual(public_episode["published_at"], "2026-11-24T19:00:00Z")
+        self.assertEqual(public_episode["perspective_ids_at_capture"], ["ru-state-media"])
+        self.assertNotIn("publisher_description", public_episode)
 
     def test_invalid_article_link_is_skipped(self):
         result, _ = parse_index('<article><a href="https://evil.org/secret">Story</a></article>', "https://news.example.org/news", sources()[1])
@@ -381,6 +390,24 @@ class RuntimeTests(unittest.TestCase):
                 validate_public_item(row)
             with self.assertRaises(ValidationError):
                 run([rss, web], fixtures(), path, now=AT + timedelta(hours=10), force=True)
+
+    def test_metadata_only_transition_preserves_research_and_publishes_new_observations(self):
+        rss, _ = sources()
+        private = replace(rss, rights_profile="local_only", extract_body=False)
+        public = replace(private, rights_profile="metadata_only")
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory)
+            run([private], fixtures(), path, now=AT)
+            research = path / "research/items.ndjson"
+            original = research.read_bytes()
+            report = run([public], fixtures(), path, now=AT + timedelta(hours=5), force=True)
+            self.assertEqual(research.read_bytes(), original)
+            self.assertEqual(report["total_item_count"], 2)
+            rows = _read_items(path / "public/items.ndjson")
+            self.assertEqual(rows.keys(), _read_items(research, local_only=True).keys())
+            self.assertTrue(all(row["rights_profile"] == "metadata_only" for row in rows.values()))
+            with self.assertRaises(ValidationError):
+                run([private], fixtures(), path, now=AT + timedelta(hours=10), force=True)
 
     def test_e2e_idempotence_cadence_and_timestamp(self):
         with tempfile.TemporaryDirectory() as d:

@@ -100,7 +100,7 @@
       "extract_body": false,
       "item_tag": "div",
       "link_path_prefix": "/video/",
-      "rights_profile": "local_only"
+      "rights_profile": "metadata_only"
     },
     {
       "source_id": "newsmaker-ru",
