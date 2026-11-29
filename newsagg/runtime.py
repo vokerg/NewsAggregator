@@ -182,10 +182,12 @@ def _status(registry: list[Source], sources_status: dict, item_count: int, now: 
             "total_item_count": item_count, "sources": sources}
 
 
-def _write_items(path: Path, items: dict[str, dict[str, Any]], *, local_only: bool = False) -> None:
+def _write_items(path: Path, items: dict[str, dict[str, Any]], *, local_only: bool = False,
+                 sort_ids: bool = True) -> None:
     for item in items.values():
         _validate_item(item, local_only=local_only)
-    lines = "".join(json.dumps(items[key], ensure_ascii=False, sort_keys=True) + "\n" for key in sorted(items))
+    order = sorted(items) if sort_ids else items
+    lines = "".join(json.dumps(items[key], ensure_ascii=False, sort_keys=True) + "\n" for key in order)
     _atomic(path, lines)
 
 

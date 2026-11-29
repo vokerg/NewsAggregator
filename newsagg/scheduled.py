@@ -13,13 +13,16 @@ from .publish import _coverage, _load_rows, catalog_revision
 from .runtime import _merge, _read_items, _write_items
 
 
-def seed_archive(reviewed: Path, checkpoint: Path) -> None:
+def seed_archive(reviewed: Path, checkpoint: Path, *, preserve_review_order: bool = False) -> None:
     reviewed_items = _read_items(reviewed)
     collected_items = _read_items(checkpoint)
     for id_, item in reviewed_items.items():
         collected = collected_items.get(id_)
         collected_items[id_] = _merge(item, collected) if collected is not None else item
-    _write_items(checkpoint, collected_items)
+    if preserve_review_order:
+        in_review_order = {id_: collected_items[id_] for id_ in reviewed_items}
+        collected_items = {**in_review_order, **collected_items}
+    _write_items(checkpoint, collected_items, sort_ids=not preserve_review_order)
 
 
 def digest_plans(archive: Path, status: Path, registry: Path, published: Path,

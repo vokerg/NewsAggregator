@@ -239,7 +239,7 @@ def approve(draft_path: Path, catalog: Path, items: list[dict], replace: bool) -
         else:
             archive["digests"].append(snapshot)
         project_digests(archive, items)
-        _write(catalog, archive)
+        _atomic(catalog, json.dumps(archive, ensure_ascii=False, indent=2) + "\n")
     finally:
         os.close(fd)
 
