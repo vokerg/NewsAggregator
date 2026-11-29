@@ -215,3 +215,18 @@ failure status for that source and includes its earlier verified records.
 There are 198 records in revision `data-ee49c8ed0a3b722cd89f9ab0`, including
 the 140 records from the prior release, 48 other newly collected records,
 and the 10 backfilled episodes.
+
+## 2026-11-29 — bounded Luna digest integration (#26)
+
+The dry run froze 39 Danish records for 2026-11-28 from the 198-record
+catalog. The plan estimated $0.0066015 for two requests and $0.0102063
+for three at the checked standard rates. The integration preview used
+a deterministic response stub, the real frozen archive, and two successful
+publisher-body fetches for selected IDs. It exercised draft approval,
+publication schema validation and the browser reader. No preview was
+committed to the public dataset.
+
+The live command stopped at the credential check because the process had
+no `OPENAI_API_KEY`. This run sent zero paid model requests. Model output
+quality and billed usage await a credentialed smoke run.
+[Runbook](LLM_DIGESTS.md)

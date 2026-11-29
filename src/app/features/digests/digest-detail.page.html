@@ -18,11 +18,19 @@
     <time [attr.datetime]="view.digest.day">{{ view.digest.day }}</time> · {{
     view.digest.timezone }}
   </p>
+  @if (view.digest.synthesis; as synthesis) {
+  <p>
+    Model-assisted digest · {{ view.digest.selectedCount }} citations from {{
+    view.digest.inputCount }} frozen records. Body text was available for {{
+    synthesis.bodyCount }} of {{ synthesis.shortlist.size }} shortlisted
+    records.
+  </p>
+  } @else {
   <p>
     Editors grouped {{ view.digest.selectedCount }} of {{ view.digest.inputCount
     }} collected headlines. Each headline is attributed to its publisher.
   </p>
-  @if (view.digest.coverage !== 'ok') {
+  } @if (view.digest.coverage !== 'ok') {
   <p role="status" class="coverage">
     Catalog-wide coverage at freeze was {{ view.digest.coverage }}. Some
     reporting may be missing.
@@ -31,6 +39,9 @@
   group.label) {
   <section class="topic">
     <h2>{{ group.label }}</h2>
+    @if (group.summary) {
+    <p>{{ group.summary }}</p>
+    }
     <ul>
       @for (item of group.articles; track item.id) {
       <li>
@@ -75,6 +86,12 @@
       </dd>
       <dt>Input revision</dt>
       <dd><code>{{ view.digest.inputRevision }}</code></dd>
+      @if (view.digest.synthesis; as synthesis) {
+      <dt>Model</dt>
+      <dd>{{ synthesis.model }}</dd>
+      <dt>Prompt version</dt>
+      <dd><code>{{ synthesis.promptVersion }}</code></dd>
+      }
     </dl>
     <p>
       Article publication time determines the day. Undated articles use their

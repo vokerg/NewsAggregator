@@ -20,7 +20,15 @@ export interface DigestIndex {
 
 export interface DigestGroup {
   readonly label: string;
+  readonly summary?: string;
   readonly articles: readonly NewsItem[];
+}
+
+interface DigestSynthesis {
+  readonly model: string;
+  readonly promptVersion: string;
+  readonly shortlist: ReadonlySet<string>;
+  readonly bodyCount: number;
 }
 
 export interface PerspectiveDigest extends DigestKey {
@@ -33,6 +41,7 @@ export interface PerspectiveDigest extends DigestKey {
   readonly inputCount: number;
   readonly selectedCount: number;
   readonly groups: readonly DigestGroup[];
+  readonly synthesis?: DigestSynthesis;
 }
 
 function isPerspective(value: unknown): value is string {
@@ -74,6 +83,66 @@ function isUtc(value: unknown): value is string {
   return isZonedTimestamp(value) && value.endsWith("Z");
 }
 
+function evidenceIds(
+  value: unknown,
+  allowed: ReadonlySet<string>,
+): Set<string> {
+  if (
+    !Array.isArray(value) ||
+    value.length > 48 ||
+    !value.every((id: unknown) => typeof id === "string" && allowed.has(id)) ||
+    new Set(value).size !== value.length
+  ) {
+    throw new Error("Invalid synthesis evidence IDs");
+  }
+  return new Set(value);
+}
+
+function parseSynthesis(
+  value: unknown,
+  inputs: ReadonlySet<string>,
+): DigestSynthesis {
+  if (
+    !isRecord(value) ||
+    !hasExactKeys(value, [
+      "model",
+      "prompt_version",
+      "shortlist",
+      "body_item_ids",
+    ]) ||
+    !isPublicText(value["model"], 80) ||
+    !/^[a-z0-9][a-z0-9._-]{0,79}$/.test(value["model"]) ||
+    !isPublicText(value["prompt_version"], 80) ||
+    !/^[a-z0-9][a-z0-9._-]{0,79}$/.test(value["prompt_version"])
+  ) {
+    throw new Error("Invalid synthesis provenance");
+  }
+  const shortlist = evidenceIds(value["shortlist"], inputs);
+  if (!shortlist.size) throw new Error("Synthesis shortlist is empty");
+  return {
+    model: value["model"],
+    promptVersion: value["prompt_version"],
+    shortlist,
+    bodyCount: evidenceIds(value["body_item_ids"], shortlist).size,
+  };
+}
+
+const DIGEST_FIELDS = [
+  "schema_version",
+  "revision",
+  "day",
+  "perspective_id",
+  "timezone",
+  "window_start",
+  "window_end",
+  "frozen_at",
+  "input_revision",
+  "coverage_status",
+  "inputs",
+  "groups",
+  "items",
+];
+
 export function parseDigest(
   value: unknown,
   key: DigestKey,
@@ -81,21 +150,10 @@ export function parseDigest(
 ): PerspectiveDigest {
   if (
     !isRecord(value) ||
-    !hasExactKeys(value, [
-      "schema_version",
-      "revision",
-      "day",
-      "perspective_id",
-      "timezone",
-      "window_start",
-      "window_end",
-      "frozen_at",
-      "input_revision",
-      "coverage_status",
-      "inputs",
-      "groups",
-      "items",
-    ]) ||
+    !(
+      hasExactKeys(value, DIGEST_FIELDS) ||
+      hasExactKeys(value, [...DIGEST_FIELDS, "synthesis"])
+    ) ||
     value["schema_version"] !== 1 ||
     value["revision"] !== revision ||
     value["day"] !== key.day ||
@@ -143,6 +201,12 @@ export function parseDigest(
     inputs.set(input["id"], Date.parse(input["timestamp"]));
   }
 
+  const synthesis = Object.hasOwn(value, "synthesis")
+    ? parseSynthesis(value["synthesis"], new Set(inputs.keys()))
+    : undefined;
+  if (synthesis && !value["groups"].length)
+    throw new Error("Synthesis has no topics");
+
   const catalog = parseCatalog({
     schema_version: 1,
     revision,
@@ -152,10 +216,13 @@ export function parseDigest(
   const used = new Set<string>();
   const labels = new Set<string>();
   const groups: DigestGroup[] = [];
+  const groupFields = synthesis
+    ? ["label", "item_ids", "summary"]
+    : ["label", "item_ids"];
   for (const group of value["groups"]) {
     if (
       !isRecord(group) ||
-      !hasExactKeys(group, ["label", "item_ids"]) ||
+      !hasExactKeys(group, groupFields) ||
       !isPublicText(group["label"], 120) ||
       labels.has(group["label"]) ||
       !Array.isArray(group["item_ids"]) ||
@@ -163,6 +230,10 @@ export function parseDigest(
       group["item_ids"].length > 48
     ) {
       throw new Error("Invalid digest topic");
+    }
+    const summary = group["summary"];
+    if (synthesis && (!isPublicText(summary, 800) || summary.includes("://"))) {
+      throw new Error("Invalid digest summary");
     }
     labels.add(group["label"]);
     const articles = group["item_ids"].map((id: unknown) => {
@@ -172,6 +243,7 @@ export function parseDigest(
         !item ||
         timestamp === undefined ||
         used.has(item.id) ||
+        (synthesis && !synthesis.shortlist.has(item.id)) ||
         !item.perspective_ids.includes(key.perspective_id) ||
         Date.parse(item.first_seen_at) > frozen ||
         ![item.published_at, item.first_seen_at].some(
@@ -183,7 +255,11 @@ export function parseDigest(
       used.add(item.id);
       return item;
     });
-    groups.push({ label: group["label"], articles });
+    groups.push({
+      label: group["label"],
+      ...(typeof summary === "string" ? { summary } : {}),
+      articles,
+    });
   }
   if (used.size !== items.size) throw new Error("Unreferenced digest metadata");
   return {
@@ -197,5 +273,6 @@ export function parseDigest(
     inputCount: inputs.size,
     selectedCount: used.size,
     groups,
+    ...(synthesis ? { synthesis } : {}),
   };
 }

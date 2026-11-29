@@ -228,3 +228,7 @@ The catalog's original article routes remain the canonical article targets.
 Initial topic groups are manually reviewed from headlines. Automated
 shortlisting, body synthesis, and the model comparison experiment remain
 separate work.
+
+The [Luna experiment](LLM_DIGESTS.md) implements these passes as an opt-in
+offline publisher workflow. Its reviewed draft extends the digest projection
+with synthesis text, model and prompt provenance, and body availability.

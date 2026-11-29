@@ -59,6 +59,28 @@ def _fields(value: object, fields: set[str]) -> bool:
     return isinstance(value, dict) and set(value) == fields
 
 
+def _evidence_ids(values: object, allowed: set[str], *, required: bool) -> set[str]:
+    if (not isinstance(values, list) or len(values) > MAX_SELECTED
+            or (required and not values)
+            or any(not isinstance(value, str) for value in values)):
+        raise ValidationError("invalid digest evidence IDs")
+    unique = set(values)
+    if len(unique) != len(values) or not unique <= allowed:
+        raise ValidationError("duplicate or out-of-snapshot digest evidence")
+    return unique
+
+
+def _synthesis_shortlist(value: object, permitted: set[str]) -> set[str]:
+    if not _fields(value, {"model", "prompt_version", "shortlist", "body_item_ids"}):
+        raise ValidationError("invalid synthesis provenance")
+    for key in ("model", "prompt_version"):
+        if not isinstance(value[key], str) or not re.fullmatch(r"[a-z0-9][a-z0-9._-]{0,79}", value[key]):
+            raise ValidationError("invalid synthesis version")
+    shortlist = _evidence_ids(value["shortlist"], permitted, required=True)
+    _evidence_ids(value["body_item_ids"], shortlist, required=False)
+    return shortlist
+
+
 def project_digests(document: dict, items: list[dict]) -> tuple[dict, list[dict]]:
     """Validate stored snapshots and resolve evidence through the public archive."""
     if (not _fields(document, {"schema_version", "digests"})
@@ -70,7 +92,7 @@ def project_digests(document: dict, items: list[dict]) -> tuple[dict, list[dict]
     entries = []
     keys = set()
     for snapshot in document["digests"]:
-        if not _fields(snapshot, SNAPSHOT_KEYS):
+        if not (_fields(snapshot, SNAPSHOT_KEYS) or _fields(snapshot, SNAPSHOT_KEYS | {"synthesis"})):
             raise ValidationError("invalid digest fields")
         day, perspective, zone = (
             snapshot["day"], snapshot["perspective_id"], snapshot["timezone"]
@@ -98,20 +120,27 @@ def project_digests(document: dict, items: list[dict]) -> tuple[dict, list[dict]
                     or not start <= timestamp < end or item["first_seen_at"] > frozen):
                 raise ValidationError("digest input is unavailable, duplicated or outside its snapshot")
             permitted.add(entry["id"])
+        synthesized = "synthesis" in snapshot
+        citation_pool = _synthesis_shortlist(snapshot["synthesis"], permitted) if synthesized else permitted
+        group_fields = {"label", "item_ids", "summary"} if synthesized else {"label", "item_ids"}
         groups = snapshot["groups"]
-        if not isinstance(groups, list) or len(groups) > MAX_GROUPS:
+        if not isinstance(groups, list) or len(groups) > MAX_GROUPS or (synthesized and not groups):
             raise ValidationError("invalid digest groups")
         selected = set()
         labels = set()
         for group in groups:
-            if not _fields(group, {"label", "item_ids"}):
+            if not _fields(group, group_fields):
                 raise ValidationError("invalid digest group fields")
-            label, ids = group["label"], group["item_ids"]
-            if (not isinstance(label, str) or check_public_text(label, 120) != label
-                    or not label or label in labels or not isinstance(ids, list)
-                    or not 1 <= len(ids) <= MAX_SELECTED or len(set(ids)) != len(ids)
-                    or not set(ids) <= permitted or selected.intersection(ids)):
+            label = group["label"]
+            ids = _evidence_ids(group["item_ids"], citation_pool, required=True)
+            if (not isinstance(label, str) or not label or check_public_text(label, 120) != label
+                    or label in labels or selected.intersection(ids)):
                 raise ValidationError("invalid digest topic or evidence IDs")
+            if synthesized:
+                summary = group["summary"]
+                if (not isinstance(summary, str) or not summary or check_public_text(summary, 800) != summary
+                        or "://" in summary):
+                    raise ValidationError("invalid digest summary")
             labels.add(label)
             selected.update(ids)
         if len(selected) > MAX_SELECTED:
