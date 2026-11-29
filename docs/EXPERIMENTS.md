@@ -169,3 +169,20 @@ sets the selection as each option renders, with a regression test. On the same s
 a prior 161-item capture picked up the new 140-item revision. The Pages
 workflow checks the live manifest revision after deployment. Updates use
 reviewed commits to the public archive and status paths.
+
+## 2026-11-29 — frozen daily digest reader (#6)
+
+The first manually reviewed overview set uses the 2026-11-28
+`Europe/Copenhagen` day, bounded by 2026-11-27 23:00 UTC inclusive and
+2026-11-28 23:00 UTC exclusive. The Danish, Moldovan, and Russian independent
+perspectives froze 38, 20, and 19 headlines, respectively. They cite 6, 7, and
+6 selected records. The catalog-wide collection status was partial. The
+public article catalog still contains all 140 records.
+
+The producer and browser validators checked window boundaries, perspective
+membership, original URLs, and the allowed citation IDs. Targeted Python
+tests exercise daylight saving transitions, late observations, unknown-date
+fallback, retry stability, and invalid evidence. Angular tests exercise
+day/perspective routes, the missing and empty states, partial coverage,
+original links, and a rejected citation. Topic labels organize attributed
+publisher headlines. No model was called or evaluated in this experiment.

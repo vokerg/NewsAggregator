@@ -1,0 +1,85 @@
+<section class="digest" aria-labelledby="digest-title">
+  <a class="back-link" routerLink="/digests">← All digests</a>
+  @if (state(); as view) { @switch (view.kind) { @case ('loading') {
+  <h1 id="digest-title">Daily digest</h1>
+  <p role="status">Loading digest…</p>
+  } @case ('missing') {
+  <h1 id="digest-title">Digest not published</h1>
+  <p role="status">There is no digest for this day and media perspective.</p>
+  } @case ('error') {
+  <h1 id="digest-title">Digest unavailable</h1>
+  <div role="alert">
+    <p>Could not load the published digest.</p>
+    <button type="button" (click)="reload.next()">Retry loading</button>
+  </div>
+  } @case ('ready') {
+  <h1 id="digest-title">{{ perspectiveName(view.digest.perspective_id) }}</h1>
+  <p>
+    <time [attr.datetime]="view.digest.day">{{ view.digest.day }}</time> · {{
+    view.digest.timezone }}
+  </p>
+  <p>
+    Editors grouped {{ view.digest.selectedCount }} of {{ view.digest.inputCount
+    }} collected headlines. Each headline is attributed to its publisher.
+  </p>
+  @if (view.digest.coverage !== 'ok') {
+  <p role="status" class="coverage">
+    Catalog-wide coverage at freeze was {{ view.digest.coverage }}. Some
+    reporting may be missing.
+  </p>
+  } @if (view.digest.groups.length) { @for (group of view.digest.groups; track
+  group.label) {
+  <section class="topic">
+    <h2>{{ group.label }}</h2>
+    <ul>
+      @for (item of group.articles; track item.id) {
+      <li>
+        <p class="source">{{ item.source_name }}</p>
+        <a class="headline" [routerLink]="['/news', item.id]"
+          >{{ item.title }}</a
+        >
+        <a
+          class="original"
+          [href]="item.original_url"
+          target="_blank"
+          rel="noopener noreferrer"
+          >Open original</a
+        >
+      </li>
+      }
+    </ul>
+  </section>
+  } } @else {
+  <p role="status">No articles were selected for this digest.</p>
+  }
+  <details class="provenance">
+    <summary>Window and provenance</summary>
+    <dl>
+      <dt>Window start (inclusive)</dt>
+      <dd>
+        <time [attr.datetime]="view.digest.windowStart"
+          >{{ view.digest.windowStart | date: 'medium':'UTC' }} UTC</time
+        >
+      </dd>
+      <dt>Window end (exclusive)</dt>
+      <dd>
+        <time [attr.datetime]="view.digest.windowEnd"
+          >{{ view.digest.windowEnd | date: 'medium':'UTC' }} UTC</time
+        >
+      </dd>
+      <dt>Input frozen</dt>
+      <dd>
+        <time [attr.datetime]="view.digest.frozenAt"
+          >{{ view.digest.frozenAt | date: 'medium':'UTC' }} UTC</time
+        >
+      </dd>
+      <dt>Input revision</dt>
+      <dd><code>{{ view.digest.inputRevision }}</code></dd>
+    </dl>
+    <p>
+      Article publication time determines the day. Undated articles use their
+      first observation.
+    </p>
+  </details>
+  } } }
+</section>

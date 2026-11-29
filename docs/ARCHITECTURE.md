@@ -203,3 +203,28 @@ fixtures and the actual release catalog with the browser parsers, then gates
 main-only upload/deployment on successful tests and artifact validation.
 The compact index is downloaded as a single bounded file, not an unbounded raw
 archive; further index sharding can be evaluated as the archive grows.
+
+## Daily digest publication (#6)
+
+A digest freezes one closed calendar day and one captured media perspective.
+The freezer uses the collection registry's IANA timezone, currently
+`Europe/Copenhagen`. Local midnights are converted to UTC, including 23-hour
+and 25-hour days. Items use publication time when known and first-seen time
+otherwise. First observation must be at or before the freeze timestamp.
+
+The reviewed `data/public/digests.json` stores the input catalog revision,
+freeze time, original coverage status, frozen IDs with their effective
+timestamps, and ordered topic groups containing a subset of those IDs.
+The publisher validates every reference against public metadata and only
+copies validated original publisher links, titles, and source attribution.
+Later observations stay in the article archive. Rebuilding a release reuses
+the committed input set. A correction to a frozen digest requires an explicit
+data commit. Catalog-wide coverage is copied at freeze time.
+
+The public read model uses a compact, versioned
+`catalog/digests/index.json` and one detail document per day and perspective.
+The browser checks the digest revision and evidence IDs before display.
+The catalog's original article routes remain the canonical article targets.
+Initial topic groups are manually reviewed from headlines. Automated
+shortlisting, body synthesis, and the model comparison experiment remain
+separate work.

@@ -46,7 +46,7 @@ NewsAggregator — персональный агрегатор мировых н
 
 ## Следующий шаг
 
-Следующий этап — воспроизводимые снимки фиксированного окна и сводки по медиаперспективам (#6). Первый источник из диктовки по-прежнему требует подтверждения имени и URL.
+Следующий исследовательский этап — сравнить двух- и трёхпроходный синтез по замороженным наборам публикаций. Первый источник из диктовки по-прежнему требует подтверждения имени и URL.
 
 ## Collector foundation (issue #8)
 
@@ -183,3 +183,23 @@ node scripts/test-pwa-config.cjs dist/news-aggregator/browser
 
 This does not prove installation or up-to-date content on real devices, nor
 does it confirm live GitHub Pages deployment. Check those on an HTTPS release.
+
+## Daily perspective digests (issue #6)
+
+Open [Daily digests](https://vokerg.github.io/NewsAggregator/#/digests) to
+browse reviewed topic groups, source headlines, publisher links, fixed windows
+and coverage. Each overview represents one closed day and one media
+perspective. The initial three overviews group real headlines manually.
+
+To freeze another day, prepare a JSON object keyed by perspective ID. Each
+value is an ordered array of groups with `label` and `item_ids` fields.
+Use IDs from the reviewed public article archive.
+
+```bash
+python -m newsagg.digests --archive data/public/items.ndjson   --status data/public/status.json --day YYYY-MM-DD   --topics .local/reviewed-topics.json > .local/new-digests.json
+```
+
+Review and append the new entries to `data/public/digests.json`. Keep
+previous windows and their frozen input lists intact. To validate alongside
+the article archive, pass `--digests data/public/digests.json` to the
+publisher command above. The Pages workflow includes it automatically.

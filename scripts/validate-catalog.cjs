@@ -10,7 +10,7 @@ const root = path.resolve(process.argv[2] || "public/catalog");
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "catalog-validator-"));
 try {
   const models = path.resolve(__dirname, "../src/app/core/models");
-  for (const name of ["news", "catalog-parser", "catalog-index", "article-parser"]) {
+  for (const name of ["news", "catalog-parser", "catalog-index", "article-parser", "digest"]) {
     const source = fs.readFileSync(path.join(models, name + ".ts"), "utf8");
     const result = ts.transpileModule(source, {
       compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
@@ -20,6 +20,7 @@ try {
   const { parseCatalog } = require(path.join(tmp, "catalog-parser.js"));
   const { parseCatalogIndex, parseIndexedPage, parseDiscovery, sameDiscovery } = require(path.join(tmp, "catalog-index.js"));
   const { parseArticleDocument } = require(path.join(tmp, "article-parser.js"));
+  const { parseDigestIndex, parseDigest } = require(path.join(tmp, "digest.js"));
   const expected = new Set();
   function read(relative) {
     const full = path.join(root, relative);
@@ -60,6 +61,15 @@ try {
       assert.equal(item.extraction_status, "extracted");
     }
   }
+  const digestIndex = parseDigestIndex(read("digests/index.json"));
+  const byId = new Map(items.map(item => [item.id, item]));
+  for (const key of digestIndex.entries) {
+    const digest = parseDigest(read(`digests/${key.day}/${key.perspective_id}.json`), key, digestIndex.revision);
+    for (const { articles } of digest.groups) {
+      for (const article of articles) assert.deepEqual(article, byId.get(article.id));
+    }
+  }
+  console.log(`Validated ${digestIndex.entries.length} digests, ${digestIndex.revision}`);
   function walk(dir, prefix = "") {
     for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
       const rel = prefix + entry.name;
