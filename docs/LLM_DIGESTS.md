@@ -142,7 +142,11 @@ Use the same review key and download procedure above. The nightly bundle's
 `collection/public/` directory contains the exact candidate metadata and
 coverage used for the drafts. Read `digest-plan.json` for disposition by
 perspective. Review the prose, verification findings and cited publishers
-in each available `luna-runs/PERSPECTIVE/` folder. Review the candidate metadata
+in each available `luna-runs/PERSPECTIVE/` folder. If synthesis output fails
+validation, the encrypted bundle may include `unvalidated-draft.json`.
+Treat that file as a private candidate. Repair the prose, labels or source
+lists in a separate copy, then pass it to `approve` for full validation.
+An unedited rejected draft cannot be approved. Review the candidate metadata
 diff for publication, then copy the matching `items.ndjson` and
 `status.json` into `data/public/`. Preserve any separately reviewed
 commits made since the draft. A mismatched merged archive and status

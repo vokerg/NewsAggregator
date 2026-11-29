@@ -269,3 +269,16 @@ the previous 198 item IDs and publisher links, and includes 40 reviewed
 subject-geography annotations. Unknown geography remains explicit. The
 producer and reader share a 2,000-edition limit and unit tests cover
 retention past the former 120-edition limit.
+
+### Closed-day backfill
+
+The explicit November 27 dispatch planned all five configured perspectives.
+It produced a Russian independent draft from eight frozen headlines.
+Validation rejected the Danish synthesis and the encrypted bundle retained
+the Russian independent draft. A bounded local retry produced the Danish
+draft with the revised prompt. During review, all 13 cited excerpts matched
+their recorded hashes. The editor tightened police and publisher attribution,
+kept the citations, and published both editions. The recovery regression
+test verifies that an invalid draft remains private and that a repaired
+copy must pass the same approval checks.
+[Hosted backfill](https://github.com/vokerg/NewsAggregator/actions/runs/46303597714).

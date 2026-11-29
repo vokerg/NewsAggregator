@@ -453,6 +453,245 @@
           ]
         }
       ]
+    },
+    {
+      "coverage_status": "partial",
+      "day": "2026-11-27",
+      "frozen_at": "2026-11-29T19:57:51Z",
+      "groups": [
+        {
+          "item_ids": [
+            "dr-nyheder-7eed79ee8065997294d39f6d",
+            "tv2-nyheder-d37b61dbbd405689c4c9f2e6"
+          ],
+          "label": "Customer data and an energy company’s collapse",
+          "summary": "Two stories raised questions about how customers are protected. DR reported that Denmark’s security agency was monitoring the OnlineCity.io breach after phone numbers belonging to students at 23 schools were exposed. The agency asked other users of the provider to check whether they were affected. And TV 2 reported that bankruptcy administrators said the Velkommen energy group owed its customers about 292 million kroner. The administrators alerted police after preliminary findings. They were still reviewing the case."
+        },
+        {
+          "item_ids": [
+            "tv2-nyheder-6cc91f07e0f5b32eed748b76"
+          ],
+          "label": "The Black Swan investigation",
+          "summary": "TV 2 was itself in the news. The broadcaster said it would cooperate with police after becoming a suspect in an investigation connected to its documentary The Black Swan. Its chief executive stood by the decision to publish the documentary."
+        },
+        {
+          "item_ids": [
+            "tv2-nyheder-b1c87d0b33b4f00c104301ba"
+          ],
+          "label": "Police and courts",
+          "summary": "TV 2 also reported that an 18-year-old was remanded in custody on suspicion of attempted murder in a May shooting case. He denies wrongdoing. Prosecutors alleged a connection to a gang conflict."
+        },
+        {
+          "item_ids": [
+            "dr-nyheder-c5737952f42a959fadb04a06",
+            "dr-nyheder-cda908b4472459135fbe8c01"
+          ],
+          "label": "Two developments abroad",
+          "summary": "In its international coverage, DR relayed U.S. Central Command’s account that U.S. forces disabled a cargo ship in the Gulf of Oman after what the command described as an attempt to breach a blockade. The command said no crew members were injured. In a separate report, DR cited Spanish sea rescue authorities as saying at least eight migrants were found dead near the Canary Islands."
+        },
+        {
+          "label": "Other reporting from Denmark",
+          "summary": "Back in Denmark, DR reported the death of a teenager after a crash near Borup and said police in southern Denmark were stepping up their response to Loyal To Familia.",
+          "item_ids": [
+            "dr-nyheder-b7d4f99a7fdc964a416e5813",
+            "dr-nyheder-11f2139001323008ef0c53bd"
+          ]
+        }
+      ],
+      "input_revision": "data-0c2fd573591373b0d4307e21",
+      "inputs": [
+        {
+          "id": "dr-nyheder-11f2139001323008ef0c53bd",
+          "timestamp": "2026-11-27T14:50:20Z"
+        },
+        {
+          "id": "dr-nyheder-7eed79ee8065997294d39f6d",
+          "timestamp": "2026-11-27T16:13:30Z"
+        },
+        {
+          "id": "dr-nyheder-b7d4f99a7fdc964a416e5813",
+          "timestamp": "2026-11-27T17:38:23Z"
+        },
+        {
+          "id": "dr-nyheder-c5737952f42a959fadb04a06",
+          "timestamp": "2026-11-27T18:31:08Z"
+        },
+        {
+          "id": "dr-nyheder-cda908b4472459135fbe8c01",
+          "timestamp": "2026-11-27T16:21:09Z"
+        },
+        {
+          "id": "tv2-nyheder-214aa1f8bd51de3b274f719e",
+          "timestamp": "2026-11-27T17:35:55Z"
+        },
+        {
+          "id": "tv2-nyheder-2d2dd318d46b9dee53299df7",
+          "timestamp": "2026-11-27T13:50:55Z"
+        },
+        {
+          "id": "tv2-nyheder-432e8452d160555f360fc8bc",
+          "timestamp": "2026-11-27T16:34:30Z"
+        },
+        {
+          "id": "tv2-nyheder-6cc91f07e0f5b32eed748b76",
+          "timestamp": "2026-11-27T13:02:23Z"
+        },
+        {
+          "id": "tv2-nyheder-70813b93074674e9f2e1e6c9",
+          "timestamp": "2026-11-27T14:18:34Z"
+        },
+        {
+          "id": "tv2-nyheder-8a38de44c0ab8d963e07d508",
+          "timestamp": "2026-11-27T06:44:23Z"
+        },
+        {
+          "id": "tv2-nyheder-b1c87d0b33b4f00c104301ba",
+          "timestamp": "2026-11-27T11:22:47Z"
+        },
+        {
+          "id": "tv2-nyheder-d37b61dbbd405689c4c9f2e6",
+          "timestamp": "2026-11-27T17:25:21Z"
+        },
+        {
+          "id": "tv2-nyheder-dc664ff345c49d275abc5340",
+          "timestamp": "2026-11-27T16:12:45Z"
+        },
+        {
+          "id": "tv2-nyheder-e4a4c1d586e8f7ff3b34b0d3",
+          "timestamp": "2026-11-27T10:13:35Z"
+        },
+        {
+          "id": "tv2-nyheder-e8c070d101538eca7058baa3",
+          "timestamp": "2026-11-27T07:14:27Z"
+        },
+        {
+          "id": "tv2-nyheder-ea30d6c071806701a84047e0",
+          "timestamp": "2026-11-27T12:27:01Z"
+        }
+      ],
+      "perspective_id": "dk-media",
+      "synthesis": {
+        "body_item_ids": [
+          "dr-nyheder-7eed79ee8065997294d39f6d",
+          "dr-nyheder-c5737952f42a959fadb04a06",
+          "dr-nyheder-cda908b4472459135fbe8c01",
+          "dr-nyheder-11f2139001323008ef0c53bd",
+          "dr-nyheder-b7d4f99a7fdc964a416e5813",
+          "tv2-nyheder-b1c87d0b33b4f00c104301ba",
+          "tv2-nyheder-d37b61dbbd405689c4c9f2e6",
+          "tv2-nyheder-6cc91f07e0f5b32eed748b76"
+        ],
+        "model": "gpt-6-luna",
+        "prompt_version": "perspective-digest-v3",
+        "shortlist": [
+          "dr-nyheder-7eed79ee8065997294d39f6d",
+          "dr-nyheder-c5737952f42a959fadb04a06",
+          "dr-nyheder-cda908b4472459135fbe8c01",
+          "dr-nyheder-11f2139001323008ef0c53bd",
+          "dr-nyheder-b7d4f99a7fdc964a416e5813",
+          "tv2-nyheder-b1c87d0b33b4f00c104301ba",
+          "tv2-nyheder-d37b61dbbd405689c4c9f2e6",
+          "tv2-nyheder-6cc91f07e0f5b32eed748b76"
+        ]
+      },
+      "timezone": "Europe/Copenhagen",
+      "window_end": "2026-11-27T23:00:00Z",
+      "window_start": "2026-11-26T23:00:00Z"
+    },
+    {
+      "coverage_status": "idle",
+      "day": "2026-11-27",
+      "frozen_at": "2026-11-29T19:56:12Z",
+      "groups": [
+        {
+          "item_ids": [
+            "meduza-ru-09da5697fb3a357a619e6722",
+            "meduza-ru-33ef5c660c5ddb44a901700c"
+          ],
+          "label": "Pressure on exiles and independent media",
+          "summary": "Two Justice Ministry decisions led Meduza’s coverage of pressure on Russians abroad and independent journalism. The outlet reported that 11 people, including politician Ilya Yashin and journalist Denis Kataev, were added to a register that can restrict access to bank funds, property transactions and consular services. Meduza also reported that authorities had designated the Russian Independent Media Archive an undesirable organization. The project preserves work by independent outlets going back to the early 1990s."
+        },
+        {
+          "item_ids": [
+            "meduza-ru-3b0ea8d0fa803befacd9e047"
+          ],
+          "label": "Financial investigation",
+          "summary": "Meduza relayed an investigation by Important Stories, which cited Deutsche Bank records. The report alleged that companies linked to businessman Oleg Deripaska used a network of shell companies with accounts at Hungary’s MKB bank. It described payments it believed were connected to Deripaska."
+        },
+        {
+          "item_ids": [
+            "meduza-ru-5d91fe8d35ab38e083e724a2"
+          ],
+          "label": "The war and a young casualty",
+          "summary": "The war surfaced through an individual account. Citing Mediazona, Meduza reported that 18-year-old Danil Kurlenya died fighting in Ukraine. He was 13 when Russia launched its full-scale invasion. The outlet said how he came to join the military was unclear."
+        },
+        {
+          "item_ids": [
+            "meduza-ru-0c4226db4a6441ddb6223782"
+          ],
+          "label": "Belarus and Spotify",
+          "summary": "Meduza also covered Belarus’s plan to block Spotify from December 1. The country’s tax ministry attributed the decision to what it described as unpaid VAT and advised people who had prepaid to ask Spotify for a refund."
+        }
+      ],
+      "input_revision": "data-fd9d8147b39f706563fea94b",
+      "inputs": [
+        {
+          "id": "meduza-ru-09da5697fb3a357a619e6722",
+          "timestamp": "2026-11-27T15:56:28Z"
+        },
+        {
+          "id": "meduza-ru-0c4226db4a6441ddb6223782",
+          "timestamp": "2026-11-27T18:52:02Z"
+        },
+        {
+          "id": "meduza-ru-33ef5c660c5ddb44a901700c",
+          "timestamp": "2026-11-27T15:45:50Z"
+        },
+        {
+          "id": "meduza-ru-3b0ea8d0fa803befacd9e047",
+          "timestamp": "2026-11-27T16:49:08Z"
+        },
+        {
+          "id": "meduza-ru-5d91fe8d35ab38e083e724a2",
+          "timestamp": "2026-11-27T19:40:35Z"
+        },
+        {
+          "id": "meduza-ru-6dbb34830a7be97c2ebf1198",
+          "timestamp": "2026-11-27T17:44:44Z"
+        },
+        {
+          "id": "meduza-ru-935c6b7f8c6c0395b61aedb8",
+          "timestamp": "2026-11-27T20:50:44Z"
+        },
+        {
+          "id": "meduza-ru-a3b3ea6e36c06cfa12844665",
+          "timestamp": "2026-11-27T17:18:47Z"
+        }
+      ],
+      "perspective_id": "ru-independent-media",
+      "synthesis": {
+        "body_item_ids": [
+          "meduza-ru-09da5697fb3a357a619e6722",
+          "meduza-ru-33ef5c660c5ddb44a901700c",
+          "meduza-ru-3b0ea8d0fa803befacd9e047",
+          "meduza-ru-5d91fe8d35ab38e083e724a2",
+          "meduza-ru-a3b3ea6e36c06cfa12844665",
+          "meduza-ru-0c4226db4a6441ddb6223782"
+        ],
+        "model": "gpt-6-luna",
+        "prompt_version": "perspective-digest-v2",
+        "shortlist": [
+          "meduza-ru-09da5697fb3a357a619e6722",
+          "meduza-ru-33ef5c660c5ddb44a901700c",
+          "meduza-ru-3b0ea8d0fa803befacd9e047",
+          "meduza-ru-5d91fe8d35ab38e083e724a2",
+          "meduza-ru-a3b3ea6e36c06cfa12844665",
+          "meduza-ru-0c4226db4a6441ddb6223782"
+        ]
+      },
+      "timezone": "Europe/Copenhagen",
+      "window_end": "2026-11-27T23:00:00Z",
+      "window_start": "2026-11-26T23:00:00Z"
     }
   ]
 }

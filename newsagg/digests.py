@@ -133,9 +133,12 @@ def project_digests(document: dict, items: list[dict]) -> tuple[dict, list[dict]
                 raise ValidationError("invalid digest group fields")
             label = group["label"]
             ids = _evidence_ids(group["item_ids"], citation_pool, required=True)
-            if (not isinstance(label, str) or not label or check_public_text(label, 120) != label
-                    or label in labels or selected.intersection(ids)):
-                raise ValidationError("invalid digest topic or evidence IDs")
+            if not isinstance(label, str) or not label or check_public_text(label, 120) != label:
+                raise ValidationError("invalid digest topic label")
+            if label in labels:
+                raise ValidationError("duplicate digest topic label")
+            if selected.intersection(ids):
+                raise ValidationError("digest evidence appears under more than one topic")
             if synthesized:
                 summary = group["summary"]
                 if (not isinstance(summary, str) or not summary or check_public_text(summary, 800) != summary
