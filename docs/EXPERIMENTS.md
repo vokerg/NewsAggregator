@@ -147,3 +147,25 @@ real HTTPS installation on desktop/iOS/Android, online/offline update
 transitions with actual service-worker lifecycle, Pages hosting/settings and
 live publish/revision propagation. No live publisher data was collected or
 published as part of this issue.
+
+## 2026-11-29 — first real catalog release (#4)
+
+The opt-in collection at 07:01:46 UTC yielded 140 public metadata records
+across six publisher editions. The snapshot retains all 140 stable IDs and
+original links. TV 2 yielded 50 records, including three without extracted
+bodies. Suspilne discovery was denied by robots rules. The status projects
+partial public coverage. The 10 Rossiya 24 episode records stayed in the
+local research archive. The public release uses this one run and its matching
+status report. Subject geography is unknown for every item in this snapshot.
+
+The producer and browser schema validators agreed on revision
+`data-d511115479bb691e7970801b` and nine UTC day partitions. Chrome at
+320, 375, 768, 1024 and 1440 CSS pixels verified pagination, perspective
+and source filters, keyboard skip focus, detail deep-link reload, original
+links, coverage and body availability, schema-error recovery, and cached
+offline reload. A direct reload with combined VIEW FROM and ABOUT filters
+exposed a mismatch between rendered selections and filtered results. The fix
+sets the selection as each option renders, with a regression test. On the same service-worker-controlled session, refreshing
+a prior 161-item capture picked up the new 140-item revision. The Pages
+workflow checks the live manifest revision after deployment. Updates use
+reviewed commits to the public archive and status paths.
