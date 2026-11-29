@@ -1,6 +1,6 @@
 # Source collection foundation — issue #8
 
-The Python collector supports offline fixtures and manual live collection over the enabled sources in `config/sources.json`. The unresolved candidate stays in `config/source_candidates.json`.
+The Python collector supports offline fixtures plus manual and scheduled live collection for enabled sources in `config/sources.json`. The unresolved candidate stays in `config/source_candidates.json`. [Scheduled collection](#scheduled-collection).
 
 ## Prerequisites and verification
 
@@ -21,7 +21,7 @@ Run the enabled live sources with `python -m newsagg --live --output .local/news
 
 ## Danish sources
 
-Both sources attribute coverage to `dk-media`, with publisher country `DK` and language `da`. Subject geography stays unknown until classified. Their cadence is 288 minutes per source. For an immediate repeat check, add `--force`.
+Both sources attribute coverage to `dk-media`, with publisher country `DK` and language `da`. Subject geography stays unknown until classified. Their current minimum cadence is 270 minutes per source. For an immediate local repeat check, add `--force`.
 
 - DR's **Kort nyt** feed returns 20 entries with individual permalinks, including full articles linked from that section. The extractor reads the primary `NewsArticle` body. On 2026-11-24, two live cycles each returned 20 readable bodies and zero skips. IDs, original URLs, headlines, publication dates and first-seen timestamps matched across both cycles. The short-news index exposed 14 distinct short-news permalink anchors, 13 of which were in the collected snapshot. Coverage is limited to the feed window for that section. [DR Nyheder RSS](https://www.dr.dk/nyheder/service/feeds/allenyheder) · [Kort nyt index](https://www.dr.dk/nyheder/seneste)
 - The TV 2 collector reads up to 50 entries from the publisher's RSS and follows links to `nyheder.tv2.dk`. It extracts the main article's editorial text blocks, excluding embeds, teasers, headers and footers. For syndicated items, the archive retains the TV 2 permalink even if the page names a regional partner's canonical URL. The dated permalink anchors in the **Seneste** index overlapped with 10 of the 50 feed entries in a separate snapshot on 2026-11-24. The index exposed 27 such anchors. [TV 2 Nyheder RSS](https://feeds.services.tv2.dk/api/feeds/nyheder/rss) · [Seneste index](https://nyheder.tv2.dk/seneste)
@@ -82,7 +82,7 @@ Unknown fields, duplicate IDs, invalid timezone and unsafe URLs fail schema vali
 - Max 4 redirects, 8s per socket operation (the OS DNS lookup is not separately time-bounded), 1 MB/body, at least 1s between same-host requests; one bounded retry on 429/503 with capped `Retry-After`. No interactive login or protection bypass. Only XML/HTML/plain text MIME types are accepted; HTML parsing is deliberately minimal. Live retry and real-site legal/coverage verification are **not** asserted from mocks.
 - Generated records accept only allowlisted keys and reject suspicious credential-looking strings in public headlines and original links; public errors record categories, not raw exception messages. This reduces accidental leaks, but no offline filter can promise to detect arbitrary secrets embedded in normal-looking editorial text. Review generated changes before committing to a public repo.
 
-## Evidence and limitations — 2026-11-18
+## Foundation evidence and limitations — 2026-11-18
 
 Local fixture run: `python -m compileall -q newsagg tests` passed; `python -m unittest discover -s tests -v` **25 tests passed**; two consecutive CLI fixture runs returned `ok` then `idle` and maintained **4 unique items** (2 RSS + 2 HTML index), without duplicates. Unit tests exercise RSS, Atom, undated items, HTML body extraction, bad links, stable URL identity, per-source fault isolation, partial extraction, pagination, cadence, malformed NDJSON, public projection rejection, private/mixed DNS, robots failure/disallow, redirect rejection, content size/MIME, rate limit and retry cadence. Tests use fake network transport; **no live publisher smoke was performed** and no production deploy was attempted. The later 2026-11-22 review CI run is recorded below.
 
@@ -110,7 +110,11 @@ A second code and security review of [PR #13](https://github.com/vokerg/NewsAggr
 
 **Observed GitHub Actions evidence:** the `Collector foundation / offline-collector` PR workflow, [run 44990763618](https://github.com/vokerg/NewsAggregator/actions/runs/44990763618), completed successfully on 2026-11-22 against review head `3528f343f4f8cc28e2a37a7e6eca05765512c1bf`. Logs show **32 tests passed** on Python 3.12, no test failures, and consecutive fixture CLI results `ok` then `idle` with **4 unique items**. Documentation-only commits after this review must still get their own green head check before merge.
 
-A full wall-clock DNS timeout and stricter article parsing require a separate production readiness check before enabling live source collection. Remaining limitations are intentionally out of scope: no live publisher smoke, per-source production selectors/language detection, verified rights policy, hosted collection schedule, full-text private archive, or guaranteed multi-file transaction. The advisory cursor is not a feed pagination token. The static public projection contains no body text, but metadata publishing still requires operator review.
+This review covered the offline foundation. Later sections record the
+hosted rollout and live evidence. DNS resolution still lacks a separate
+wall-clock deadline. Publisher-specific extraction and language detection
+vary by adapter. The advisory cursor records observed progress. Public
+metadata publishing requires operator review.
 
 ## Scheduled collection
 
@@ -128,4 +132,7 @@ Actions secret. Completed checkpoints are retained for 30 days. If the last
 successful upload is known but its checkpoint is unavailable, restoration
 stops with an error. Retain a reviewed archive for long-term storage. Start a
 new workflow dispatch to resume from the latest checkpoint after a failed
-run. [Scheduled digest review](LLM_DIGESTS.md#review-a-scheduled-edition).
+run. If the retained checkpoint is unavailable, preserve any existing
+copies and recover the latest one before resuming. The hosted restore script
+only discovers retained workflow artifacts. Restoring a copy from outside
+Actions needs an operator-managed recovery. [Scheduled digest review](LLM_DIGESTS.md#review-a-scheduled-edition).
