@@ -282,3 +282,13 @@ kept the citations, and published both editions. The recovery regression
 test verifies that an invalid draft remains private and that a repaired
 copy must pass the same approval checks.
 [Hosted backfill](https://github.com/vokerg/NewsAggregator/actions/runs/46303597714).
+
+### Reviewed release staging
+
+The operator command staged two decrypted hosted bundles against the live
+release. Both previews retained 268 records, 40 ABOUT annotations, five
+digests and the last active partial collection report. Restaging the
+already published Russian independent edition kept the digest archive
+identical. The fixture tests cover an older bundle alongside a newer
+editorial record, and reject a draft from a different input revision
+without leaving a partially staged release.

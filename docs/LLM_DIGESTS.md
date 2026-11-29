@@ -145,26 +145,31 @@ perspective. Review the prose, verification findings and cited publishers
 in each available `luna-runs/PERSPECTIVE/` folder. If synthesis output fails
 validation, the encrypted bundle may include `unvalidated-draft.json`.
 Treat that file as a private candidate. Repair the prose, labels or source
-lists in a separate copy, then pass it to `approve` for full validation.
-An unedited rejected draft cannot be approved. Review the candidate metadata
-diff for publication, then copy the matching `items.ndjson` and
-`status.json` into `data/public/`. Preserve any separately reviewed
-commits made since the draft. A mismatched merged archive and status
-require a new validated projection before publication.
+lists in a separate copy alongside its original journal and frozen snapshot.
 
-Approve the edited draft and validate the combined release locally.
+Stage the explicitly reviewed draft or drafts against the current checked-out
+catalog. Use one `--draft` per approved edition. Omit `--draft` for a
+metadata-only release.
 
 ```sh
-python -m newsagg.llm_digest approve REVIEW_DIR/luna-runs/PERSPECTIVE/draft.json
-python -m newsagg.publish --archive data/public/items.ndjson \
-  --registry config/sources.json --status data/public/status.json \
-  --digests data/public/digests.json --output .local/review-catalog
+python -m newsagg.review_release --bundle REVIEW_DIR \
+  --draft REVIEW_DIR/luna-runs/PERSPECTIVE/reviewed.json \
+  --output .local/reviewed-release
+node scripts/validate-catalog.cjs .local/reviewed-release/catalog
 ```
 
-Commit the reviewed metadata, coverage report and approved digest together
-through the normal Pages release. The reader
-shows ordered prose first and groups links under Sources. Frozen input
-provenance and body coverage appear in the details section.
+The command checks that each draft belongs to the bundle’s input revision.
+It preserves separately reviewed items and ABOUT annotations, keeps the
+latest actual collection report when a later run only reports idle, and
+validates the merged publication. The new output directory contains
+`data-public/` and a static `catalog/` preview. The command leaves the
+checkout and bundle untouched and makes no model or network requests.
+
+Review the staged metadata and digest diff before copying the three approved
+files from `data-public/` into `data/public/`. If a newer reviewed commit
+arrives, stage again against the updated checkout in a fresh output directory.
+Commit the approved files through the normal Pages release. The reader shows
+the story before expandable sources and provenance.
 
 ### Confirm the operating state
 
