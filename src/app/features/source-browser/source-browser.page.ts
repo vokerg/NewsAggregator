@@ -5,16 +5,20 @@ import {
   inject,
   signal,
 } from "@angular/core";
+import { DatePipe } from "@angular/common";
 import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
 import { RouterLink } from "@angular/router";
+import { map, of, switchMap } from "rxjs";
 import { NEWS_READ_REPOSITORY } from "../../core/data-access/news-read-repository";
 import { DiscoveryItem } from "../../core/models/news";
+import { SourceCoverage } from "../../core/models/source-coverage";
 
 export interface CatalogSource {
   readonly id: string;
   readonly name: string;
   readonly count: number;
   readonly perspectives: readonly string[];
+  readonly coverage?: SourceCoverage;
 }
 
 /** Only sources represented by public catalog items appear here. */
@@ -51,11 +55,16 @@ export function summarizeCatalogSources(
 type SourceState =
   | { kind: "loading" }
   | { kind: "error" }
-  | { kind: "ready"; revision: string; sources: readonly CatalogSource[] };
+  | {
+      kind: "ready";
+      revision: string;
+      runAt?: string;
+      sources: readonly CatalogSource[];
+    };
 
 @Component({
   selector: "app-source-browser",
-  imports: [RouterLink],
+  imports: [RouterLink, DatePipe],
   templateUrl: "./source-browser.page.html",
   styleUrl: "./source-browser.page.css",
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -65,6 +74,18 @@ export class SourceBrowserPage {
   private readonly destroyRef = inject(DestroyRef);
 
   readonly state = signal<SourceState>({ kind: "loading" });
+  readonly statusLabels = {
+    ok: "Successful",
+    partial: "Partial",
+    failed: "Failed",
+    idle: "Skipped by cadence",
+  };
+  readonly reasonLabels = {
+    body_unavailable: "Some article text could not be retrieved.",
+    robots_disallowed: "The publisher’s robots policy blocked retrieval.",
+    bad_item: "Some publisher records could not be processed.",
+    fetch_error: "A retrieval error occurred.",
+  };
 
   constructor() {
     this.reload();
@@ -74,14 +95,42 @@ export class SourceBrowserPage {
     this.state.set({ kind: "loading" });
     this.repository
       .loadDiscovery()
-      .pipe(takeUntilDestroyed(this.destroyRef))
+      .pipe(
+        switchMap((catalog) =>
+          (catalog.revision.startsWith("fixture-")
+            ? of(null)
+            : this.repository.loadSourceCoverage(catalog.revision)
+          ).pipe(map((coverage) => ({ catalog, coverage }))),
+        ),
+        takeUntilDestroyed(this.destroyRef),
+      )
       .subscribe({
-        next: (catalog) =>
+        next: ({ catalog, coverage }) => {
+          const sources = new Map(
+            summarizeCatalogSources(catalog.items).map((source) => [
+              source.id,
+              source,
+            ]),
+          );
+          for (const capture of coverage?.sources ?? []) {
+            const source = sources.get(capture.id) ?? {
+              id: capture.id,
+              name: capture.name,
+              count: 0,
+              perspectives: [],
+            };
+            sources.set(capture.id, { ...source, coverage: capture });
+          }
           this.state.set({
             kind: "ready",
             revision: catalog.revision,
-            sources: summarizeCatalogSources(catalog.items),
-          }),
+            runAt: coverage?.run_at,
+            sources: Array.from(sources.values()).sort(
+              (a, b) =>
+                a.name.localeCompare(b.name) || a.id.localeCompare(b.id),
+            ),
+          });
+        },
         error: () => this.state.set({ kind: "error" }),
       });
   }

@@ -156,7 +156,18 @@ class PublisherTests(unittest.TestCase):
         status_path.write_text(json.dumps(status), encoding="utf-8")
         result = publish(self.archive, REGISTRY, self.output, status=status_path)
         self.assertEqual(result["coverage_status"], "partial")
+        coverage_path = self.output / "coverage.json"
+        coverage = self.load(coverage_path)
+        self.assertEqual(coverage["run_at"], status["run_at"])
+        self.assertEqual(coverage["revision"], result["revision"])
+        self.assertEqual(coverage["sources"], [
+            {"id": "example-rss", "name": "Fictional RSS Publisher", "status": "partial",
+             "discovered": 1, "extracted": 0, "skipped": 1, "reason": "bad_item"},
+            {"id": "example-web", "name": "Fictional Web Publisher", "status": "idle",
+             "discovered": 0, "extracted": 0, "skipped": 0, "reason": None},
+        ])
         self.assertNotEqual(result["revision"], publish(self.archive, REGISTRY, self.output)["revision"])
+        self.assertFalse(coverage_path.exists())
         publish(self.archive, REGISTRY, self.output, status=status_path)
         status["total_item_count"] = 2
         status_path.write_text(json.dumps(status), encoding="utf-8")

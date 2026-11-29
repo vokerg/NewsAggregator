@@ -33,6 +33,7 @@
       "name": "catalog-pages",
       "urls": [
         "/catalog/search.json",
+        "/catalog/coverage.json",
         "/catalog/days/**",
         "/catalog/metadata/**",
         "/catalog/items/**",

@@ -135,11 +135,10 @@ def _write(root: Path, path: str, value: object) -> None:
 
 
 
-def _coverage(status_path: Path | None, sources: dict, timezone_name: str,
-              item_count: int) -> str:
-    """Project only a verified status enum, never source errors or URLs."""
+def _collection_report(status_path: Path | None, sources: dict, timezone_name: str,
+                       item_count: int) -> dict | None:
     if status_path is None:
-        return "unknown"
+        return None
     data = json.loads(status_path.read_text(encoding="utf-8"))
     expected_keys = {"schema_version", "run_at", "timezone", "status",
                      "configured_count", "enabled_count", "total_item_count", "sources"}
@@ -171,7 +170,26 @@ def _coverage(status_path: Path | None, sources: dict, timezone_name: str,
                else "failed" if all(s == "failed" for s in attempted) else "partial")
     if data["status"] != derived:
         raise ValidationError("collector coverage conflicts with source states")
-    return derived
+    return data
+
+
+def _coverage(status_path: Path | None, sources: dict, timezone_name: str,
+              item_count: int) -> str:
+    report = _collection_report(status_path, sources, timezone_name, item_count)
+    return report["status"] if report else "unknown"
+
+
+def _source_coverage(report: dict, sources: dict, revision: str) -> dict:
+    if len(report["sources"]) > 1_000:
+        raise ValidationError("source coverage report exceeds publisher bound")
+    reasons = {"body_unavailable", "robots_disallowed", "bad_item"}
+    rows = []
+    for source_id, status in sorted(report["sources"].items()):
+        error = status["error_code"]
+        rows.append({"id": source_id, "name": sources[source_id].display_name,
+                     **{key: status[key] for key in ("status", "discovered", "extracted", "skipped")},
+                     "reason": error if error in reasons else "fetch_error" if error else None})
+    return {"schema_version": 1, "revision": revision, "run_at": report["run_at"], "sources": rows}
 
 
 def catalog_revision(items: list[dict], coverage_status: str) -> str:
@@ -186,7 +204,8 @@ def publish(archive: Path, registry: Path, output: Path, *, status: Path | None 
     timezone_name, configured = load_registry(registry)
     sources = {s.source_id: s for s in configured}
     items = _load_rows(archive, sources)
-    coverage_status = _coverage(status, sources, timezone_name, len(items))
+    report = _collection_report(status, sources, timezone_name, len(items))
+    coverage_status = report["status"] if report else "unknown"
     digest_document = (json.loads(digests.read_text(encoding="utf-8")) if digests
                        else {"schema_version": 1, "digests": []})
     digest_index, digest_entries = project_digests(digest_document, items)
@@ -220,6 +239,8 @@ def publish(archive: Path, registry: Path, output: Path, *, status: Path | None 
         root = Path(stage) / "catalog"
         root.mkdir()
         _write(root, "manifest.json", manifest)
+        if report:
+            _write(root, "coverage.json", _source_coverage(report, sources, revision))
         _write(root, "digests/index.json", digest_index)
         for digest in digest_entries:
             _write(root, f"digests/{digest['day']}/{digest['perspective_id']}.json", digest)

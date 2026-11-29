@@ -153,10 +153,11 @@ The committed metadata and coverage report describe a bounded collection
 snapshot. Each subsequent data update is a reviewed commit to the same paths.
 
 Optional: also commit the matching reviewed `data/public/status.json`.
-The publisher validates it and projects only `coverage_status` (unknown if
-absent) so the UI does not imply complete source coverage. Use
-`--status data/public/status.json` for a matching local export; the Pages
-workflow automatically includes it when present.
+The publisher validates it and includes aggregate coverage in the manifest and
+per-source counts in `catalog/coverage.json`. The Sources page displays the
+published run time and any partial or failed sources. Without a reviewed report,
+the reader shows coverage as unavailable. The Pages workflow uses the matching
+`--status data/public/status.json` when present.
 
 ### Review corrections (issue #4)
 The revision includes collection coverage and the format/page-size policy. The

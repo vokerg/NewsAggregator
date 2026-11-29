@@ -27,6 +27,7 @@ for (const group of groups) {
 assert(groups[0].urls.includes("/catalog/manifest.json"));
 for (const required of [
   "/catalog/search.json",
+  "/catalog/coverage.json",
   "/catalog/days/**",
   "/catalog/metadata/**",
   "/catalog/items/**",
@@ -92,6 +93,7 @@ if (dist) {
   );
   for (const url of [
     "/NewsAggregator/catalog/search.json",
+    "/NewsAggregator/catalog/coverage.json?rev=data-example",
     "/NewsAggregator/catalog/days/2026-11-18/0.json",
     "/NewsAggregator/catalog/metadata/example-1.json",
     "/NewsAggregator/catalog/digests/index.json",

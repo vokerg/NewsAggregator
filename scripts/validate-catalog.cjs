@@ -10,7 +10,7 @@ const root = path.resolve(process.argv[2] || "public/catalog");
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "catalog-validator-"));
 try {
   const models = path.resolve(__dirname, "../src/app/core/models");
-  for (const name of ["news", "catalog-parser", "catalog-index", "article-parser", "digest"]) {
+  for (const name of ["news", "catalog-parser", "catalog-index", "article-parser", "digest", "source-coverage"]) {
     const source = fs.readFileSync(path.join(models, name + ".ts"), "utf8");
     const result = ts.transpileModule(source, {
       compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
@@ -21,6 +21,7 @@ try {
   const { parseCatalogIndex, parseIndexedPage, parseDiscovery, sameDiscovery } = require(path.join(tmp, "catalog-index.js"));
   const { parseArticleDocument } = require(path.join(tmp, "article-parser.js"));
   const { parseDigestIndex, parseDigest } = require(path.join(tmp, "digest.js"));
+  const { parseSourceCoverage } = require(path.join(tmp, "source-coverage.js"));
   const expected = new Set();
   function read(relative) {
     const full = path.join(root, relative);
@@ -34,6 +35,14 @@ try {
     assert(index.revision.startsWith("fixture-"), "Only the labeled demo may use v1");
     items = index.items;
   } else {
+    if (index.coverage_status && index.coverage_status !== "unknown") {
+      const coverage = parseSourceCoverage(read("coverage.json"), index.revision);
+      const attempted = coverage.sources.filter((source) => source.status !== "idle");
+      const aggregate = attempted.length === 0 ? "idle"
+        : attempted.every((source) => source.status === "ok") ? "ok"
+        : attempted.every((source) => source.status === "failed") ? "failed" : "partial";
+      assert.equal(aggregate, index.coverage_status);
+    }
     const rows = parseDiscovery(read("search.json"), index);
     items = index.pages.flatMap(page => parseIndexedPage(
       read(`days/${page.day}/${page.part}.json`), index, page
