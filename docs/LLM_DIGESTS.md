@@ -123,3 +123,28 @@ frozen inputs and six of the eight citations. DR supplied the other two
 citations. The newer Danish digest revises the earlier manual 38-item
 freeze with one later-observed article that was eligible for the same
 closed window. The original freeze remains in the repository history.
+
+## Review a scheduled edition
+
+The collection workflow runs at 00:17, 05:05, 09:53, 14:41 and 19:29
+Europe/Copenhagen time. The 00:17 run can generate one Danish draft for the
+previous local calendar day, including a verification pass within the $0.02
+estimate ceiling. It skips an already published edition and a window with
+no eligible records or failed collection. Other perspectives use the manual
+Luna workflow. GitHub can delay or drop scheduled runs during heavy load.
+[GitHub Actions scheduling](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule).
+
+Use the same review key and download procedure above. The nightly bundle's
+`collection/public/` directory contains the exact candidate metadata and
+coverage used for the draft. If the bundle contains a draft, review its
+prose, flagged issues and cited publishers. Review the candidate metadata
+diff for publication, then copy the matching `items.ndjson` and
+`status.json` into `data/public/`. Preserve any separately reviewed
+commits made since the draft. A mismatched merged archive and status
+require a new validated projection before publication.
+
+Run `python -m newsagg.llm_digest approve REVIEW_DIR/luna-run/draft.json`
+using the reviewed metadata. Commit the reviewed metadata, coverage report
+and approved digest together through the normal Pages release. The reader
+shows ordered prose first and groups links under Sources. Frozen input
+provenance and body coverage appear in the details section.

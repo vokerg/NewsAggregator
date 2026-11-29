@@ -1,0 +1,140 @@
+name: Scheduled news collection
+
+on:
+  schedule:
+    - cron: '17 0 * * *'
+      timezone: Europe/Copenhagen
+    - cron: '5 5 * * *'
+      timezone: Europe/Copenhagen
+    - cron: '53 9 * * *'
+      timezone: Europe/Copenhagen
+    - cron: '41 14 * * *'
+      timezone: Europe/Copenhagen
+    - cron: '29 19 * * *'
+      timezone: Europe/Copenhagen
+  workflow_dispatch:
+    inputs:
+      review:
+        description: Prepare the previous day’s review bundle (may call Luna)
+        type: boolean
+        default: false
+
+permissions:
+  actions: read
+  contents: read
+
+concurrency:
+  group: scheduled-news-collection
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      NIGHTLY: ${{ (github.event_name == 'schedule' && github.event.schedule == '17 0 * * *') || inputs.review }}
+    steps:
+      - name: Check the run attempt
+        if: github.run_attempt != 1
+        run: |
+          echo '::error::Dispatch a new run to resume from the most recent checkpoint.'
+          exit 1
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Restore the previous collection checkpoint
+        env:
+          GH_TOKEN: ${{ github.token }}
+          COLLECTION_CHECKPOINT_KEY: ${{ secrets.COLLECTION_CHECKPOINT_KEY }}
+        run: |
+          if [[ -z "$COLLECTION_CHECKPOINT_KEY" ]]; then
+            echo '::error::COLLECTION_CHECKPOINT_KEY is required.'
+            exit 1
+          fi
+          bash scripts/restore-collection.sh
+      - name: Collect enabled sources
+        shell: bash
+        run: |
+          archive="$RUNNER_TEMP/collection/public/items.ndjson"
+          python -m newsagg.scheduled seed data/public/items.ndjson "$archive"
+          status=0
+          python -m newsagg --live --output "$RUNNER_TEMP/collection" || status=$?
+          if [[ "$status" -gt 2 || ! -f "$RUNNER_TEMP/collection/public/status.json" ]]; then
+            exit 1
+          fi
+      - name: Encrypt the collection checkpoint
+        env:
+          COLLECTION_CHECKPOINT_KEY: ${{ secrets.COLLECTION_CHECKPOINT_KEY }}
+        shell: bash
+        run: |
+          root="$RUNNER_TEMP/collection"
+          files=(collection/public/items.ndjson collection/state.json)
+          if [[ -f "$root/research/items.ndjson" ]]; then
+            files+=(collection/research/items.ndjson)
+          fi
+          tar -czf "$RUNNER_TEMP/checkpoint.tar.gz" -C "$RUNNER_TEMP" "${files[@]}"
+          gpg --batch --quiet --pinentry-mode loopback --passphrase-fd 0 \
+            --cipher-algo AES256 --output "$RUNNER_TEMP/checkpoint.gpg" \
+            --symmetric "$RUNNER_TEMP/checkpoint.tar.gz" <<< "$COLLECTION_CHECKPOINT_KEY"
+      - name: Upload collection checkpoint
+        uses: actions/upload-artifact@v4
+        with:
+          name: collection-checkpoint
+          path: ${{ runner.temp }}/checkpoint.gpg
+          if-no-files-found: error
+          retention-days: 30
+      - name: Select a closed Danish digest window
+        if: env.NIGHTLY == 'true'
+        id: nightly
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REVIEW_CERTIFICATE: ${{ vars.DIGEST_REVIEW_CERTIFICATE }}
+        shell: bash
+        run: |
+          printf '%s\n' "$REVIEW_CERTIFICATE" > "$RUNNER_TEMP/reviewer.pem"
+          openssl x509 -in "$RUNNER_TEMP/reviewer.pem" -checkend 0 -noout
+          printf 'certificate check' | openssl cms -encrypt -binary -aes-256-gcm \
+            -outform DER -out /dev/null "$RUNNER_TEMP/reviewer.pem"
+          dispatch=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" --jq '.created_at')
+          plan=$(python -m newsagg.scheduled plan --perspective dk-media \
+            --archive "$RUNNER_TEMP/collection/public/items.ndjson" \
+            --status "$RUNNER_TEMP/collection/public/status.json" \
+            --dispatched-at "$dispatch")
+          jq -c . <<< "$plan"
+          {
+            echo "day=$(jq -r '.day' <<< "$plan")"
+            echo "generate=$(jq -r '.reason == ""' <<< "$plan")"
+            echo 'ready=true'
+          } >> "$GITHUB_OUTPUT"
+      - name: Generate the Danish draft
+        if: steps.nightly.outputs.generate == 'true'
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          DIGEST_DAY: ${{ steps.nightly.outputs.day }}
+        run: |
+          python -m newsagg.llm_digest --archive "$RUNNER_TEMP/collection/public/items.ndjson" \
+            run --day "$DIGEST_DAY" --perspective dk-media --live --verify --max-usd 0.02 \
+            --status "$RUNNER_TEMP/collection/public/status.json" --run-dir "$RUNNER_TEMP/luna-run"
+      - name: Encrypt the nightly review package
+        if: ${{ !cancelled() && steps.nightly.outputs.ready == 'true' }}
+        id: review
+        shell: bash
+        run: |
+          files=(collection/public/items.ndjson collection/public/status.json)
+          if [[ -f "$RUNNER_TEMP/luna-run/run.json" ]]; then
+            files+=(luna-run)
+          fi
+          tar -C "$RUNNER_TEMP" -czf - "${files[@]}" | openssl cms -encrypt -binary \
+            -aes-256-gcm -outform DER -out "$RUNNER_TEMP/luna-review.cms" "$RUNNER_TEMP/reviewer.pem"
+          echo 'ready=true' >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() && steps.review.outputs.ready == 'true' }}
+        with:
+          name: luna-review
+          path: ${{ runner.temp }}/luna-review.cms
+          if-no-files-found: error
+          retention-days: 7

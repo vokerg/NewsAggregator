@@ -111,3 +111,21 @@ A second code and security review of [PR #13](https://github.com/vokerg/NewsAggr
 **Observed GitHub Actions evidence:** the `Collector foundation / offline-collector` PR workflow, [run 44990763618](https://github.com/vokerg/NewsAggregator/actions/runs/44990763618), completed successfully on 2026-11-22 against review head `3528f343f4f8cc28e2a37a7e6eca05765512c1bf`. Logs show **32 tests passed** on Python 3.12, no test failures, and consecutive fixture CLI results `ok` then `idle` with **4 unique items**. Documentation-only commits after this review must still get their own green head check before merge.
 
 A full wall-clock DNS timeout and stricter article parsing require a separate production readiness check before enabling live source collection. Remaining limitations are intentionally out of scope: no live publisher smoke, per-source production selectors/language detection, verified rights policy, hosted collection schedule, full-text private archive, or guaranteed multi-file transaction. The advisory cursor is not a feed pagination token. The static public projection contains no body text, but metadata publishing still requires operator review.
+
+## Scheduled collection
+
+The **Scheduled news collection** workflow offers five Copenhagen-local
+collection times. Enabled sources currently have a 270-minute minimum between
+attempts, giving the nominal 288-minute slots room for ordinary scheduler
+delays. The collector continues to honor each source's adapter, robots policy
+and cadence. A manual dispatch runs collection; enabling the review option
+also prepares the preceding day's Danish review bundle when eligible.
+
+The workflow restores its most recent collection checkpoint and merges new
+reviewed public records before collecting. Checkpoints contain archive
+metadata and cadence state, encrypted using the `COLLECTION_CHECKPOINT_KEY`
+Actions secret. Completed checkpoints are retained for 30 days. If the last
+successful upload is known but its checkpoint is unavailable, restoration
+stops with an error. Retain a reviewed archive for long-term storage. Start a
+new workflow dispatch to resume from the latest checkpoint after a failed
+run. [Scheduled digest review](LLM_DIGESTS.md#review-a-scheduled-edition).

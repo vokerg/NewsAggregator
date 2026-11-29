@@ -232,3 +232,18 @@ separate work.
 The [Luna experiment](LLM_DIGESTS.md) implements these passes as an opt-in
 offline publisher workflow. Its reviewed draft extends the digest projection
 with synthesis text, model and prompt provenance, and body availability.
+
+## Hosted collection and daily draft generation
+
+GitHub Actions runs five Copenhagen-local collection opportunities a day.
+Read-only workflow jobs carry the collector's cumulative metadata archives
+and cadence state between runners in an encrypted checkpoint. Reviewed
+committed items are also merged into that checkpoint before the next
+collection. The checkpoint is temporary, while reviewed commits remain the
+durable public catalog.
+
+The after-midnight run prepares a Danish draft for the fixed prior local
+day, keyed to the workflow creation date. Frozen IDs, publisher metadata,
+draft and journal are packaged to the reviewer's certificate. A separate
+reviewed commit promotes the selected digest and its matching metadata.
+The reader shows the model-assisted prose before the expandable source list.

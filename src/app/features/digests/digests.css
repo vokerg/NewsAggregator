@@ -11,7 +11,7 @@
 .back-link,
 .digest-links a,
 .headline,
-.original {
+.article-record {
   display: flex;
   align-items: center;
   min-height: 2.75rem;
@@ -31,6 +31,7 @@
 
 .topic,
 .coverage,
+.digest-sources,
 .provenance {
   margin-block: 1.25rem;
   padding: clamp(0.85rem, 3vw, 1.4rem);
@@ -64,10 +65,17 @@
   font-weight: 650;
 }
 
-.original {
+.article-record {
   font-size: 0.9rem;
 }
 
+.digest-story {
+  max-width: 68ch;
+  font-size: 1.125rem;
+  line-height: 1.65;
+}
+
+.digest-sources summary,
 .provenance summary {
   cursor: pointer;
   min-height: 2.75rem;
