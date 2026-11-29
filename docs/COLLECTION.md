@@ -43,7 +43,12 @@ The first five-feed live run started at 18:59:13 UTC on 2026-11-24 and completed
 - **UNIAN** is included for comparison with the `corroboration-needed` editorial label. IMI put it below 50% in the same sample. The aggregate findings describe the outlet's practices during the monitoring period. The collector reads up to 20 items from its main Ukrainian edition. Hromadske, Babel and Ukrainska Pravda also exceeded 95% and are candidates for a second reference. [IMI monitoring](https://imi.org.ua/monitorings/novyny-pid-chas-vijny-analiz-standartiv-onlajn-media-v-tretomu-kvartali-2026-roku) · [UNIAN publisher RSS](https://rss.unian.net/site/news_ukr.rss) · [UNIAN terms](https://www.unian.ua/static/siterules)
 - **Rossiya 24** carries the `state-owned` and `propaganda` editorial labels and the `ru-state-media` perspective. The EU lists it among Kremlin-backed outlets subject to broadcasting restrictions. The collector samples up to 10 episodes of **Факты**, a programme listed on the official channel page. It reads HTML listings and episode pages for the original title, permalink, upload date when available, and the broadcaster's own description. The source covers this programme's archive. No stream, video, audio, or transcript is retrieved or stored. [Official channel](https://smotrim.ru/channel/3) · [Programme archive](https://smotrim.ru/brand/40925) · [EU Council listing](https://www.consilium.europa.eu/en/policies/sanctions-against-russia-explained/)
 
-Rossiya 24 uses the `local_only` profile. Its records go to `research/items.ndjson` under the chosen local output directory. The ordinary `public/items.ndjson` and `public/status.json` exclude that source. CLI status includes both archives. The research archive is for personal monitoring and is excluded from the public projection.
+Rossiya 24 uses the same `metadata_only` profile as the other live sources.
+Episode titles, original page URLs, upload dates, and provenance go to
+`public/items.ndjson`. Coverage appears in `public/status.json`. Publisher
+descriptions are omitted from the public records. An existing output
+directory retains its previous `research/items.ndjson` archive. A new
+live observation creates or updates its public metadata record.
 
 Two targeted live runs on 2026-11-24 at 19:10:34 and 19:11:57 UTC each collected 20 UNIAN articles, 20 Suspilne articles, and 10 Rossiya 24 episode records with zero skips or source errors. The repeat run saved titles, upload dates and publisher descriptions for all 10 episodes. The 50 IDs, original URLs, titles and dates were stable across runs. Archive validation confirmed that all 10 Rossiya 24 records were confined to the research output.
 

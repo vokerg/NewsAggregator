@@ -199,3 +199,19 @@ publisher's descriptions and video remain outside the public dataset.
 Select **RU state propaganda** in the same **View from** menu as other media
 perspectives. The shareable URL uses `view=ru-state-propaganda` and maps to
 the archived `ru-state-media` ID. Rossiya 24 is the source for this edition.
+
+## 2026-11-29 — Rossiya 24 in the public catalog
+
+The registry now applies the same metadata-only publication profile to
+Rossiya 24 as to the other live sources. Ten validated episodes from the
+07:30:47 UTC collection were backfilled with the original archive IDs,
+headlines, URLs and observation times. The public projection omits the
+publisher descriptions. The source appears under the existing
+`ru-state-media` perspective.
+
+The 12:13:32 UTC collection and a targeted retry at 12:16:44 UTC both
+reported a network error for Rossiya 24. The release retains the full-run
+failure status for that source and includes its earlier verified records.
+There are 198 records in revision `data-ee49c8ed0a3b722cd89f9ab0`, including
+the 140 records from the prior release, 48 other newly collected records,
+and the 10 backfilled episodes.

@@ -201,9 +201,12 @@ def run(registry: list[Source], fetcher, output: Path, *, now: datetime, force: 
         public_sources = {source.source_id for source in public_registry} | {
             item["source_id"] for item in public_items.values()
         }
-        research_sources = {source.source_id for source in registry if source.rights_profile == "local_only"} | {
-            item["source_id"] for item in research_items.values()
-        }
+        # Explicit metadata-only configuration permits new public observations
+        # while retaining historical research records in their original archive.
+        metadata_only = {source.source_id for source in public_registry if source.rights_profile == "metadata_only"}
+        research_sources = {source.source_id for source in registry if source.rights_profile == "local_only"} | (
+            {item["source_id"] for item in research_items.values()} - metadata_only
+        )
         if public_sources & research_sources:
             raise ValidationError("source archive policy changed; use a separate output directory")
         state = _read_json(state_path, {"schema_version": 1, "sources": {}})
@@ -290,4 +293,4 @@ def run(registry: list[Source], fetcher, output: Path, *, now: datetime, force: 
         _atomic(state_path, json.dumps(state, ensure_ascii=False, indent=2, sort_keys=True) + "\n")
         public_status = _status(public_registry, sources_status, len(public_items), now_text, timezone_name)
         _atomic(status_path, json.dumps(public_status, ensure_ascii=False, indent=2, sort_keys=True) + "\n")
-        return _status(registry, sources_status, len(public_items) + len(research_items), now_text, timezone_name)
+        return _status(registry, sources_status, len(public_items.keys() | research_items.keys()), now_text, timezone_name)
