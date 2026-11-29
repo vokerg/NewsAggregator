@@ -1,6 +1,6 @@
 # NewsAggregator — agent operating contract
 
-The public NewsAggregator reader is deployed to GitHub Pages from reviewed commits. GitHub Actions schedules five collection slots per day for the enabled sources in `config/sources.json`, including Rossiya 24. The after-midnight run can prepare a Danish Luna draft for the previous Copenhagen day. Other digest perspectives are on demand. An editor reviews and commits the public catalog and digest for publication. See [the operating runbook](docs/LLM_DIGESTS.md#review-a-scheduled-edition).
+The public NewsAggregator reader is deployed to GitHub Pages from reviewed commits. GitHub Actions schedules five collection slots per day for the enabled sources in `config/sources.json`, including Rossiya 24. The after-midnight run can prepare a Luna draft for each eligible configured perspective from the previous Copenhagen day. Closed days can also be requested on demand. An editor reviews and commits the public catalog and digest for publication. See [the operating runbook](docs/LLM_DIGESTS.md#review-a-scheduled-edition).
 
 ## Mandatory context
 

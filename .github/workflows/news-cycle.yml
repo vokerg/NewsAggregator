@@ -15,9 +15,12 @@ on:
   workflow_dispatch:
     inputs:
       review:
-        description: Prepare the previous day’s review bundle (may call Luna)
+        description: Prepare a review bundle for all eligible perspectives (may call Luna)
         type: boolean
         default: false
+      day:
+        description: Optional closed day for backfill (YYYY-MM-DD)
+        type: string
 
 permissions:
   actions: read
@@ -87,12 +90,13 @@ jobs:
           path: ${{ runner.temp }}/checkpoint.gpg
           if-no-files-found: error
           retention-days: 30
-      - name: Select a closed Danish digest window
+      - name: Plan the closed day across media perspectives
         if: env.NIGHTLY == 'true'
         id: nightly
         env:
           GH_TOKEN: ${{ github.token }}
           REVIEW_CERTIFICATE: ${{ vars.DIGEST_REVIEW_CERTIFICATE }}
+          BACKFILL_DAY: ${{ inputs.day }}
         shell: bash
         run: |
           printf '%s\n' "$REVIEW_CERTIFICATE" > "$RUNNER_TEMP/reviewer.pem"
@@ -100,33 +104,49 @@ jobs:
           printf 'certificate check' | openssl cms -encrypt -binary -aes-256-gcm \
             -outform DER -out /dev/null "$RUNNER_TEMP/reviewer.pem"
           dispatch=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" --jq '.created_at')
-          plan=$(python -m newsagg.scheduled plan --perspective dk-media \
-            --archive "$RUNNER_TEMP/collection/public/items.ndjson" \
-            --status "$RUNNER_TEMP/collection/public/status.json" \
-            --dispatched-at "$dispatch")
-          jq -c . <<< "$plan"
+          args=(plan --archive "$RUNNER_TEMP/collection/public/items.ndjson"
+                --status "$RUNNER_TEMP/collection/public/status.json" --dispatched-at "$dispatch")
+          if [[ -n "$BACKFILL_DAY" ]]; then
+            args+=(--day "$BACKFILL_DAY")
+          fi
+          python -m newsagg.scheduled "${args[@]}" > "$RUNNER_TEMP/digest-plan.json"
+          jq -c '.[]' "$RUNNER_TEMP/digest-plan.json"
           {
-            echo "day=$(jq -r '.day' <<< "$plan")"
-            echo "generate=$(jq -r '.reason == ""' <<< "$plan")"
+            echo "generate=$(jq -r 'any(.[]; .reason == "")' "$RUNNER_TEMP/digest-plan.json")"
             echo 'ready=true'
           } >> "$GITHUB_OUTPUT"
-      - name: Generate the Danish draft
+      - name: Generate eligible drafts
         if: steps.nightly.outputs.generate == 'true'
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
-          DIGEST_DAY: ${{ steps.nightly.outputs.day }}
+        shell: bash
         run: |
-          python -m newsagg.llm_digest --archive "$RUNNER_TEMP/collection/public/items.ndjson" \
-            run --day "$DIGEST_DAY" --perspective dk-media --live --verify --max-usd 0.02 \
-            --status "$RUNNER_TEMP/collection/public/status.json" --run-dir "$RUNNER_TEMP/luna-run"
+          plan="$RUNNER_TEMP/digest-plan.json"
+          count=$(jq '[.[] | select(.reason == "")] | length' "$plan")
+          if [[ "$count" -gt 5 ]]; then
+            echo '::error::Eligible editions exceed the five-digest budget for one run.'
+            exit 1
+          fi
+          mkdir -p "$RUNNER_TEMP/luna-runs"
+          result=0
+          while IFS=$'\t' read -r day perspective; do
+            if ! python -m newsagg.llm_digest --archive "$RUNNER_TEMP/collection/public/items.ndjson" \
+              run --day "$day" --perspective "$perspective" --live --verify --max-usd 0.02 \
+              --status "$RUNNER_TEMP/collection/public/status.json" \
+              --run-dir "$RUNNER_TEMP/luna-runs/$perspective"; then
+              echo "::warning::Digest generation failed for $perspective."
+              result=1
+            fi
+          done < <(jq -r '.[] | select(.reason == "") | [.day, .perspective] | @tsv' "$plan")
+          exit "$result"
       - name: Encrypt the nightly review package
         if: ${{ !cancelled() && steps.nightly.outputs.ready == 'true' }}
         id: review
         shell: bash
         run: |
-          files=(collection/public/items.ndjson collection/public/status.json)
-          if [[ -f "$RUNNER_TEMP/luna-run/run.json" ]]; then
-            files+=(luna-run)
+          files=(collection/public/items.ndjson collection/public/status.json digest-plan.json)
+          if [[ -d "$RUNNER_TEMP/luna-runs" ]]; then
+            files+=(luna-runs)
           fi
           tar -C "$RUNNER_TEMP" -czf - "${files[@]}" | openssl cms -encrypt -binary \
             -aes-256-gcm -outform DER -out "$RUNNER_TEMP/luna-review.cms" "$RUNNER_TEMP/reviewer.pem"

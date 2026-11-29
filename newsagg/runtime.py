@@ -6,6 +6,7 @@ import fcntl
 import json
 import os
 from pathlib import Path
+import re
 import tempfile
 from typing import Any
 
@@ -93,8 +94,12 @@ def _validate_item(row: dict[str, Any], *, local_only: bool) -> None:
     profiles = {"local_only"} if local_only else {"unknown", "metadata_only", "licensed_text"}
     if row["body_publication_status"] != "not_published" or row["rights_profile"] not in profiles:
         raise ValidationError("unauthorized public body")
-    if row["about_country_codes"] != []:  # classification is outside issue #8
-        raise ValidationError("unsupported subject classification")
+    countries = row["about_country_codes"]
+    if (not isinstance(countries, list) or len(countries) > 50
+            or any(not isinstance(code, str) or not re.fullmatch(r"[A-Z]{2}", code)
+                   for code in countries)
+            or len(set(countries)) != len(countries)):
+        raise ValidationError("invalid subject country codes")
     if row["publisher_country"] is not None and (not isinstance(row["publisher_country"], str) or len(row["publisher_country"]) != 2 or not row["publisher_country"].isupper()):
         raise ValidationError("invalid country")
     if (not isinstance(row["language"], str) or len(row["language"]) > 16 or

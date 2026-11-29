@@ -1,4 +1,5 @@
 from copy import deepcopy
+from datetime import date, timedelta
 import unittest
 
 from newsagg.digests import freeze_digest, project_digests
@@ -59,6 +60,14 @@ class DigestTests(unittest.TestCase):
         self.assertEqual(digest["groups"], [])
         with self.assertRaises(ValidationError):
             freeze([], day="2026-03-29", frozen_at="2026-03-29T21:59:59Z")
+
+    def test_archive_keeps_more_than_120_closed_editions(self):
+        days = [(date(2026, 1, 1) + timedelta(days=offset)).isoformat()
+                for offset in range(121)]
+        snapshots = [freeze([], day=day, frozen_at="2026-10-26T00:00:00Z") for day in days]
+        index, entries = project_digests({"schema_version": 1, "digests": snapshots}, [])
+        self.assertEqual(len(entries), 121)
+        self.assertEqual(index["entries"][-1]["day"], days[0])
 
     def test_rejects_unknown_cross_perspective_and_duplicate_citations(self):
         items = [

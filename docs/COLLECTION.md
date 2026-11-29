@@ -123,7 +123,8 @@ collection times. Enabled sources currently have a 270-minute minimum between
 attempts, giving the nominal 288-minute slots room for ordinary scheduler
 delays. The collector continues to honor each source's adapter, robots policy
 and cadence. A manual dispatch runs collection; enabling the review option
-also prepares the preceding day's Danish review bundle when eligible.
+also prepares a review bundle for eligible perspectives. Supply a closed
+day to backfill an older edition.
 
 The workflow restores its most recent collection checkpoint and merges new
 reviewed public records before collecting. Checkpoints contain archive
