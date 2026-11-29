@@ -8,6 +8,7 @@ import { provideRouter } from "@angular/router";
 import { RouterTestingHarness } from "@angular/router/testing";
 import { describe, expect, it } from "vitest";
 import { routes } from "../../app.routes";
+import { parseDigestIndex } from "../../core/models/digest";
 import { DigestDetailPage } from "./digest-detail.page";
 import { DigestListPage } from "./digest-list.page";
 
@@ -67,6 +68,16 @@ function detail(http: HttpTestingController) {
 }
 
 describe("Daily digests", () => {
+  it("keeps older editions indexed beyond the original archive limit", () => {
+    const entries = Array.from({ length: 121 }, (_, offset) => ({
+      day: new Date(Date.UTC(2026, 0, offset + 1)).toISOString().slice(0, 10),
+      perspective_id: "dk-media",
+    }));
+    expect(
+      parseDigestIndex({ schema_version: 1, revision, entries }).entries,
+    ).toEqual(entries);
+  });
+
   it("links to a dated perspective and resolves evidence with its publisher and provenance", async () => {
     const http = start();
     const harness = await RouterTestingHarness.create();

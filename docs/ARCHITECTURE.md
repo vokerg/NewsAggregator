@@ -239,17 +239,17 @@ committed items are also merged into that checkpoint before the next
 collection. The checkpoint is temporary, while reviewed commits remain the
 durable public catalog.
 
-The after-midnight run prepares a Danish draft for the fixed prior local
-day, keyed to the workflow creation date. Frozen IDs, publisher metadata,
+The after-midnight run plans a draft for each eligible configured
+perspective for the fixed prior local day. Frozen IDs, publisher metadata,
 draft and journal are packaged to the reviewer's certificate. A separate
 reviewed commit promotes the selected digest and its matching metadata.
 The reader shows the model-assisted prose before the expandable source list.
 
-The scheduled path targets Danish media. Each run selects the prior
-calendar day from the workflow creation timestamp in the configured
-timezone. A missed trigger requires a manual backfill. Published windows
+Each scheduled run selects the prior calendar day from the workflow
+creation timestamp in the configured timezone. A manual dispatch accepts
+an explicit closed day. A missed trigger requires a manual backfill. Published windows
 keep their frozen inputs until an explicit reviewed revision. Checkpoints
 expire after 30 days and nightly review bundles after seven days. Reviewed
-public commits are durable. The current shared digest schema accepts 120
-published editions. Longer retention will need a larger or partitioned
-digest index before that limit is reached.
+public commits are durable. The current shared digest schema accepts 2,000
+published editions. Subject geography is an editorial tag on the archive
+record. An unclassified record remains unknown.

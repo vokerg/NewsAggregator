@@ -259,3 +259,13 @@ visited feed and Danish digest offline. An unvisited digest showed the
 retryable error and recovered when connectivity returned. The physical iPhone
 connected over the local network. Its locked state blocked Safari launch.
 [Frontend verification](FRONTEND.md#deployed-pwa-verification--2026-11-29).
+
+## All-perspective digest and ABOUT rollout
+
+The scheduled plan uses the enabled public source registry to evaluate
+each perspective for a single closed day. The review bundle records which
+editions ran and why others were skipped. The 268-record release preserves
+the previous 198 item IDs and publisher links, and includes 40 reviewed
+subject-geography annotations. Unknown geography remains explicit. The
+producer and reader share a 2,000-edition limit and unit tests cover
+retention past the former 120-edition limit.

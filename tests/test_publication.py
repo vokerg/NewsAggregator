@@ -71,6 +71,21 @@ class PublisherTests(unittest.TestCase):
         self.assertEqual(first, second)
         self.assertEqual((self.output / "manifest.json").read_bytes(), before)
 
+    def test_reviewed_subject_geography_is_distinct_from_publisher_metadata(self):
+        row = self.row(2)
+        row["about_country_codes"] = ["UA"]
+        self.write([row])
+        publish(self.archive, REGISTRY, self.output)
+        projection = self.load(self.output / "search.json")["rows"][0]
+        self.assertEqual(projection["about_country_codes"], ["UA"])
+        self.assertEqual(projection["perspective_ids"], ["dk-media"])
+        self.assertEqual(projection["publisher_country"], "DK")
+        for invalid in (["ua"], ["UA", "UA"], ["DNK"]):
+            with self.subTest(invalid=invalid), self.assertRaises(ValidationError):
+                row["about_country_codes"] = invalid
+                self.write([row])
+                publish(self.archive, REGISTRY, self.output)
+
     def test_fails_closed_without_erasing_previous_catalog(self):
         row = self.row(3)
         self.write([row])

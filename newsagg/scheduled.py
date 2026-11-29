@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 import argparse
-from datetime import datetime, timedelta
+from datetime import date, datetime, timedelta
 import json
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -22,29 +22,44 @@ def seed_archive(reviewed: Path, checkpoint: Path) -> None:
     _write_items(checkpoint, collected_items)
 
 
-def digest_plan(archive: Path, status: Path, registry: Path, published: Path,
-                dispatched_at: datetime, freeze_at: datetime, perspective: str) -> dict:
+def digest_plans(archive: Path, status: Path, registry: Path, published: Path,
+                 dispatched_at: datetime, freeze_at: datetime, *,
+                 day: str | None = None) -> list[dict]:
+    if dispatched_at.utcoffset() is None:
+        raise ValidationError("dispatch timestamp requires a timezone")
     zone, configured = load_registry(registry)
     sources = {source.source_id: source for source in configured}
-    day = (dispatched_at.astimezone(ZoneInfo(zone)).date() - timedelta(days=1)).isoformat()
+    perspectives = sorted({p for source in configured if source.enabled
+                           and source.rights_profile != "local_only" for p in source.perspective_ids})
+    local_day = dispatched_at.astimezone(ZoneInfo(zone)).date()
+    requested = date.fromisoformat(day) if day else local_day - timedelta(days=1)
+    if requested >= local_day:
+        raise ValidationError("requested digest day has not closed")
+    selected_day = requested.isoformat()
     rows = _load_rows(archive, sources)
     coverage = _coverage(status, sources, zone, len(rows))
+    revision = catalog_revision(rows, coverage)
     existing = json.loads(published.read_text(encoding="utf-8"))["digests"]
-    snapshot = freeze_digest(
-        rows, day=day, perspective=perspective, timezone_name=zone,
-        frozen_at=utc_iso(freeze_at), revision=catalog_revision(rows, coverage),
-        coverage=coverage, groups=[],
-    )
-    count = len(snapshot["inputs"])
-    if any(entry["day"] == day and entry["perspective_id"] == perspective for entry in existing):
-        reason = "already published"
-    elif coverage == "failed":
-        reason = "collection failed"
-    elif count == 0:
-        reason = "no eligible records"
-    else:
+    published_keys = {(entry["day"], entry["perspective_id"]) for entry in existing}
+    plans = []
+    for perspective in perspectives:
+        snapshot = freeze_digest(
+            rows, day=selected_day, perspective=perspective, timezone_name=zone,
+            frozen_at=utc_iso(freeze_at), revision=revision, coverage=coverage, groups=[],
+        )
+        count = len(snapshot["inputs"])
         reason = ""
-    return {"day": day, "input_count": count, "coverage": coverage, "reason": reason}
+        if (selected_day, perspective) in published_keys:
+            reason = "already published"
+        elif coverage == "failed":
+            reason = "collection failed"
+        elif count == 0:
+            reason = "no eligible records"
+        elif count == 1:
+            reason = "only one eligible record"
+        plans.append({"day": selected_day, "perspective": perspective, "input_count": count,
+                      "coverage": coverage, "reason": reason})
+    return plans
 
 
 def main() -> None:
@@ -59,16 +74,14 @@ def main() -> None:
     plan.add_argument("--registry", type=Path, default=Path("config/sources.json"))
     plan.add_argument("--published", type=Path, default=Path("data/public/digests.json"))
     plan.add_argument("--dispatched-at", required=True, type=datetime.fromisoformat)
-    plan.add_argument("--perspective", required=True)
+    plan.add_argument("--day", help="Explicit closed day for manual backfill")
     args = parser.parse_args()
     if args.command == "seed":
         seed_archive(args.reviewed, args.checkpoint)
     else:
-        if args.dispatched_at.utcoffset() is None:
-            raise ValidationError("dispatch timestamp requires a timezone")
-        print(json.dumps(digest_plan(
+        print(json.dumps(digest_plans(
             args.archive, args.status, args.registry, args.published,
-            args.dispatched_at, datetime.now(tz=args.dispatched_at.tzinfo), args.perspective,
+            args.dispatched_at, datetime.now(tz=args.dispatched_at.tzinfo), day=args.day,
         )))
 
 

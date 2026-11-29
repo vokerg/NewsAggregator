@@ -127,19 +127,22 @@ closed window. The original freeze remains in the repository history.
 ## Review a scheduled edition
 
 The collection workflow runs at 00:17, 05:05, 09:53, 14:41 and 19:29
-Europe/Copenhagen time. The 00:17 run can generate one Danish draft for the
-previous local calendar day, including a verification pass within the $0.02
-estimate ceiling. It skips an already published edition and a window with
-no eligible records or failed collection. Other perspectives use the manual
-Luna workflow. GitHub can delay or drop scheduled runs during heavy load.
-For a missed day, dispatch the manual Luna workflow with the explicit date
-after the matching metadata has been reviewed and committed.
+Europe/Copenhagen time. The 00:17 run plans drafts for the previous local
+calendar day across the five configured media perspectives. It skips
+published editions, perspectives with fewer than two eligible records, and
+wholly failed collection. Each draft has a $0.02 estimate ceiling including
+verification, with a $0.10 combined ceiling across five drafts. Failures
+are isolated to each perspective. GitHub can delay or drop scheduled runs.
+For a missed day, manually dispatch **Scheduled news collection** with
+`review=true` and the explicit closed date. The separate Luna workflow
+remains available for one perspective from the committed archive.
 [GitHub Actions scheduling](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule).
 
 Use the same review key and download procedure above. The nightly bundle's
 `collection/public/` directory contains the exact candidate metadata and
-coverage used for the draft. If the bundle contains a draft, review its
-prose, flagged issues and cited publishers. Review the candidate metadata
+coverage used for the drafts. Read `digest-plan.json` for disposition by
+perspective. Review the prose, verification findings and cited publishers
+in each available `luna-runs/PERSPECTIVE/` folder. Review the candidate metadata
 diff for publication, then copy the matching `items.ndjson` and
 `status.json` into `data/public/`. Preserve any separately reviewed
 commits made since the draft. A mismatched merged archive and status
@@ -148,7 +151,7 @@ require a new validated projection before publication.
 Approve the edited draft and validate the combined release locally.
 
 ```sh
-python -m newsagg.llm_digest approve REVIEW_DIR/luna-run/draft.json
+python -m newsagg.llm_digest approve REVIEW_DIR/luna-runs/PERSPECTIVE/draft.json
 python -m newsagg.publish --archive data/public/items.ndjson \
   --registry config/sources.json --status data/public/status.json \
   --digests data/public/digests.json --output .local/review-catalog
@@ -171,4 +174,4 @@ A successful collection or encrypted review bundle can coexist with an
 older public revision. Check the date and perspective in the reader after
 the reviewed merge. A successful manual run verifies the workflow steps.
 The first clock-triggered run establishes whether the scheduler delivered.
-The public site currently uses a 120-edition digest index.
+The public site uses a 2,000-edition digest index.

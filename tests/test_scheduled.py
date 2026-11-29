@@ -1,12 +1,13 @@
 from datetime import datetime
+import json
 import tempfile
 from pathlib import Path
 import unittest
 
 from newsagg.__main__ import FixtureFetcher
-from newsagg.models import load_registry
+from newsagg.models import ValidationError, load_registry
 from newsagg.runtime import _read_items, _write_items, run
-from newsagg.scheduled import digest_plan, seed_archive
+from newsagg.scheduled import digest_plans, seed_archive
 
 
 class ScheduledNewsTest(unittest.TestCase):
@@ -22,13 +23,14 @@ class ScheduledNewsTest(unittest.TestCase):
             observed = _read_items(archive)
             ids = sorted(observed)
             reviewed = root / "reviewed.ndjson"
-            _write_items(reviewed, {id_: observed[id_] for id_ in ids[:2]})
+            annotated = {**observed[ids[0]], "about_country_codes": ["UA"]}
+            _write_items(reviewed, {ids[0]: annotated, ids[1]: observed[ids[1]]})
             _write_items(archive, {id_: observed[id_] for id_ in ids[1:]})
             seed_archive(reviewed, archive)
             second = run(registry, fetcher, root, now=first, timezone_name=zone)
 
             self.assertEqual(second["status"], "idle")
-            self.assertEqual(_read_items(archive), observed)
+            self.assertEqual(_read_items(archive), {**observed, ids[0]: annotated})
 
     def test_dispatch_time_selects_the_closed_day_even_after_midnight_delay(self):
         fixtures = Path(__file__).parent / "fixtures"
@@ -42,18 +44,27 @@ class ScheduledNewsTest(unittest.TestCase):
                 root, now=dispatched, timezone_name=zone)
             published = root / "digests.json"
             published.write_text('{"digests": []}', encoding="utf-8")
+            configured = json.loads(registry_path.read_text())
+            configured["sources"][1]["perspective_ids"].append("ua-media")
+            review_registry = root / "registry.json"
+            review_registry.write_text(json.dumps(configured), encoding="utf-8")
             paths = (root / "public/items.ndjson", root / "public/status.json",
-                     registry_path, published)
-            plan = digest_plan(*paths, dispatched, freeze, "dk-media")
-            self.assertEqual(plan["day"], "2026-11-17")
-            self.assertGreater(plan["input_count"], 0)
-            self.assertEqual(plan["reason"], "")
-            self.assertEqual(digest_plan(*paths, dispatched, freeze, "ua-media")["reason"],
-                             "no eligible records")
+                     review_registry, published)
+            danish, ukrainian = digest_plans(*paths, dispatched, freeze)
+            self.assertEqual(danish["day"], "2026-11-17")
+            self.assertEqual(danish["perspective"], "dk-media")
+            self.assertGreater(danish["input_count"], 0)
+            self.assertEqual(danish["reason"], "")
+            self.assertEqual(ukrainian["perspective"], "ua-media")
+            self.assertEqual(ukrainian["reason"], "no eligible records")
 
             published.write_text(
                 '{"digests": [{"day": "2026-11-17", "perspective_id": "dk-media"}]}',
                 encoding="utf-8",
             )
-            self.assertEqual(digest_plan(*paths, dispatched, freeze, "dk-media")["reason"],
+            self.assertEqual(digest_plans(*paths, dispatched, freeze)[0]["reason"],
                              "already published")
+            earlier = digest_plans(*paths, dispatched, freeze, day="2026-11-16")
+            self.assertEqual(earlier[0]["day"], "2026-11-16")
+            with self.assertRaises(ValidationError):
+                digest_plans(*paths, dispatched, freeze, day="2026-11-18")

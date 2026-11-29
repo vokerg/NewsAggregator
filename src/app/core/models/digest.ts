@@ -65,7 +65,7 @@ export function parseDigestIndex(value: unknown): DigestIndex {
     typeof value["revision"] !== "string" ||
     !/^digests-[a-f0-9]{24}$/.test(value["revision"]) ||
     !Array.isArray(value["entries"]) ||
-    value["entries"].length > 120 ||
+    value["entries"].length > 2_000 ||
     !value["entries"].every(isDigestKey)
   ) {
     throw new Error("Unsupported digest index");

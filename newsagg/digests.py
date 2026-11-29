@@ -11,7 +11,7 @@ from zoneinfo import ZoneInfo
 
 from .models import ValidationError, check_public_text, parse_timestamp, utc_iso
 
-MAX_DIGESTS = 120
+MAX_DIGESTS = 2_000
 MAX_INPUTS = 500
 MAX_GROUPS = 12
 MAX_SELECTED = 48
