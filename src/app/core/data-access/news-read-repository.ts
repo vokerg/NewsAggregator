@@ -1,5 +1,6 @@
 import { InjectionToken } from "@angular/core";
 import { Observable } from "rxjs";
+import { CollectionCoverage } from "../models/source-coverage";
 import { FeedFilters } from "../models/news-filtering";
 import { DiscoveryItem, NewsArticle, NewsCatalog } from "../models/news";
 
@@ -10,6 +11,8 @@ export interface NewsReadRepository {
     revision: string;
     items: readonly DiscoveryItem[];
   }>;
+  /** null means coverage was unavailable for this catalog revision. */
+  loadSourceCoverage(revision: string): Observable<CollectionCoverage | null>;
   /** null means unknown ID; catalog errors fail, body errors retain metadata. */
   loadArticle(id: string): Observable<NewsArticle | null>;
 }

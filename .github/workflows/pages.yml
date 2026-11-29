@@ -20,6 +20,7 @@ jobs:
     outputs:
       catalog_revision: ${{ steps.dataset.outputs.catalog_revision }}
       digest_revision: ${{ steps.dataset.outputs.digest_revision }}
+      coverage_hash: ${{ steps.dataset.outputs.coverage_hash }}
     permissions:
       contents: read
       pages: read
@@ -84,6 +85,10 @@ jobs:
             digest_revision=$(jq -er '.revision' dist/news-aggregator/browser/catalog/digests/index.json)
             echo "digest_revision=$digest_revision" >> "$GITHUB_OUTPUT"
           fi
+          if test -f dist/news-aggregator/browser/catalog/coverage.json; then
+            coverage_hash=$(sha256sum dist/news-aggregator/browser/catalog/coverage.json | cut -d ' ' -f 1)
+            echo "coverage_hash=$coverage_hash" >> "$GITHUB_OUTPUT"
+          fi
       - uses: actions/configure-pages@v5
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
       - uses: actions/upload-pages-artifact@v3
@@ -106,28 +111,33 @@ jobs:
       - name: Publish validated GitHub Pages artifact
         id: deployment
         uses: actions/deploy-pages@v4
-      - name: Verify published catalog and digest revisions
+      - name: Verify published catalog, digests and source coverage
         env:
           SITE_URL: ${{ steps.deployment.outputs.page_url }}
           EXPECTED_REVISION: ${{ needs.build.outputs.catalog_revision }}
           DIGEST_REVISION: ${{ needs.build.outputs.digest_revision }}
+          COVERAGE_HASH: ${{ needs.build.outputs.coverage_hash }}
         shell: bash
         run: |
           test -n "$SITE_URL" && test -n "$EXPECTED_REVISION" || exit 1
-          verify_revision() {
-            local path="$1" expected="$2"
+          verify_asset() {
+            local path="$1" expected="$2" mode="${3:-revision}" actual
             for attempt in {1..12}; do
-              if curl --fail --silent --show-error --max-time 10 "${SITE_URL%/}/catalog/$path?release=$expected" |
-                jq -e --arg revision "$expected" '.revision == $revision' > /dev/null; then
-                echo "Published $path revision $expected verified."
+              if actual=$(curl --fail --silent --show-error --max-time 10 "${SITE_URL%/}/catalog/$path?release=$expected" |
+                if [[ "$mode" == hash ]]; then sha256sum | cut -d ' ' -f 1; else jq -er '.revision'; fi
+              ) && [[ "$actual" == "$expected" ]]; then
+                echo "Published $path $mode $expected verified."
                 return 0
               fi
               if (( attempt < 12 )); then sleep 5; fi
             done
-            echo "::error::Pages did not serve $path revision $expected."
+            echo "::error::Pages did not serve $path with expected $mode $expected."
             return 1
           }
-          verify_revision manifest.json "$EXPECTED_REVISION"
+          verify_asset manifest.json "$EXPECTED_REVISION"
           if test -n "$DIGEST_REVISION"; then
-            verify_revision digests/index.json "$DIGEST_REVISION"
+            verify_asset digests/index.json "$DIGEST_REVISION"
+          fi
+          if test -n "$COVERAGE_HASH"; then
+            verify_asset coverage.json "$COVERAGE_HASH" hash
           fi

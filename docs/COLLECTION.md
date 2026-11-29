@@ -45,7 +45,8 @@ The first five-feed live run started at 18:59:13 UTC on 2026-11-24 and completed
 
 Rossiya 24 uses the same `metadata_only` profile as the other live sources.
 Episode titles, original page URLs, upload dates, and provenance go to
-`public/items.ndjson`. Coverage appears in `public/status.json`. Publisher
+`public/items.ndjson`. Coverage appears in `public/status.json` and the
+reviewed report feeds the public Sources page. Publisher
 descriptions are omitted from the public records. An existing output
 directory retains its previous `research/items.ndjson` archive. A new
 live observation creates or updates its public metadata record.

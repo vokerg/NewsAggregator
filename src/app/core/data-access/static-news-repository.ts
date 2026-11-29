@@ -28,6 +28,10 @@ import {
   NewsItem,
 } from "../models/news";
 import { FeedFilters, filterNews } from "../models/news-filtering";
+import {
+  CollectionCoverage,
+  parseSourceCoverage,
+} from "../models/source-coverage";
 import { NewsReadRepository } from "./news-read-repository";
 
 @Injectable({ providedIn: "root" })
@@ -68,6 +72,17 @@ export class StaticNewsRepository implements NewsReadRepository {
             ),
       ),
     );
+  }
+
+  loadSourceCoverage(revision: string): Observable<CollectionCoverage | null> {
+    return this.http
+      .get<unknown>(this.asset(`coverage.json?rev=${revision}`), {
+        headers: { "Cache-Control": "no-cache" },
+      })
+      .pipe(
+        map((value) => parseSourceCoverage(value, revision)),
+        catchError(() => of(null)),
+      );
   }
 
   private query(

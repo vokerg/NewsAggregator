@@ -182,11 +182,13 @@ on the actual site: CI/build success alone is **not** deployment evidence.
 
 When a matching committed collector `status.json` accompanies the archive, the
 publisher validates the status version, timestamps, source-ID set, row counts,
-total item count and aggregate state before projecting only a
-`coverage_status` enum into the manifest. Without verified status this field
-is `unknown` (not a claim of completeness); the UI distinguishes unknown,
-partial and failed collection. The producer also enforces the registry
-publisher-host allowlist for original URLs.
+total item count and aggregate state. The manifest keeps its aggregate
+`coverage_status`. A separate, revision-keyed `catalog/coverage.json`
+projects the run timestamp, validated source counts and coarse reason
+labels. The Sources page can display a failed enabled source with zero
+archived articles. Missing coverage leaves browsing available. The report
+contains no feed endpoint or raw transport response. The producer also
+enforces the registry publisher-host allowlist for original URLs.
 
 ### Review corrections (issue #4)
 The revision includes collection coverage and the format/page-size policy. The

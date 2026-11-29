@@ -39,6 +39,62 @@ describe("SourceBrowserPage", () => {
     ]);
   });
 
+  it("shows the published report and a failed source with no archived articles", () => {
+    TestBed.configureTestingModule({
+      imports: [SourceBrowserPage],
+      providers: [
+        provideRouter([]),
+        {
+          provide: NEWS_READ_REPOSITORY,
+          useValue: {
+            loadDiscovery: () => of({ revision: "data-test", items: [item] }),
+            loadSourceCoverage: () =>
+              of({
+                run_at: "2026-11-19T10:00:00Z",
+                sources: [
+                  {
+                    id: "publisher",
+                    name: "Example publisher",
+                    status: "partial",
+                    discovered: 3,
+                    extracted: 1,
+                    skipped: 0,
+                    reason: "body_unavailable",
+                  },
+                  {
+                    id: "blocked",
+                    name: "Blocked publisher",
+                    status: "failed",
+                    discovered: 0,
+                    extracted: 0,
+                    skipped: 0,
+                    reason: "robots_disallowed",
+                  },
+                ],
+              }),
+          },
+        },
+      ],
+    });
+    const fixture = TestBed.createComponent(SourceBrowserPage);
+    fixture.detectChanges();
+    const root = fixture.nativeElement as HTMLElement;
+    expect(root.querySelector("time")?.getAttribute("datetime")).toBe(
+      "2026-11-19T10:00:00Z",
+    );
+    const cards = root.querySelectorAll(".source-list li");
+    expect(cards[0]?.textContent).toContain("Blocked publisher");
+    expect(cards[0]?.textContent).toContain(
+      "The publisher’s robots policy blocked retrieval.",
+    );
+    expect(cards[0]?.querySelector("a")).toBeNull();
+    expect(cards[1]?.textContent).toContain("Partial");
+    expect(cards[1]?.textContent).toContain("3 discovered");
+    expect(
+      cards[1]?.querySelector('a[href="/news?source=publisher"]'),
+    ).not.toBeNull();
+  });
+
   it("shows catalog-derived source links and a synthetic-data warning", () => {
     TestBed.configureTestingModule({
       imports: [SourceBrowserPage],
