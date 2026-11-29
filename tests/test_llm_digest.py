@@ -106,6 +106,28 @@ class DigestExperimentTests(unittest.TestCase):
         with self.assertRaises(FileExistsError):
             self.run_experiment([{"item_ids": [self.ids[0]]}])
 
+    def test_rejected_synthesis_can_be_repaired_privately_before_publication(self):
+        groups = [
+            {"label": "Repeated label", "summary": "First report.", "item_ids": [self.ids[0]]},
+            {"label": "Repeated label", "summary": "Second report.", "item_ids": [self.ids[1]]},
+        ]
+        with self.assertRaisesRegex(ValidationError, "duplicate digest topic label"):
+            self.run_experiment([{"item_ids": self.ids[:2]}, {"groups": groups}])
+        folder = self.root / "run"
+        self.assertFalse((folder / "draft.json").exists())
+        unvalidated = folder / "unvalidated-draft.json"
+        catalog = self.root / "digests.json"
+        with self.assertRaises(ValidationError):
+            approve(unvalidated, catalog, list(self.items.values()), False)
+        self.assertFalse(catalog.exists())
+
+        repair = json.loads(unvalidated.read_text())
+        repair["digests"][0]["groups"][1]["label"] = "Second topic"
+        reviewed = folder / "draft.json"
+        reviewed.write_text(json.dumps(repair))
+        approve(reviewed, catalog, list(self.items.values()), False)
+        self.assertEqual(json.loads(catalog.read_text()), repair)
+
     def test_optional_pass_preserves_validated_draft_on_failure(self):
         answer = {"groups": [{"label": "Topic", "summary": "Publisher coverage.",
                               "item_ids": [self.ids[0]]}]}
