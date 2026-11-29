@@ -3,6 +3,9 @@ import { DiscoveryItem } from "./news";
 
 /** A separate unknown selection avoids mistaking missing classifications for a country. */
 export const UNKNOWN_FILTER_VALUE = "~unknown";
+export const RU_STATE_PERSPECTIVE_ID = "ru-state-media";
+export const RU_STATE_VIEW = "ru-state-propaganda";
+export const RU_STATE_LABEL = "RU state propaganda";
 
 export type FacetKey =
   | "view"
@@ -80,8 +83,9 @@ export function readFeedFilters(params: ParamMap): FeedFilters {
   const from = get(FILTER_QUERY_KEYS.from);
   const to = get(FILTER_QUERY_KEYS.to);
   const sort = get(FILTER_QUERY_KEYS.sort);
+  const view = get(FILTER_QUERY_KEYS.view);
   return {
-    view: get(FILTER_QUERY_KEYS.view),
+    view: view === RU_STATE_VIEW ? RU_STATE_PERSPECTIVE_ID : view,
     about: get(FILTER_QUERY_KEYS.about),
     source: get(FILTER_QUERY_KEYS.source),
     language: get(FILTER_QUERY_KEYS.language),
@@ -99,7 +103,10 @@ export function readFeedFilters(params: ParamMap): FeedFilters {
 
 export function feedFilterQueryParams(filters: FeedFilters): Params {
   return {
-    view: filters.view || null,
+    view:
+      filters.view === RU_STATE_PERSPECTIVE_ID
+        ? RU_STATE_VIEW
+        : filters.view || null,
     about: filters.about || null,
     source: filters.source || null,
     lang: filters.language || null,

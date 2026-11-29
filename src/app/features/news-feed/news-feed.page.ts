@@ -7,7 +7,7 @@ import {
   signal,
 } from "@angular/core";
 import { takeUntilDestroyed, toSignal } from "@angular/core/rxjs-interop";
-import { ActivatedRoute, Router, RouterLink } from "@angular/router";
+import { ActivatedRoute, Router } from "@angular/router";
 import { distinctUntilChanged, map, Subscription } from "rxjs";
 import { DiscoveryItem, NewsItem } from "../../core/models/news";
 import { NEWS_READ_REPOSITORY } from "../../core/data-access/news-read-repository";
@@ -17,9 +17,12 @@ import {
   feedFilterQueryParams,
   filterNews,
   readFeedFilters,
+  RU_STATE_LABEL,
+  RU_STATE_PERSPECTIVE_ID,
 } from "./news-filtering";
 import { NewsFiltersPanel } from "./news-filters";
 import { NewsCard } from "./news-card";
+import { StatePropagandaOutlook } from "./state-propaganda-outlook/state-propaganda-outlook";
 
 type FeedState =
   | { kind: "loading" }
@@ -40,7 +43,7 @@ type FeedState =
 
 @Component({
   selector: "app-news-feed",
-  imports: [NewsCard, NewsFiltersPanel, RouterLink],
+  imports: [NewsCard, NewsFiltersPanel, StatePropagandaOutlook],
   host: {
     "(window:focus)": "refreshOnReturn()",
     "(window:online)": "refreshOnReturn()",
@@ -70,11 +73,29 @@ export class NewsFeedPage {
   });
   readonly options = computed(() => {
     const state = this.state();
-    return buildFilterOptions(
+    const options = buildFilterOptions(
       state.kind === "ready" ? (state.discovery ?? state.items) : [],
       this.filters(),
     );
+    // A reviewed outlook can be available before this perspective has any
+    // published article records.
+    const statePropaganda = {
+      value: RU_STATE_PERSPECTIVE_ID,
+      label: RU_STATE_LABEL,
+    };
+    return {
+      ...options,
+      view: [
+        ...options.view.filter(
+          (option) => option.value !== statePropaganda.value,
+        ),
+        statePropaganda,
+      ],
+    };
   });
+  readonly showStateOutlook = computed(
+    () => this.filters().view === RU_STATE_PERSPECTIVE_ID,
+  );
   readonly count = computed(() => this.visibleItems().length);
 
   constructor() {

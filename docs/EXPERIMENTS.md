@@ -195,3 +195,7 @@ zero skips or source errors. The sample covers uploads from 11 to 26 November.
 The matched item IDs agreed with the previous 07:01:46 UTC run. The reader's
 outlook is an original, attributed analysis of this specific sample. The
 publisher's descriptions and video remain outside the public dataset.
+
+Select **RU state propaganda** in the same **View from** menu as other media
+perspectives. The shareable URL uses `view=ru-state-propaganda` and maps to
+the archived `ru-state-media` ID. Rossiya 24 is the source for this edition.
