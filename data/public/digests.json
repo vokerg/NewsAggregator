@@ -7,8 +7,8 @@
       "timezone": "Europe/Copenhagen",
       "window_start": "2026-11-27T23:00:00Z",
       "window_end": "2026-11-28T23:00:00Z",
-      "frozen_at": "2026-11-29T07:18:13Z",
-      "input_revision": "data-d511115479bb691e7970801b",
+      "frozen_at": "2026-11-29T18:31:20Z",
+      "input_revision": "data-ee49c8ed0a3b722cd89f9ab0",
       "coverage_status": "partial",
       "inputs": [
         {
@@ -82,6 +82,10 @@
         {
           "id": "tv2-nyheder-4b4cf2c3df6e8ae922a5bf53",
           "timestamp": "2026-11-28T10:32:18Z"
+        },
+        {
+          "id": "tv2-nyheder-4d82582ae1f24619658c50a1",
+          "timestamp": "2026-11-28T11:05:54Z"
         },
         {
           "id": "tv2-nyheder-5652387906b00fd862309412",
@@ -166,27 +170,86 @@
       ],
       "groups": [
         {
-          "label": "Data breaches at utilities and telecom providers",
-          "item_ids": [
-            "dr-nyheder-dc9dc2ac5bf0c1f1ba381627",
-            "tv2-nyheder-8213eaccab0254048d887419",
-            "tv2-nyheder-63f60b011e50b9f57e3b010e"
-          ]
-        },
-        {
-          "label": "Household emergency preparedness",
+          "label": "Denmark updates its household crisis guidance",
+          "summary": "DR reports that 3.2 million copies of Denmark’s revised preparedness leaflet are due to be distributed before the new year. Adults will also receive it via Digital Post. The ministry says the update adds guidance for people who may need extra help during a crisis.",
           "item_ids": [
             "dr-nyheder-d069e83911f430eb65b3ac7e"
           ]
         },
         {
-          "label": "Sport and fan safety",
+          "label": "Telecom breach reaches more Danish customers",
+          "summary": "TV 2 reports that the OnlineCity.io breach affected some customers of YouSee, Telmore and other TDC brands, alongside customers of ticket seller Billetten.dk. TDC said exposed data could include phone numbers, sender names and fragments of automated service messages. The full scope was still unclear.",
           "item_ids": [
-            "dr-nyheder-5daebee56aff1282d6ab36ec",
-            "dr-nyheder-6bb97662c2fc5589d459650d"
+            "tv2-nyheder-63f60b011e50b9f57e3b010e"
+          ]
+        },
+        {
+          "label": "Greenland’s doctor recruitment falls short",
+          "summary": "TV 2 reports that the recruitment agreement aimed to staff 100 full-time posts in Greenland’s health service. Six months in, Danske Regioner told the outlet that signed agreements covered the equivalent of four. TV 2 connects the shortfall to concerns about delays in examination and treatment.",
+          "item_ids": [
+            "tv2-nyheder-2a7c2c55209fc7ad97eebc80"
+          ]
+        },
+        {
+          "label": "Ukraine signals a wider campaign against Russian assets",
+          "summary": "TV 2 reports that President Volodymyr Zelenskyy plans to discuss operations beyond Ukraine with partners. Analysts cited by the outlet see the remarks as a signal that Ukraine intends to keep targeting Russian military and logistics assets beyond the immediate battlefield.",
+          "item_ids": [
+            "tv2-nyheder-17a991c78a1f4fb3e8c3f6de"
+          ]
+        },
+        {
+          "label": "TV 2 sees Spain’s election as a test for Europe",
+          "summary": "TV 2 frames Spain’s Sunday vote as a possible sign of a wider rightward shift in Europe. The outlet says polls put the conservative Partido Popular in contention to replace Pedro Sánchez’s Socialists, with Vox potentially pivotal.",
+          "item_ids": [
+            "tv2-nyheder-70b292152c7e1909e448971b"
+          ]
+        },
+        {
+          "label": "U.S. bank failure recalls earlier financial turmoil",
+          "summary": "TV 2 reports that United Fidelity failed in what the outlet describes as the largest U.S. bank failure since April 2024. U.S. authorities said customers’ funds would be preserved as they transferred to First Citizens. TV 2 recalls how earlier U.S. banking turmoil spread to Europe.",
+          "item_ids": [
+            "tv2-nyheder-80868aac890b65e9524393bd"
+          ]
+        },
+        {
+          "label": "Deadly explosion near an Afghan school",
+          "summary": "Citing Reuters, DR reports that an explosion near a school in Kunar killed at least ten pupils and injured up to 110. Afghanistan’s Interior Ministry said initial information pointed to an explosives depot belonging to a nearby mining company.",
+          "item_ids": [
+            "dr-nyheder-b5320f574af94f4ff5f70e12"
+          ]
+        },
+        {
+          "label": "Fatal stabbing in Gentofte",
+          "summary": "TV 2 reports that a 21-year-old man died after being stabbed in Gentofte and that police arrested a 19-year-old suspect. Police said they had found no indication at that stage of a gang connection.",
+          "item_ids": [
+            "tv2-nyheder-c997d74c5f0bac54a00e0d80"
           ]
         }
-      ]
+      ],
+      "synthesis": {
+        "body_item_ids": [
+          "dr-nyheder-b5320f574af94f4ff5f70e12",
+          "tv2-nyheder-17a991c78a1f4fb3e8c3f6de",
+          "tv2-nyheder-70b292152c7e1909e448971b",
+          "tv2-nyheder-80868aac890b65e9524393bd",
+          "tv2-nyheder-c997d74c5f0bac54a00e0d80",
+          "tv2-nyheder-63f60b011e50b9f57e3b010e",
+          "tv2-nyheder-2a7c2c55209fc7ad97eebc80",
+          "dr-nyheder-d069e83911f430eb65b3ac7e"
+        ],
+        "model": "gpt-6-luna",
+        "prompt_version": "perspective-digest-v1",
+        "shortlist": [
+          "dr-nyheder-b5320f574af94f4ff5f70e12",
+          "tv2-nyheder-17a991c78a1f4fb3e8c3f6de",
+          "tv2-nyheder-70b292152c7e1909e448971b",
+          "tv2-nyheder-80868aac890b65e9524393bd",
+          "tv2-nyheder-c997d74c5f0bac54a00e0d80",
+          "tv2-nyheder-63f60b011e50b9f57e3b010e",
+          "tv2-nyheder-2a7c2c55209fc7ad97eebc80",
+          "dr-nyheder-d069e83911f430eb65b3ac7e"
+        ]
+      }
     },
     {
       "day": "2026-11-28",
