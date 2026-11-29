@@ -17,6 +17,8 @@ jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    outputs:
+      catalog_revision: ${{ steps.dataset.outputs.catalog_revision }}
     permissions:
       contents: read
       pages: read
@@ -54,6 +56,7 @@ jobs:
           rm -r public/catalog
           mv "$RUNNER_TEMP/catalog-demo" public/catalog
       - name: Generate and validate release dataset
+        id: dataset
         shell: bash
         run: |
           if test -f data/public/items.ndjson; then
@@ -71,6 +74,8 @@ jobs:
           node scripts/validate-catalog.cjs dist/news-aggregator/browser/catalog
           diff -r public/catalog dist/news-aggregator/browser/catalog
           grep -q '<base href="/NewsAggregator/">' dist/news-aggregator/browser/index.html
+          revision=$(jq -er '.revision' dist/news-aggregator/browser/catalog/manifest.json)
+          echo "catalog_revision=$revision" >> "$GITHUB_OUTPUT"
       - uses: actions/configure-pages@v5
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
       - uses: actions/upload-pages-artifact@v3
@@ -93,3 +98,21 @@ jobs:
       - name: Publish validated GitHub Pages artifact
         id: deployment
         uses: actions/deploy-pages@v4
+      - name: Verify published catalog revision
+        env:
+          SITE_URL: ${{ steps.deployment.outputs.page_url }}
+          EXPECTED_REVISION: ${{ needs.build.outputs.catalog_revision }}
+        shell: bash
+        run: |
+          test -n "$SITE_URL" && test -n "$EXPECTED_REVISION" || exit 1
+          manifest_url="${SITE_URL%/}/catalog/manifest.json?release=$EXPECTED_REVISION"
+          for attempt in {1..12}; do
+            if curl --fail --silent --show-error --max-time 10 "$manifest_url" |
+              jq -e --arg revision "$EXPECTED_REVISION" '.revision == $revision' > /dev/null; then
+              echo "Published catalog revision $EXPECTED_REVISION verified."
+              exit 0
+            fi
+            if (( attempt < 12 )); then sleep 5; fi
+          done
+          echo "::error::Pages did not serve catalog revision $EXPECTED_REVISION."
+          exit 1

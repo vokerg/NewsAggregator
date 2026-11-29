@@ -1,6 +1,6 @@
 # NewsAggregator
 
-**Статус:** Python CLI поддерживает ручной сбор DR Nyheder, TV 2 Nyheder, обеих редакций NewsMaker, русской редакции Meduza, УНІАН и Суспільне Новини. Данные о выпусках «России 24» сохраняются в локальном исследовательском архиве. Angular shell (#1) и News Reader (#2) используют синтетические данные. Публикация данных, production hosting/PWA, планировщик и LLM-пайплайн остаются в работе.
+**Статус:** Python CLI поддерживает ручной сбор DR Nyheder, TV 2 Nyheder, обеих редакций NewsMaker, русской редакции Meduza, УНІАН и Суспільне Новини. Данные о выпусках «России 24» сохраняются в локальном исследовательском архиве. Angular News Reader показывает версионированный снимок реальных новостей из репозитория. Данные обновляются вручную через коммиты. Планировщик и LLM-пайплайн остаются в работе.
 
 NewsAggregator — персональный агрегатор мировых новостей с возможностью смотреть не только **что произошло**, но и **что разные медиасреды считают важным**. Пользователь самостоятельно формирует реестр источников, включая официальные, независимые, ангажированные и пропагандистские медиа. Система должна показывать их повестку с атрибуцией, а не незаметно нормализовать её под единый «объективный» обзор.
 
@@ -46,9 +46,7 @@ NewsAggregator — персональный агрегатор мировых н
 
 ## Следующий шаг
 
-Angular scaffold, маршрутизация, тесты и сборка реализованы в #1. PWA и GitHub Pages **не развёрнуты и не проверены**. Reader реализован на синтетических примерах в #2; следующий UI-этап — фильтры (#3). Не считать фикстуру реальной новостной лентой.
-
-Подтвердить первый источник и его URL, проверить на одном RSS- и одном web-источнике список заголовков, извлечение body, метки времени и повторяемость сохранения. Затем протестировать два этапа LLM на малом наборе с учётом цены и точности. Никаких утверждений о работающем сборе до фактического прогона.
+Следующий этап — воспроизводимые снимки фиксированного окна и сводки по медиаперспективам (#6). Первый источник из диктовки по-прежнему требует подтверждения имени и URL.
 
 ## Collector foundation (issue #8)
 
@@ -64,6 +62,8 @@ python -m newsagg --registry tests/fixtures/registry.json \
 Live network требует явного `--live` и подтверждённого/включённого источника с проверенными robots/terms. Публичное хранилище содержит **только metadata**; сырой HTML и полный текст не публикуются. CI проверяет только фикстуры, не реальные publisher endpoints.
 
 ## Angular frontend — issue #1
+
+*Historical implementation note.*
 
 A minimal, **read-only** Angular 22 shell is available in `src/` with a lazy news-feed route, responsive navigation, accessible empty/error/loading states, a reusable news card, and an injected typed static JSON repository. The committed `public/catalog/manifest.json` is a version-1 **synthetic reader fixture** with two invented items, not real news. This is not an operational or published reader and does not add a per-article LLM summary.
 
@@ -84,6 +84,8 @@ Issue #2 implements fixture-driven article details. Future work: #4 implements p
 
 ## Synthetic news reader — issue #2 (2026-11-22)
 
+*Historical implementation note.*
+
 The read-only Angular app now demonstrates feed cards and routes such as `/#/news/demo-danish-001`, with a separate validated public detail document for each item. `public/catalog/manifest.json` intentionally contains **two invented example records**, one with original *project-authored* text and one with explicitly rights-unavailable text. Every page containing those records is labelled as a demonstration. The `example.org` publisher links are placeholders. Data collected by the CLI has yet to be integrated into the Angular catalog.
 
 The temporary v1 catalog remains bounded to 500 metadata records; optional `tags` maintain backward compatibility with previous v1 catalogs. Item IDs must be path-safe ASCII identifiers (letter/digit first, then letters/digits/hyphens/underscores). Each item references a `catalog/items/<id>.json` document that must match its ID. A detail document contains either:
@@ -96,6 +98,8 @@ These are **data assertions supplied by the producer**, not proof of a license. 
 Run `npm ci && npm run format:check && npm run lint && npm run test:ci && npm run build:pages` under the supported Node version in `.nvmrc`. CI tests the reader using synthetic HTTP fixtures and confirms JSON assets are copied by the build. A [pre-merge headless Chrome smoke check](https://github.com/vokerg/NewsAggregator/actions/runs/45328893165) additionally passed for the built reader at five viewport widths, including keyboard skip focus, deep-link reload and body-error recovery. This is **not** evidence of deployed Pages, physical-device tests, or live publisher access. Partitioning, producer-side rights enforcement, and real data remain #4 and source onboarding.
 
 ## Discovery and filters — issue #3
+
+*Historical implementation note.*
 
 The Angular reader supports combinable, shareable URL filters on the synthetic catalog: **VIEW FROM** (media perspective), **ABOUT** (subject geography), source ID, language, publisher country, topic tag, editorial label and inclusive UTC date range. Date filtering and sorting use publication time when known, otherwise first-seen time. Missing classifications can be explicitly selected as unknown; no missing values are guessed. Sort modes are newest, oldest and source name.
 
@@ -128,9 +132,13 @@ language and publisher provenance remain distinct from ABOUT geography.
 On `main` pushes, `.github/workflows/pages.yml` builds the Pages artifact
 from any committed `data/public/items.ndjson`, otherwise preserving the
 clearly labelled synthetic demo. This workflow does **not** collect real
-news or commit publisher data itself. GitHub Pages source settings, the
-deployment run and a live `/NewsAggregator/` URL must be verified separately;
-the presence of a workflow does not establish the site is deployed.
+news or commit publisher data itself. With GitHub Actions selected under
+Settings → Pages, the workflow deploys the artifact and checks that the live
+manifest serves the same revision as the validated build.
+
+Open the [GitHub Pages reader](https://vokerg.github.io/NewsAggregator/).
+The committed metadata and coverage report describe a bounded collection
+snapshot. Each subsequent data update is a reviewed commit to the same paths.
 
 Optional: also commit the matching reviewed `data/public/status.json`.
 The publisher validates it and projects only `coverage_status` (unknown if
