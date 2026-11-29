@@ -1,6 +1,6 @@
-# Architecture notes — проектный контракт, не реализация
+# Architecture notes
 
-Статус: hypothesis-driven design, 2026-11-17. Читать вместе с PROJECT_BIBLE.md. Конкретные технологии и имена полей могут изменяться после экспериментов.
+Разделы 1–7 сохраняют исходный проектный контракт от 2026-11-17. Текущий пайплайн и принятые решения описаны ниже в разделах о публичной проекции, дневных сводках и плановом сборе. [PROJECT_BIBLE.md](../PROJECT_BIBLE.md).
 
 ## 1. Логические компоненты
 
@@ -165,11 +165,11 @@ retain the **original publisher URL** and per-item captured media perspective;
 ABOUT is never guessed from publisher country. Records with unpublishable
 rights or unknown publication status cannot acquire a public full text.
 
-The existing synthetic v1 catalog remains supported for development until
-a validated public archive is explicitly committed. A page is fetched only
+The development build retains the synthetic v1 fixture. Pages generates
+the real catalog from reviewed committed metadata. A page is fetched only
 when visited, and revisioned URLs force revalidation on data changes. Filters and source counts apply to the archive-wide compact discovery index;
-daily aggregations, rights-controlled personal full-text access and PWA offline
-caching remain separate follow-up work. Pagination,
+digest and PWA contracts are described below and in [FRONTEND.md](FRONTEND.md).
+Rights-controlled article-body access remains open. Pagination,
 metadata lookup and schema/index consistency are validated client-side.
 
 The Pages workflow runs after a push to `main`, or manually. When a
@@ -225,12 +225,9 @@ The public read model uses a compact, versioned
 `catalog/digests/index.json` and one detail document per day and perspective.
 The browser checks the digest revision and evidence IDs before display.
 The catalog's original article routes remain the canonical article targets.
-Initial topic groups are manually reviewed from headlines. Automated
-shortlisting, body synthesis, and the model comparison experiment remain
-separate work.
-
-The [Luna experiment](LLM_DIGESTS.md) implements these passes as an opt-in
-offline publisher workflow. Its reviewed draft extends the digest projection
+The first editions used editorial headline groups. The Luna workflow
+shortlists frozen IDs, fetches selected excerpts, and produces ordered
+prose for review. [Luna runbook](LLM_DIGESTS.md). Its reviewed draft extends the digest projection
 with synthesis text, model and prompt provenance, and body availability.
 
 ## Hosted collection and daily draft generation
@@ -247,3 +244,12 @@ day, keyed to the workflow creation date. Frozen IDs, publisher metadata,
 draft and journal are packaged to the reviewer's certificate. A separate
 reviewed commit promotes the selected digest and its matching metadata.
 The reader shows the model-assisted prose before the expandable source list.
+
+The scheduled path targets Danish media. Each run selects the prior
+calendar day from the workflow creation timestamp in the configured
+timezone. A missed trigger requires a manual backfill. Published windows
+keep their frozen inputs until an explicit reviewed revision. Checkpoints
+expire after 30 days and nightly review bundles after seven days. Reviewed
+public commits are durable. The current shared digest schema accepts 120
+published editions. Longer retention will need a larger or partitioned
+digest index before that limit is reached.

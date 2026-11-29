@@ -29,10 +29,11 @@ NewsAggregator — персональный агрегатор мировых н
 ## Документы
 
 - [PROJECT_BIBLE.md](PROJECT_BIBLE.md) — проектное видение, продуктовые инварианты, концепции и границы.
-- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) — проектируемый поток данных, модели, временные окна, LLM и UI.
+- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) — поток данных, модели, временные окна, LLM и UI.
 - [docs/FRONTEND.md](docs/FRONTEND.md) — решение по Angular, компонентной архитектуре, статическим ресурсам и responsive/PWA.
 - [docs/EXPERIMENTS.md](docs/EXPERIMENTS.md) — упорядоченный план проверок, нерешённые вопросы и критерии доказательств.
-- [docs/COLLECTION.md](docs/COLLECTION.md) — работающий fixture-only CLI-коллектор, source registry, ограничения безопасности, тесты и результаты #8.
+- [docs/COLLECTION.md](docs/COLLECTION.md) — источники, локальный и плановый сбор, восстановление состояния и результаты проверок.
+- [docs/LLM_DIGESTS.md](docs/LLM_DIGESTS.md) — запуск, проверка и публикация ежедневных сводок.
 - [AGENTS.md](AGENTS.md) — контракт для следующих агентских сессий.
 - [config/source_candidates.json](config/source_candidates.json) — кандидаты на первые источники; не рабочий реестр.
 
@@ -44,9 +45,20 @@ NewsAggregator — персональный агрегатор мировых н
 
 Пожелание хранить исходные материалы **не равнозначно разрешению публиковать полный текст/HTML чужих статей**. Спроектировать разделение закрытого архива полного захвата и разрешённой публичной проекции; точная политика хранения/публикации требует отдельного решения. Не коммитить API-ключи, cookies, токены, приватные данные и полные неразрешённые копии стороннего контента.
 
-## Следующий шаг
+## Как работает выпуск
 
-Процесс проверки ежедневного черновика описан в [инструкции по сводкам](docs/LLM_DIGESTS.md#review-a-scheduled-edition). Первый источник из диктовки по-прежнему требует подтверждения имени и URL.
+| Этап | Режим |
+| --- | --- |
+| Сбор по восьми источникам | Пять плановых окон в сутки по времени Копенгагена. Состояние хранится между запусками в зашифрованном архиве Actions. |
+| Черновик за завершившийся день | В 00:17 готовится датская сводка при наличии подходящих материалов. Остальные перспективы запускаются вручную. |
+| Публикация | Редактор проверяет материалы и сводку. GitHub Pages обновляет сайт после коммита в `main`. |
+
+Откройте [ленту](https://vokerg.github.io/NewsAggregator/#/news) или
+[дневные сводки](https://vokerg.github.io/NewsAggregator/#/digests).
+Публичная лента показывает метаданные и ссылки на издателей. В проверенном
+снимке география событий ABOUT ещё не заполнена. Первый источник из
+диктовки требует подтверждения имени и URL.
+[Инструкция для редактора](docs/LLM_DIGESTS.md#review-a-scheduled-edition).
 
 ## Collector foundation (issue #8)
 
@@ -165,13 +177,12 @@ archive; further index sharding can be evaluated as the archive grows.
 ## PWA build and offline policy (issue #5)
 
 The production build includes Angular's service worker, installation manifest
-and project-created PNG icons. In HTTPS contexts (including Pages, once
-deployed), it precaches the application shell but does not eagerly cache the
-news archive. Catalog JSON uses a bounded **network-first** policy: fresh
-requests win; prior downloads can be fallback data offline. The UI marks
-offline connectivity and prompts for reload if a new application version
-is ready. Individual article bodies are never promised offline unless
-previously requested and retained in the cache.
+and project-created PNG icons. The HTTPS Pages release precaches the
+application shell and caches news on demand. The bounded **network-first**
+policy fetches fresh catalog JSON first and falls back to cached responses
+offline. The reader shows an offline notice and prompts for reload when a
+new app version is ready. Offline article access depends on cached public
+data. The live catalog publishes article metadata and publisher links.
 
 ~~~bash
 npm ci
@@ -181,15 +192,18 @@ npm run build:pages
 node scripts/test-pwa-config.cjs dist/news-aggregator/browser
 ~~~
 
-This does not prove installation or up-to-date content on real devices, nor
-does it confirm live GitHub Pages deployment. Check those on an HTTPS release.
+The live Pages reader launched from an installed Chrome app on macOS and
+from the Home Screen on an iPhone simulator. On the current Pages release,
+Chrome reloaded previously visited news and a digest offline. An unvisited
+digest showed a retry action and loaded after reconnecting. Physical mobile
+installation remains open. [Issue #5](https://github.com/vokerg/NewsAggregator/issues/5).
 
 ## Daily perspective digests (issue #6)
 
 Open [Daily digests](https://vokerg.github.io/NewsAggregator/#/digests) to
-browse reviewed topic groups, source headlines, publisher links, fixed windows
-and coverage. Each overview represents one closed day and one media
-perspective. The initial three overviews group real headlines manually.
+browse reviewed editions by closed day and media perspective. The Danish
+Luna edition presents the story first, with citations and provenance in
+expandable sections. The other initial editions group headlines editorially.
 
 To freeze another day, prepare a JSON object keyed by perspective ID. Each
 value is an ordered array of groups with `label` and `item_ids` fields.

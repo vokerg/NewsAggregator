@@ -1,6 +1,6 @@
 # Frontend architecture decision — Angular / responsive / PWA
 
-**Decision accepted 2026-11-18. Foundation scaffold implemented for #1 and synthetic-fixture reader for #2 (2026-11-22).** Angular shell, read-only static catalog fixture, lazy route and unit/CI configuration exist. **The PWA production build is configured (#5), but the hosted site, installability on devices, actual offline behavior, and live browser/device verification have not been established.**
+**Decision accepted 2026-11-18.** The Angular reader serves a real metadata catalog from GitHub Pages. The deployed PWA has launched standalone in Chrome on macOS and from the Home Screen on an iPhone simulator. Physical mobile verification remains open in [issue #5](https://github.com/vokerg/NewsAggregator/issues/5).
 
 ## Product intent
 
@@ -73,7 +73,7 @@ configured sources
   -> responsive Angular reader (read-only)
 ```
 
-For multi-article daily synthesis, a separate explicit pipeline may publish new digest artifacts through commits. **Do not add LLM per-article summaries** to the feed path. The exact schedule, data format and hosting workflow are not implemented yet.
+The daily digest pipeline freezes one perspective and local calendar day. GitHub Pages renders reviewed digest commits from static JSON. The reader shows story paragraphs first, followed by expandable sources and provenance. Per-article summaries remain out of scope. [Digest runbook](LLM_DIGESTS.md#review-a-scheduled-edition).
 
 ### Deployment/base URL
 
@@ -205,4 +205,22 @@ The shell explicitly discloses possible cached news even when online and offers
 an explicit refresh action that reloads the current route and revalidates the
 catalog pointer. The open feed also revalidates on window focus and reconnect,
 without interrupting a pending load. There is no automatic background polling. Browser/device
-verification is deferred by request; the issue remains open for that work.
+verification at merge time was deferred by request.
+
+### Deployed PWA verification — 2026-11-29
+
+Chrome 158 on macOS installed and launched the live reader in standalone
+mode with catalog revision `data-ee49c8ed0a3b722cd89f9ab0` (198 records).
+Browser checks covered feed and article deep links, keyboard skip focus,
+combined filters, and no horizontal overflow at 320, 375, 768, 1024, and
+1440 CSS px. The automated axe WCAG A/AA checks reported zero violations
+on the feed and Danish digest in the tested states.
+
+With the deployed service worker controlling the page, Chrome reloaded
+a cached feed and Danish digest offline. The unvisited Moldovan digest
+showed an error and loaded after reconnecting and retrying. An earlier
+iPhone 17 simulator check launched the installed web app and used touch
+navigation. The paired physical iPhone connected on retry. Xcode reported
+that the locked device prevented Safari from launching. Physical iOS and
+Android installation and manual assistive-technology checks remain open.
+[Issue #5](https://github.com/vokerg/NewsAggregator/issues/5).

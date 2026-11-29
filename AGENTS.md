@@ -1,6 +1,6 @@
 # NewsAggregator — agent operating contract
 
-This is a documentation-first bootstrap of a public, perspective-aware personal news aggregator. The opt-in Python collector supports the sources listed in `config/sources.json`. Rossiya 24 episode metadata is handled by the same public catalog as the other sources. The Angular reader is deployed to GitHub Pages from reviewed commits. Production scheduling and the LLM service are pending.
+The public NewsAggregator reader is deployed to GitHub Pages from reviewed commits. GitHub Actions schedules five collection slots per day for the enabled sources in `config/sources.json`, including Rossiya 24. The after-midnight run can prepare a Danish Luna draft for the previous Copenhagen day. Other digest perspectives are on demand. An editor reviews and commits the public catalog and digest for publication. See [the operating runbook](docs/LLM_DIGESTS.md#review-a-scheduled-edition).
 
 ## Mandatory context
 
@@ -20,7 +20,7 @@ Read, in order: README.md, PROJECT_BIBLE.md, docs/ARCHITECTURE.md, docs/EXPERIME
 
 ## Explicitly deferred: per-article summaries
 
-Do **not** implement or require an LLM summary of each individual ingested article in the initial version. The reader should offer the available original article body, metadata and direct publisher URL. A per-item summary is only a potential future research experiment and needs a separate user request. This is distinct from the planned thematic/daily **multi-article** synthesis for a selected media perspective; do not remove that requirement.
+Do **not** implement or require an LLM summary of each individual ingested article in the initial version. The reader should offer the available original article body, metadata and direct publisher URL. A per-item summary is only a potential future research experiment and needs a separate user request. The **multi-article** thematic and daily synthesis for a selected media perspective is part of the digest pipeline.
 
 ## Frontend architecture is now decided (2026-11-18)
 

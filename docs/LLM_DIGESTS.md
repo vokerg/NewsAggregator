@@ -132,6 +132,8 @@ previous local calendar day, including a verification pass within the $0.02
 estimate ceiling. It skips an already published edition and a window with
 no eligible records or failed collection. Other perspectives use the manual
 Luna workflow. GitHub can delay or drop scheduled runs during heavy load.
+For a missed day, dispatch the manual Luna workflow with the explicit date
+after the matching metadata has been reviewed and committed.
 [GitHub Actions scheduling](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule).
 
 Use the same review key and download procedure above. The nightly bundle's
@@ -143,8 +145,30 @@ diff for publication, then copy the matching `items.ndjson` and
 commits made since the draft. A mismatched merged archive and status
 require a new validated projection before publication.
 
-Run `python -m newsagg.llm_digest approve REVIEW_DIR/luna-run/draft.json`
-using the reviewed metadata. Commit the reviewed metadata, coverage report
-and approved digest together through the normal Pages release. The reader
+Approve the edited draft and validate the combined release locally.
+
+```sh
+python -m newsagg.llm_digest approve REVIEW_DIR/luna-run/draft.json
+python -m newsagg.publish --archive data/public/items.ndjson \
+  --registry config/sources.json --status data/public/status.json \
+  --digests data/public/digests.json --output .local/review-catalog
+```
+
+Commit the reviewed metadata, coverage report and approved digest together
+through the normal Pages release. The reader
 shows ordered prose first and groups links under Sources. Frozen input
 provenance and body coverage appear in the details section.
+
+### Confirm the operating state
+
+```sh
+gh run list --workflow news-cycle.yml --event schedule --limit 5
+gh run list --workflow news-cycle.yml --event workflow_dispatch --limit 5
+gh run list --workflow pages.yml --branch main --event push --limit 5
+```
+
+A successful collection or encrypted review bundle can coexist with an
+older public revision. Check the date and perspective in the reader after
+the reviewed merge. A successful manual run verifies the workflow steps.
+The first clock-triggered run establishes whether the scheduler delivered.
+The public site currently uses a 120-edition digest index.

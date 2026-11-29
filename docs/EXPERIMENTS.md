@@ -216,7 +216,7 @@ There are 198 records in revision `data-ee49c8ed0a3b722cd89f9ab0`, including
 the 140 records from the prior release, 48 other newly collected records,
 and the 10 backfilled episodes.
 
-## Scheduled collection and story format
+## 2026-11-29 — scheduled collection and story format (#30)
 
 The fixture test restored cadence state and merged a partially overlapping
 reviewed archive with its checkpoint. A repeated slot stayed idle and kept
@@ -224,6 +224,17 @@ all four item IDs. Schedule planning kept the same closed Copenhagen day
 through a delayed start, skipped published editions and detected an empty
 perspective. The first scheduled-digest rollout targets Danish media with
 the same per-draft spend estimate ceiling as the manual workflow.
+
+A manually dispatched hosted run collected 70 new records for a candidate
+archive of 268. Coverage was partial because some TV 2 and Suspilne bodies
+were unavailable. The nightly path selected the already published Danish
+edition and skipped the paid request. A second dispatch restored all 268
+records and correctly stayed idle under per-source cadence. Chrome verified
+the deployed story paragraphs and eight expandable source links. The timer
+itself had yet to fire as of this check.
+[Collection](https://github.com/vokerg/NewsAggregator/actions/runs/46302214809) ·
+[Checkpoint restore](https://github.com/vokerg/NewsAggregator/actions/runs/46302578815) ·
+[Pages release](https://github.com/vokerg/NewsAggregator/actions/runs/46302211112).
 
 ## 2026-11-29 — bounded Luna digest integration (#26)
 
@@ -236,6 +247,15 @@ publication schema validation and the browser reader. No preview was
 committed to the public dataset.
 
 The live command stopped at the credential check because the process had
-no `OPENAI_API_KEY`. This run sent zero paid model requests. Model output
-quality and billed usage await a credentialed smoke run.
-[Runbook](LLM_DIGESTS.md)
+no `OPENAI_API_KEY`. This run sent zero paid model requests. A later credentialed run produced reviewable output and reported token counts.
+[First GitHub-hosted digest](LLM_DIGESTS.md#first-github-hosted-digest).
+
+## 2026-11-29 — deployed PWA recheck (#5)
+
+Chrome 158 installed the HTTPS Pages release and opened it in standalone
+mode. The release served 198 items in 16 partitions with partial collection
+coverage, plus three daily digests. The service worker served a previously
+visited feed and Danish digest offline. An unvisited digest showed the
+retryable error and recovered when connectivity returned. The physical iPhone
+connected over the local network. Its locked state blocked Safari launch.
+[Frontend verification](FRONTEND.md#deployed-pwa-verification--2026-11-29).
