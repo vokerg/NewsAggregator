@@ -98,6 +98,38 @@ describe("Daily digests", () => {
     http.verify();
   });
 
+  it("renders reviewed synthesis and its body coverage", async () => {
+    const http = start();
+    const harness = await RouterTestingHarness.create();
+    await harness.navigateByUrl(`/digests/${day}/dk-media`, DigestDetailPage);
+    index(http);
+    detail(http).flush({
+      ...document,
+      synthesis: {
+        model: "gpt-6-luna",
+        prompt_version: "perspective-digest-v1",
+        shortlist: ["dr-1"],
+        body_item_ids: [],
+      },
+      groups: [
+        {
+          label: "Topic ABC",
+          item_ids: ["dr-1"],
+          summary: "The example publisher emphasized regional coverage.",
+        },
+      ],
+    });
+    harness.detectChanges();
+    const root = harness.routeNativeElement;
+    expect(root?.textContent).toContain("Model-assisted digest");
+    expect(root?.textContent).toContain("0 of 1 shortlisted records");
+    expect(root?.textContent).toContain(
+      "The example publisher emphasized regional coverage.",
+    );
+    expect(root?.textContent).toContain("gpt-6-luna");
+    http.verify();
+  });
+
   it("distinguishes an unpublished perspective, an empty digest and a broken citation", async () => {
     const http = start();
     const harness = await RouterTestingHarness.create();

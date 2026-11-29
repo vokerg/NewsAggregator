@@ -203,3 +203,6 @@ Review and append the new entries to `data/public/digests.json`. Keep
 previous windows and their frozen input lists intact. To validate alongside
 the article archive, pass `--digests data/public/digests.json` to the
 publisher command above. The Pages workflow includes it automatically.
+
+The optional [Luna experiment](docs/LLM_DIGESTS.md) uses a closed snapshot,
+shortlists headlines, and re-fetches selected bodies for a reviewable digest.
