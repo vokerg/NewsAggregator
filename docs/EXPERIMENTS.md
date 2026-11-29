@@ -216,6 +216,15 @@ There are 198 records in revision `data-ee49c8ed0a3b722cd89f9ab0`, including
 the 140 records from the prior release, 48 other newly collected records,
 and the 10 backfilled episodes.
 
+## Scheduled collection and story format
+
+The fixture test restored cadence state and merged a partially overlapping
+reviewed archive with its checkpoint. A repeated slot stayed idle and kept
+all four item IDs. Schedule planning kept the same closed Copenhagen day
+through a delayed start, skipped published editions and detected an empty
+perspective. The first scheduled-digest rollout targets Danish media with
+the same per-draft spend estimate ceiling as the manual workflow.
+
 ## 2026-11-29 — bounded Luna digest integration (#26)
 
 The dry run froze 39 Danish records for 2026-11-28 from the 198-record

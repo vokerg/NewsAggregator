@@ -18,53 +18,62 @@
     <time [attr.datetime]="view.digest.day">{{ view.digest.day }}</time> · {{
     view.digest.timezone }}
   </p>
-  @if (view.digest.synthesis; as synthesis) {
-  <p>
-    Model-assisted digest · {{ view.digest.selectedCount }} citations from {{
-    view.digest.inputCount }} frozen records. Body text was available for {{
-    synthesis.bodyCount }} of {{ synthesis.shortlist.size }} shortlisted
-    records.
-  </p>
-  } @else {
-  <p>
-    Editors grouped {{ view.digest.selectedCount }} of {{ view.digest.inputCount
-    }} collected headlines. Each headline is attributed to its publisher.
-  </p>
-  } @if (view.digest.coverage !== 'ok') {
+  @if (view.digest.coverage !== 'ok') {
   <p role="status" class="coverage">
     Catalog-wide coverage at freeze was {{ view.digest.coverage }}. Some
     reporting may be missing.
   </p>
-  } @if (view.digest.groups.length) { @for (group of view.digest.groups; track
-  group.label) {
-  <section class="topic">
-    <h2>{{ group.label }}</h2>
-    @if (group.summary) {
+  } @if (view.digest.synthesis) {
+  <div class="digest-story">
+    @for (group of view.digest.groups; track group.label) {
     <p>{{ group.summary }}</p>
     }
-    <ul>
-      @for (item of group.articles; track item.id) {
-      <li>
-        <p class="source">{{ item.source_name }}</p>
-        <a class="headline" [routerLink]="['/news', item.id]"
-          >{{ item.title }}</a
-        >
-        <a
-          class="original"
-          [href]="item.original_url"
-          target="_blank"
-          rel="noopener noreferrer"
-          >Open original</a
-        >
-      </li>
-      }
-    </ul>
-  </section>
-  } } @else {
+  </div>
+  } @if (view.digest.groups.length) {
+  <details class="digest-sources" [open]="!view.digest.synthesis">
+    <summary>Sources ({{ view.digest.selectedCount }})</summary>
+    @for (group of view.digest.groups; track group.label) {
+    <section class="topic">
+      <h2>{{ group.label }}</h2>
+      <ul>
+        @for (item of group.articles; track item.id) {
+        <li>
+          <p class="source">{{ item.source_name }}</p>
+          <a
+            class="headline"
+            [href]="item.original_url"
+            target="_blank"
+            rel="noopener noreferrer"
+            >{{ item.title }}</a
+          >
+          <a class="article-record" [routerLink]="['/news', item.id]"
+            >Article record</a
+          >
+        </li>
+        }
+      </ul>
+    </section>
+    }
+  </details>
+  } @else {
   <p role="status">No articles were selected for this digest.</p>
   }
   <details class="provenance">
     <summary>Window and provenance</summary>
+    @if (view.digest.synthesis; as synthesis) {
+    <p>
+      Model-assisted digest · {{ view.digest.selectedCount }} citations from {{
+      view.digest.inputCount }} frozen records. Body text was available for {{
+      synthesis.bodyCount }} of {{ synthesis.shortlist.size }} shortlisted
+      records.
+    </p>
+    } @else {
+    <p>
+      Editors grouped {{ view.digest.selectedCount }} of {{
+      view.digest.inputCount }} collected headlines. Each headline is attributed
+      to its publisher.
+    </p>
+    }
     <dl>
       <dt>Window start (inclusive)</dt>
       <dd>

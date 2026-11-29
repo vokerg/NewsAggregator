@@ -89,10 +89,10 @@ describe("Daily digests", () => {
     expect(root?.textContent).toContain("Topic ABC");
     expect(root?.textContent).toContain("Example publisher");
     expect(root?.textContent).toContain(document.input_revision);
-    expect(root?.querySelector(".original")?.getAttribute("href")).toBe(
+    expect(root?.querySelector(".headline")?.getAttribute("href")).toBe(
       "https://example.org/one",
     );
-    expect(root?.querySelector(".headline")?.getAttribute("href")).toBe(
+    expect(root?.querySelector(".article-record")?.getAttribute("href")).toBe(
       "/news/dr-1",
     );
     http.verify();
@@ -125,6 +125,14 @@ describe("Daily digests", () => {
     expect(root?.textContent).toContain("0 of 1 shortlisted records");
     expect(root?.textContent).toContain(
       "The example publisher emphasized regional coverage.",
+    );
+    expect(
+      root?.querySelector(".digest-story")?.querySelectorAll("a"),
+    ).toHaveLength(0);
+    const sources = root?.querySelector<HTMLDetailsElement>(".digest-sources");
+    expect(sources?.open).toBe(false);
+    expect(sources?.querySelector(".headline")?.getAttribute("href")).toBe(
+      "https://example.org/one",
     );
     expect(root?.textContent).toContain("gpt-6-luna");
     http.verify();

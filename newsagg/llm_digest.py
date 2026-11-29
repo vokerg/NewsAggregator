@@ -19,7 +19,7 @@ from .openai_digest import MODEL, ModelResponseError, OpenAIDigest, encode, esti
 from .publish import _coverage, _load_rows, catalog_revision
 from .runtime import _atomic
 
-PROMPT_VERSION = "perspective-digest-v1"
+PROMPT_VERSION = "perspective-digest-v2"
 MAX_SHORTLIST = 8
 BODY_BYTES = 2_800
 SELECTION_BYTES = 48_000
@@ -40,9 +40,10 @@ SELECT = UNTRUSTED + (
     "Prefer useful variety over duplicate coverage. Return only IDs from articles."
 )
 SYNTHESIZE = UNTRUSTED + (
-    " Group the shortlist into relevant themes. Give each theme an English label (120 characters max) "
-    "and a concise English synthesis (800 characters max). Attribute contested claims by publisher. "
-    "A missing body means headline-only evidence. Do not infer details from it. Paraphrase "
+    " Write a short, readable English news story in two to five ordered paragraphs if the evidence supports it. "
+    "Give each paragraph a label for its source list (120 characters max), a summary (800 characters max) "
+    "and its supporting IDs. Lead with the most important news and connect only genuinely related stories. "
+    "Attribute contested claims by publisher. A missing body means headline-only evidence. Do not infer details from it. Paraphrase "
     "rather than quoting, and never output source text, URLs or markdown. Include only supplied "
     "item IDs as citations. An ID can appear in only one theme. Return at least one theme."
 )
