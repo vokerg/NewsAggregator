@@ -129,8 +129,8 @@ closed window. The original freeze remains in the repository history.
 The collection workflow runs at 00:17, 05:05, 09:53, 14:41 and 19:29
 Europe/Copenhagen time. The 00:17 run plans drafts for the previous local
 calendar day across the five configured media perspectives. It skips
-published editions, perspectives with no eligible records, and wholly
-failed collection. Each draft has a $0.02 estimate ceiling including
+published editions, perspectives with fewer than two eligible records, and
+wholly failed collection. Each draft has a $0.02 estimate ceiling including
 verification, with a $0.10 combined ceiling across five drafts. Failures
 are isolated to each perspective. GitHub can delay or drop scheduled runs.
 For a missed day, manually dispatch **Scheduled news collection** with

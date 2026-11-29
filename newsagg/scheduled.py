@@ -55,6 +55,8 @@ def digest_plans(archive: Path, status: Path, registry: Path, published: Path,
             reason = "collection failed"
         elif count == 0:
             reason = "no eligible records"
+        elif count == 1:
+            reason = "only one eligible record"
         plans.append({"day": selected_day, "perspective": perspective, "input_count": count,
                       "coverage": coverage, "reason": reason})
     return plans
