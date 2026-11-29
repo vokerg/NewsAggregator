@@ -1,0 +1,105 @@
+name: Luna news digest
+
+on:
+  workflow_dispatch:
+    inputs:
+      day:
+        description: Closed calendar day (YYYY-MM-DD, Europe/Copenhagen)
+        required: true
+        type: string
+      perspective:
+        description: Media perspective
+        required: true
+        type: choice
+        options:
+          - dk-media
+          - md-media
+          - ru-independent-media
+          - ru-state-media
+          - ua-media
+      live:
+        description: Send paid OpenAI requests after checking the estimate
+        default: false
+        type: boolean
+      verify:
+        description: Add the optional verification pass to the plan or run
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+jobs:
+  digest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Restrict paid runs to main
+        if: inputs.live && github.ref != 'refs/heads/main'
+        run: |
+          echo '::error::Select main for a paid digest run.'
+          exit 1
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Plan the digest
+        if: '!inputs.live'
+        env:
+          DIGEST_DAY: ${{ inputs.day }}
+          DIGEST_PERSPECTIVE: ${{ inputs.perspective }}
+          DIGEST_VERIFY: ${{ inputs.verify }}
+        run: |
+          args=(run --day "$DIGEST_DAY" --perspective "$DIGEST_PERSPECTIVE")
+          if [[ "$DIGEST_VERIFY" == true ]]; then
+            args+=(--verify)
+          fi
+          python -m newsagg.llm_digest "${args[@]}"
+      - name: Check the review certificate
+        if: inputs.live
+        env:
+          REVIEW_CERTIFICATE: ${{ vars.DIGEST_REVIEW_CERTIFICATE }}
+        run: |
+          if [[ -z "$REVIEW_CERTIFICATE" ]]; then
+            echo '::error::Set DIGEST_REVIEW_CERTIFICATE to the reviewer public certificate.'
+            exit 1
+          fi
+          printf '%s\n' "$REVIEW_CERTIFICATE" > "$RUNNER_TEMP/reviewer.pem"
+          openssl x509 -in "$RUNNER_TEMP/reviewer.pem" -checkend 0 -noout
+          printf 'certificate check' | openssl cms -encrypt -binary -aes-256-gcm \
+            -outform DER -out /dev/null "$RUNNER_TEMP/reviewer.pem"
+      - name: Generate the digest
+        if: inputs.live
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          DIGEST_DAY: ${{ inputs.day }}
+          DIGEST_PERSPECTIVE: ${{ inputs.perspective }}
+          DIGEST_VERIFY: ${{ inputs.verify }}
+        run: |
+          args=(run --day "$DIGEST_DAY" --perspective "$DIGEST_PERSPECTIVE" --live
+                --max-usd 0.02 --run-dir "$RUNNER_TEMP/luna-run")
+          if [[ "$DIGEST_VERIFY" == true ]]; then
+            args+=(--verify)
+          fi
+          python -m newsagg.llm_digest "${args[@]}"
+      - name: Encrypt the review bundle
+        if: ${{ !cancelled() && inputs.live }}
+        id: bundle
+        shell: bash
+        run: |
+          if [[ ! -f "$RUNNER_TEMP/luna-run/run.json" ]]; then
+            exit 0
+          fi
+          tar -C "$RUNNER_TEMP" -czf - luna-run | openssl cms -encrypt -binary \
+            -aes-256-gcm -outform DER -out "$RUNNER_TEMP/luna-review.cms" \
+            "$RUNNER_TEMP/reviewer.pem"
+          echo 'created=true' >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() && steps.bundle.outputs.created == 'true' }}
+        with:
+          name: luna-review
+          path: ${{ runner.temp }}/luna-review.cms
+          if-no-files-found: error
+          retention-days: 7
