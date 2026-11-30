@@ -19,7 +19,7 @@ from .openai_digest import MODEL, ModelResponseError, OpenAIDigest, encode, esti
 from .publish import _coverage, _load_rows, catalog_revision
 from .runtime import _atomic
 
-PROMPT_VERSION = "perspective-digest-v4"
+PROMPT_VERSION = "perspective-digest-v5"
 MAX_SHORTLIST = 8
 BODY_BYTES = 2_800
 SELECTION_BYTES = 48_000
@@ -46,11 +46,13 @@ SYNTHESIZE = UNTRUSTED + (
     "Assign each cited item ID to exactly one paragraph across the entire story. "
     "Lead with important news. Connect only genuinely related stories and attribute contested claims. "
     "A missing body means headline-only evidence. Do not infer details from it. "
+    "Omit operationally sensitive detail such as precise, current positions or attack timings. "
     "Paraphrase and omit source text, URLs and markdown. Return at least one paragraph."
 )
 VERIFY = UNTRUSTED + (
     " Check the proposed themes against the supplied evidence for unsupported statements, "
-    "omitted attribution or exaggeration. Return up to five short issues or an empty list."
+    "omitted attribution, exaggeration, copied publisher prose, and operationally sensitive current details. "
+    "Return unresolved issues only. Return an empty list if the draft passes."
 )
 
 

@@ -124,19 +124,30 @@ citations. The newer Danish digest revises the earlier manual 38-item
 freeze with one later-observed article that was eligible for the same
 closed window. The original freeze remains in the repository history.
 
-## Review a scheduled edition
+## Automatic publication
 
 The collection workflow runs at 00:17, 05:05, 09:53, 14:41 and 19:29
-Europe/Copenhagen time. The 00:17 run plans drafts for the previous local
-calendar day across the five configured media perspectives. It skips
-published editions, perspectives with fewer than two eligible records, and
-wholly failed collection. Each draft has a $0.02 estimate ceiling including
-verification, with a $0.10 combined ceiling across five drafts. Failures
-are isolated to each perspective. GitHub can delay or drop scheduled runs.
-For a missed day, manually dispatch **Scheduled news collection** with
-`review=true` and the explicit closed date. The separate Luna workflow
-remains available for one perspective from the committed archive.
+Europe/Copenhagen time. Each scheduled run commits changed validated article
+metadata and fills eligible missing editions for the previous local calendar
+day across all five media perspectives. Each draft has a $0.02 estimate ceiling
+including verification, with a $0.10 combined ceiling per run. Unavailable or
+flagged synthesis falls back to a labeled headline edition from the frozen
+input IDs. Days with too few records remain unpublished. Previously published
+editions stay frozen.
+
+A dedicated bot job commits the validated projection to `main` and starts
+the Pages workflow. The Pages release verifies the live revisions. GitHub can
+delay or drop scheduled runs. Later slots fill the remaining eligible
+perspectives for that day. To backfill an earlier day, dispatch **Scheduled
+news collection** with `review=true` and the explicit closed date.
+The separate Luna workflow still produces a private draft for one perspective.
 [GitHub Actions scheduling](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule).
+
+## Review a scheduled edition
+
+For diagnostics or an explicit editorial correction, use the encrypted
+bundle from the run. This optional process is separate from the normal bot
+publication.
 
 Use the same review key and download procedure above. The nightly bundle's
 `collection/public/` directory contains the exact candidate metadata and
@@ -179,8 +190,7 @@ gh run list --workflow news-cycle.yml --event workflow_dispatch --limit 5
 gh run list --workflow pages.yml --branch main --event push --limit 5
 ```
 
-A successful collection or encrypted review bundle can coexist with an
-older public revision. Check the date and perspective in the reader after
-the reviewed merge. A successful manual run verifies the workflow steps.
-The first clock-triggered run establishes whether the scheduler delivered.
+Check the collector run for the per-perspective release outcomes and the data
+commit SHA. Match that SHA to the Pages run and check the final deployed
+revision. Collection and deployment are recorded as separate workflow runs.
 The public site uses a 2,000-edition digest index.

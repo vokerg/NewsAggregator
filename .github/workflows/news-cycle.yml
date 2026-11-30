@@ -15,12 +15,16 @@ on:
   workflow_dispatch:
     inputs:
       review:
-        description: Prepare a review bundle for all eligible perspectives (may call Luna)
+        description: Generate and publish eligible closed-day digests (may call Luna)
         type: boolean
         default: false
       day:
         description: Optional closed day for backfill (YYYY-MM-DD)
         type: string
+      force_collection:
+        description: Refresh enabled sources immediately for this dispatch
+        type: boolean
+        default: false
 
 permissions:
   actions: read
@@ -35,8 +39,10 @@ jobs:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 25
+    outputs:
+      artifact_id: ${{ steps.release.outputs.artifact-id }}
     env:
-      NIGHTLY: ${{ (github.event_name == 'schedule' && github.event.schedule == '17 0 * * *') || inputs.review }}
+      PLAN_DIGESTS: ${{ github.event_name == 'schedule' || inputs.review }}
     steps:
       - name: Check the run attempt
         if: github.run_attempt != 1
@@ -60,12 +66,16 @@ jobs:
           fi
           bash scripts/restore-collection.sh
       - name: Collect enabled sources
+        env:
+          FORCE_COLLECTION: ${{ inputs.force_collection }}
         shell: bash
         run: |
           archive="$RUNNER_TEMP/collection/public/items.ndjson"
           python -m newsagg.scheduled seed data/public/items.ndjson "$archive"
+          args=(--live --output "$RUNNER_TEMP/collection")
+          if [[ "$FORCE_COLLECTION" == true ]]; then args+=(--force); fi
           status=0
-          python -m newsagg --live --output "$RUNNER_TEMP/collection" || status=$?
+          python -m newsagg "${args[@]}" || status=$?
           if [[ "$status" -gt 2 || ! -f "$RUNNER_TEMP/collection/public/status.json" ]]; then
             exit 1
           fi
@@ -91,18 +101,13 @@ jobs:
           if-no-files-found: error
           retention-days: 30
       - name: Plan the closed day across media perspectives
-        if: env.NIGHTLY == 'true'
+        if: env.PLAN_DIGESTS == 'true'
         id: nightly
         env:
           GH_TOKEN: ${{ github.token }}
-          REVIEW_CERTIFICATE: ${{ vars.DIGEST_REVIEW_CERTIFICATE }}
           BACKFILL_DAY: ${{ inputs.day }}
         shell: bash
         run: |
-          printf '%s\n' "$REVIEW_CERTIFICATE" > "$RUNNER_TEMP/reviewer.pem"
-          openssl x509 -in "$RUNNER_TEMP/reviewer.pem" -checkend 0 -noout
-          printf 'certificate check' | openssl cms -encrypt -binary -aes-256-gcm \
-            -outform DER -out /dev/null "$RUNNER_TEMP/reviewer.pem"
           dispatch=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" --jq '.created_at')
           args=(plan --archive "$RUNNER_TEMP/collection/public/items.ndjson"
                 --status "$RUNNER_TEMP/collection/public/status.json" --dispatched-at "$dispatch")
@@ -117,6 +122,7 @@ jobs:
           } >> "$GITHUB_OUTPUT"
       - name: Generate eligible drafts
         if: steps.nightly.outputs.generate == 'true'
+        continue-on-error: true
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
         shell: bash
@@ -139,11 +145,31 @@ jobs:
             fi
           done < <(jq -r '.[] | select(.reason == "") | [.day, .perspective] | @tsv' "$plan")
           exit "$result"
-      - name: Encrypt the nightly review package
-        if: ${{ !cancelled() && steps.nightly.outputs.ready == 'true' }}
-        id: review
+      - name: Assemble the validated public release
         shell: bash
         run: |
+          python -m newsagg.review_release --automatic --bundle "$RUNNER_TEMP" \
+            --output "$RUNNER_TEMP/news-release" | tee -a "$GITHUB_STEP_SUMMARY"
+          cd "$RUNNER_TEMP/news-release/data-public"
+          sha256sum items.ndjson status.json digests.json > SHA256SUMS
+      - name: Upload validated release files
+        id: release
+        uses: actions/upload-artifact@v4
+        with:
+          name: validated-public-release
+          path: ${{ runner.temp }}/news-release/data-public/
+          if-no-files-found: error
+          retention-days: 2
+      - name: Encrypt draft diagnostics
+        if: ${{ !cancelled() && steps.nightly.outputs.ready == 'true' }}
+        id: review
+        continue-on-error: true
+        env:
+          REVIEW_CERTIFICATE: ${{ vars.DIGEST_REVIEW_CERTIFICATE }}
+        shell: bash
+        run: |
+          if [[ -z "$REVIEW_CERTIFICATE" ]]; then exit 0; fi
+          printf '%s\n' "$REVIEW_CERTIFICATE" > "$RUNNER_TEMP/reviewer.pem"
           files=(collection/public/items.ndjson collection/public/status.json digest-plan.json)
           if [[ -d "$RUNNER_TEMP/luna-runs" ]]; then
             files+=(luna-runs)
@@ -158,3 +184,28 @@ jobs:
           path: ${{ runner.temp }}/luna-review.cms
           if-no-files-found: error
           retention-days: 7
+
+  publish:
+    needs: collect
+    if: ${{ !cancelled() && needs.collect.outputs.artifact_id != '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      actions: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: validated-public-release
+          path: ${{ runner.temp }}/validated-public-release
+      - name: Commit validated data and trigger Pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash scripts/publish-news-release.sh "$RUNNER_TEMP/validated-public-release"
