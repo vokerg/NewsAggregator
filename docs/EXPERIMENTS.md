@@ -292,3 +292,28 @@ already published Russian independent edition kept the digest archive
 identical. The fixture tests cover an older bundle alongside a newer
 editorial record, and reject a draft from a different input revision
 without leaving a partially staged release.
+
+## 2026-11-30 — Moldovan citation repair and Russia 24 source coverage
+
+The first scheduled run saved a Moldovan synthesis with one citation outside
+its frozen shortlist. Editorial review matched the six retained excerpts to
+the run’s hashes, removed the unsupported citation, and rewrote dependent
+text. The synthesis schema now limits citation IDs to the actual shortlist.
+[Scheduled run](https://github.com/vokerg/NewsAggregator/actions/runs/46352364253).
+
+For Russia 24, the scheduled collector successfully returned ten entries
+from the earlier Факты configuration. None had a publication timestamp on
+November 29 in Copenhagen. The channel’s schedule links to the separate
+Вести. Россия 24 archive. A targeted collection on November 30 validated
+30 published item URLs and upload dates there. Twenty-one belong to the
+closed November 29 Copenhagen day and nine to November 30. The catalog
+retains the original ten episode IDs and adds all 30 news metadata records.
+The source-health report remains dated to the scheduled run. The targeted
+backfill has its own observation timestamps.
+[Main news archive](https://smotrim.ru/brand/16545).
+
+A credentialed local run generated the Russia 24 backfill from the 21
+frozen headlines and cited eight. It retrieved no article bodies. This
+run exercised the constrained citation schema and completed all three
+passes for an estimated $0.0009481. Editorial review retained attribution
+to the broadcaster. The repaired Moldovan edition needed no model rerun.

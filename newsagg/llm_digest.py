@@ -19,7 +19,7 @@ from .openai_digest import MODEL, ModelResponseError, OpenAIDigest, encode, esti
 from .publish import _coverage, _load_rows, catalog_revision
 from .runtime import _atomic
 
-PROMPT_VERSION = "perspective-digest-v3"
+PROMPT_VERSION = "perspective-digest-v4"
 MAX_SHORTLIST = 8
 BODY_BYTES = 2_800
 SELECTION_BYTES = 48_000
@@ -62,10 +62,6 @@ def object_schema(**properties: dict) -> dict:
 STRING = {"type": "string"}
 STRINGS = {"type": "array", "items": STRING}
 SELECTION_SCHEMA = object_schema(item_ids=STRINGS)
-SYNTHESIS_SCHEMA = object_schema(groups={
-    "type": "array",
-    "items": object_schema(label=STRING, summary=STRING, item_ids=STRINGS),
-})
 VERIFICATION_SCHEMA = object_schema(issues=STRINGS)
 
 
@@ -170,8 +166,14 @@ def generate(snapshot: dict, items: dict[str, dict], sources: dict, *, client,
     }
     _write(run_dir / "run.json", journal)
     payload = {**_snapshot_args(snapshot), "articles": evidence}
+    synthesis_schema = object_schema(groups={
+        "type": "array",
+        "items": object_schema(label=STRING, summary=STRING, item_ids={
+            "type": "array", "items": {"type": "string", "enum": ids},
+        }),
+    })
     result = call("synthesis", OpenAIDigest.request_payload(
-        SYNTHESIZE, payload, SYNTHESIS_SCHEMA, "themes", SYNTHESIS_OUTPUT,
+        SYNTHESIZE, payload, synthesis_schema, "themes", SYNTHESIS_OUTPUT,
     ), SYNTHESIS_BYTES)
     if not isinstance(result, dict) or set(result) != {"groups"}:
         raise ValidationError("invalid synthesis response")

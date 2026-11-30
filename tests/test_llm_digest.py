@@ -74,6 +74,8 @@ class DigestExperimentTests(unittest.TestCase):
         self.assertEqual(fetched, [source["original_url"]])
         self.assertNotIn("body", json.loads(calls[0]["input"])["articles"][0])
         self.assertIn("fixture body", json.loads(calls[1]["input"])["articles"][0]["body"])
+        citation_schema = calls[1]["text"]["format"]["schema"]["properties"]["groups"]["items"]["properties"]["item_ids"]
+        self.assertEqual(citation_schema["items"]["enum"], [source["id"]])
         for file in folder.iterdir():
             self.assertNotIn("fixture body", file.read_text())
         draft = folder / "draft.json"

@@ -692,6 +692,331 @@
       "timezone": "Europe/Copenhagen",
       "window_end": "2026-11-27T23:00:00Z",
       "window_start": "2026-11-26T23:00:00Z"
+    },
+    {
+      "coverage_status": "partial",
+      "day": "2026-11-29",
+      "frozen_at": "2026-11-30T04:21:38Z",
+      "groups": [
+        {
+          "item_ids": [
+            "newsmaker-ro-3dcc0b862c117f9a38935556",
+            "newsmaker-ro-3bd0d88b7b6843fda9924248"
+          ],
+          "label": "Gagauzia’s preliminary election result",
+          "summary": "Gagauzia’s election led NewsMaker’s coverage. The outlet reported that Alexandr Stoianoglo led the governor’s runoff with 58.56% after 64 of 67 tally sheets had been counted. Preliminary figures put turnout at 33.65%. Earlier in the day, NewsMaker reported that nearly 23,000 people had voted by 13:30 in the region’s elections."
+        },
+        {
+          "item_ids": [
+            "newsmaker-ro-0857600995b12c16add3deb9"
+          ],
+          "label": "What election observers reported",
+          "summary": "NewsMaker also reported that Promo-LEX logged 78 potential violations by 16:30 and confirmed 53 of them. Many of the reports concerned mobile voting. The monitoring group also reported three cases of observers being intimidated or prevented from working."
+        },
+        {
+          "item_ids": [
+            "newsmaker-ro-c2a0290cceb6d6cfe00aaddb"
+          ],
+          "label": "Kyiv’s ceasefire proposal",
+          "summary": "On Ukraine, NewsMaker reported that President Volodymyr Zelenskyy told Al Jazeera that Kyiv was prepared to accept a ceasefire along the current line of contact and move to peace negotiations. He described the proposal as a major compromise."
+        },
+        {
+          "item_ids": [
+            "newsmaker-ro-736f6ffa31c2bdf9b1374955"
+          ],
+          "label": "Protests in Georgia",
+          "summary": "NewsMaker also followed protests elsewhere in the region. Citing Novaya Gazeta, it reported that thousands gathered in Tbilisi on November 28 to oppose the Georgian Dream government and call for a return to the EU accession process, two years after the government postponed opening talks."
+        },
+        {
+          "item_ids": [
+            "newsmaker-ro-64d6e6ee9717e0d84a875022"
+          ],
+          "label": "Protests in Albania",
+          "summary": "In Albania, NewsMaker cited AFP reporting that at least 35 people were injured when an anti-government protest in Tirana turned into clashes with police on Independence Day. Protesters called for Prime Minister Edi Rama to resign."
+        }
+      ],
+      "input_revision": "data-d050882dacd2db84b3bb15b7",
+      "inputs": [
+        {
+          "id": "newsmaker-ro-0857600995b12c16add3deb9",
+          "timestamp": "2026-11-29T16:21:33Z"
+        },
+        {
+          "id": "newsmaker-ro-24558a4152af9054b51a9597",
+          "timestamp": "2026-11-29T10:04:21Z"
+        },
+        {
+          "id": "newsmaker-ro-2a77649c8472b56a0e7bc36c",
+          "timestamp": "2026-11-29T07:54:29Z"
+        },
+        {
+          "id": "newsmaker-ro-3bd0d88b7b6843fda9924248",
+          "timestamp": "2026-11-29T11:46:24Z"
+        },
+        {
+          "id": "newsmaker-ro-3dcc0b862c117f9a38935556",
+          "timestamp": "2026-11-29T21:28:00Z"
+        },
+        {
+          "id": "newsmaker-ro-64d6e6ee9717e0d84a875022",
+          "timestamp": "2026-11-29T11:24:48Z"
+        },
+        {
+          "id": "newsmaker-ro-736f6ffa31c2bdf9b1374955",
+          "timestamp": "2026-11-29T08:49:10Z"
+        },
+        {
+          "id": "newsmaker-ro-9365270a4fcdd69a11be47ec",
+          "timestamp": "2026-11-29T10:09:36Z"
+        },
+        {
+          "id": "newsmaker-ro-a77b0f663fdeca5565554fdb",
+          "timestamp": "2026-11-29T16:09:06Z"
+        },
+        {
+          "id": "newsmaker-ro-c2a0290cceb6d6cfe00aaddb",
+          "timestamp": "2026-11-29T12:57:38Z"
+        },
+        {
+          "id": "newsmaker-ro-e55d2efdb9e1489b087efe63",
+          "timestamp": "2026-11-29T15:11:03Z"
+        },
+        {
+          "id": "newsmaker-ro-f4af8d35bc651daf584f6348",
+          "timestamp": "2026-11-29T07:18:30Z"
+        },
+        {
+          "id": "newsmaker-ru-0c61be1a3a523907e074f860",
+          "timestamp": "2026-11-29T08:00:00Z"
+        },
+        {
+          "id": "newsmaker-ru-0f4618833e98a272cccb09cc",
+          "timestamp": "2026-11-29T10:08:35Z"
+        },
+        {
+          "id": "newsmaker-ru-210c3b7e319db50cbfbc835e",
+          "timestamp": "2026-11-29T11:57:08Z"
+        },
+        {
+          "id": "newsmaker-ru-283427e219576fc655845376",
+          "timestamp": "2026-11-29T13:52:28Z"
+        },
+        {
+          "id": "newsmaker-ru-2fb8588982cc4f7b327ea811",
+          "timestamp": "2026-11-29T21:15:19Z"
+        },
+        {
+          "id": "newsmaker-ru-670bf450c1f41690f103fb8e",
+          "timestamp": "2026-11-29T15:35:31Z"
+        },
+        {
+          "id": "newsmaker-ru-8e7766ff3a0edb5dbc4be3d6",
+          "timestamp": "2026-11-29T12:41:59Z"
+        },
+        {
+          "id": "newsmaker-ru-958e226962438bad0d1f3b3f",
+          "timestamp": "2026-11-29T07:25:59Z"
+        },
+        {
+          "id": "newsmaker-ru-b277b11a21b87d12c99306ce",
+          "timestamp": "2026-11-29T09:26:52Z"
+        },
+        {
+          "id": "newsmaker-ru-df8149215100bd59ddd9edae",
+          "timestamp": "2026-11-29T08:31:48Z"
+        },
+        {
+          "id": "newsmaker-ru-e227b637d85f7b62108f082b",
+          "timestamp": "2026-11-29T10:28:23Z"
+        },
+        {
+          "id": "newsmaker-ru-ebc705f49121986290a1d55b",
+          "timestamp": "2026-11-29T18:56:24Z"
+        },
+        {
+          "id": "newsmaker-ru-f40f191ef0f5ed270838f720",
+          "timestamp": "2026-11-29T16:24:18Z"
+        }
+      ],
+      "perspective_id": "md-media",
+      "synthesis": {
+        "body_item_ids": [
+          "newsmaker-ro-3dcc0b862c117f9a38935556",
+          "newsmaker-ro-0857600995b12c16add3deb9",
+          "newsmaker-ru-ebc705f49121986290a1d55b",
+          "newsmaker-ro-3bd0d88b7b6843fda9924248",
+          "newsmaker-ro-c2a0290cceb6d6cfe00aaddb",
+          "newsmaker-ro-736f6ffa31c2bdf9b1374955",
+          "newsmaker-ro-64d6e6ee9717e0d84a875022",
+          "newsmaker-ro-2a77649c8472b56a0e7bc36c"
+        ],
+        "model": "gpt-6-luna",
+        "prompt_version": "perspective-digest-v3",
+        "shortlist": [
+          "newsmaker-ro-3dcc0b862c117f9a38935556",
+          "newsmaker-ro-0857600995b12c16add3deb9",
+          "newsmaker-ru-ebc705f49121986290a1d55b",
+          "newsmaker-ro-3bd0d88b7b6843fda9924248",
+          "newsmaker-ro-c2a0290cceb6d6cfe00aaddb",
+          "newsmaker-ro-736f6ffa31c2bdf9b1374955",
+          "newsmaker-ro-64d6e6ee9717e0d84a875022",
+          "newsmaker-ro-2a77649c8472b56a0e7bc36c"
+        ]
+      },
+      "timezone": "Europe/Copenhagen",
+      "window_end": "2026-11-29T23:00:00Z",
+      "window_start": "2026-11-28T23:00:00Z"
+    },
+    {
+      "coverage_status": "partial",
+      "day": "2026-11-29",
+      "frozen_at": "2026-11-30T06:11:11Z",
+      "groups": [
+        {
+          "item_ids": [
+            "rossiya-24-10dafc694df1cc8c62571a7a",
+            "rossiya-24-3dab67ddce4ec6589ee7513d",
+            "rossiya-24-841353eec567fb7455727fff"
+          ],
+          "label": "Ukraine and Europe",
+          "summary": "Russia 24’s headlines framed developments around Ukraine through European troop movements, Ukrainian recruitment and Russian military activity. The broadcaster said European leaders were unhappy with Kyiv and claimed that Russian forces had carried out new strikes on Ukrainian infrastructure."
+        },
+        {
+          "item_ids": [
+            "rossiya-24-673a6a5b86b2b1bd219472fc"
+          ],
+          "label": "Hockey ruling",
+          "summary": "The broadcaster framed a sports arbitration case around what it described as discriminatory treatment of Russian hockey players by the International Ice Hockey Federation."
+        },
+        {
+          "item_ids": [
+            "rossiya-24-d0f1bc46d37b94560a809b47"
+          ],
+          "label": "Questions for Putin",
+          "summary": "Domestic coverage highlighted Putin’s year-end programme. Russia 24 said nearly 280,000 questions had already been submitted."
+        },
+        {
+          "item_ids": [
+            "rossiya-24-7033dd57c373fd0851c99c93"
+          ],
+          "label": "OPEC+ production",
+          "summary": "On energy, the channel reported that key OPEC+ countries had agreed to keep oil production parameters unchanged at the start of the year."
+        },
+        {
+          "item_ids": [
+            "rossiya-24-2ed8f72a7dcf990434fd7eb2",
+            "rossiya-24-7dfcd1dcdd173bf52b858aea"
+          ],
+          "label": "Regional developments",
+          "summary": "The channel also carried headlines about a large demonstration in Georgia and the second round of voting for the head of Moldova’s Gagauzia region."
+        }
+      ],
+      "input_revision": "data-9898f6e3dabe7d9e4d5e7bc3",
+      "inputs": [
+        {
+          "id": "rossiya-24-10dafc694df1cc8c62571a7a",
+          "timestamp": "2026-11-29T13:13:08Z"
+        },
+        {
+          "id": "rossiya-24-1218d5679b355af4c32ebc63",
+          "timestamp": "2026-11-29T07:47:55Z"
+        },
+        {
+          "id": "rossiya-24-1f93585cfbef6204393b23cc",
+          "timestamp": "2026-11-29T13:13:47Z"
+        },
+        {
+          "id": "rossiya-24-2206031201825cf5a0147b62",
+          "timestamp": "2026-11-29T06:02:12Z"
+        },
+        {
+          "id": "rossiya-24-2ed8f72a7dcf990434fd7eb2",
+          "timestamp": "2026-11-29T07:45:21Z"
+        },
+        {
+          "id": "rossiya-24-3dab67ddce4ec6589ee7513d",
+          "timestamp": "2026-11-29T16:18:01Z"
+        },
+        {
+          "id": "rossiya-24-415cf631338a5597eee2b684",
+          "timestamp": "2026-11-29T14:17:04Z"
+        },
+        {
+          "id": "rossiya-24-5098dea7a46b3af14e8fb4c4",
+          "timestamp": "2026-11-29T14:23:00Z"
+        },
+        {
+          "id": "rossiya-24-673a6a5b86b2b1bd219472fc",
+          "timestamp": "2026-11-29T08:26:13Z"
+        },
+        {
+          "id": "rossiya-24-7033dd57c373fd0851c99c93",
+          "timestamp": "2026-11-29T16:11:08Z"
+        },
+        {
+          "id": "rossiya-24-722838994e27669572e580f3",
+          "timestamp": "2026-11-29T05:53:16Z"
+        },
+        {
+          "id": "rossiya-24-7754d84b21a33b006d4a17f2",
+          "timestamp": "2026-11-29T13:42:24Z"
+        },
+        {
+          "id": "rossiya-24-7dfcd1dcdd173bf52b858aea",
+          "timestamp": "2026-11-29T08:23:38Z"
+        },
+        {
+          "id": "rossiya-24-7fc99cb7e6848ccf93f0b2c0",
+          "timestamp": "2026-11-29T16:27:20Z"
+        },
+        {
+          "id": "rossiya-24-841353eec567fb7455727fff",
+          "timestamp": "2026-11-29T11:44:13Z"
+        },
+        {
+          "id": "rossiya-24-b67db63bc8fa628f2e1c308d",
+          "timestamp": "2026-11-29T13:44:27Z"
+        },
+        {
+          "id": "rossiya-24-bcfbd367ad91bec4e9b3ec89",
+          "timestamp": "2026-11-29T06:53:11Z"
+        },
+        {
+          "id": "rossiya-24-c6837f923cfd1a0edb08bd9f",
+          "timestamp": "2026-11-29T13:43:49Z"
+        },
+        {
+          "id": "rossiya-24-c6901da4e602bef9146580df",
+          "timestamp": "2026-11-29T14:16:19Z"
+        },
+        {
+          "id": "rossiya-24-cf3421caa64aca06ea024eb9",
+          "timestamp": "2026-11-29T12:50:10Z"
+        },
+        {
+          "id": "rossiya-24-d0f1bc46d37b94560a809b47",
+          "timestamp": "2026-11-29T12:49:33Z"
+        }
+      ],
+      "perspective_id": "ru-state-media",
+      "synthesis": {
+        "body_item_ids": [],
+        "model": "gpt-6-luna",
+        "prompt_version": "perspective-digest-v4",
+        "shortlist": [
+          "rossiya-24-10dafc694df1cc8c62571a7a",
+          "rossiya-24-3dab67ddce4ec6589ee7513d",
+          "rossiya-24-841353eec567fb7455727fff",
+          "rossiya-24-673a6a5b86b2b1bd219472fc",
+          "rossiya-24-d0f1bc46d37b94560a809b47",
+          "rossiya-24-7033dd57c373fd0851c99c93",
+          "rossiya-24-2ed8f72a7dcf990434fd7eb2",
+          "rossiya-24-7dfcd1dcdd173bf52b858aea"
+        ]
+      },
+      "timezone": "Europe/Copenhagen",
+      "window_end": "2026-11-29T23:00:00Z",
+      "window_start": "2026-11-28T23:00:00Z"
     }
   ]
 }
