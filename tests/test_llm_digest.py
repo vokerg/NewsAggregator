@@ -150,7 +150,7 @@ class DigestExperimentTests(unittest.TestCase):
             self.assertEqual(main(args), 1)
             self.assertIn("exceeds --max-usd", error.getvalue())
             send.assert_not_called()
-        self.assertLess(Decimal(plan(self.snapshot, self.selection, False)["estimated_upper_usd"]), Decimal("0.02"))
+        self.assertLess(Decimal(plan(self.snapshot, self.selection, True)["estimated_upper_usd"]), Decimal("0.02"))
 
 
 class ResponsesTransportTests(unittest.TestCase):
