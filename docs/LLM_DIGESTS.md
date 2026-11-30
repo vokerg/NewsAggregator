@@ -130,7 +130,8 @@ The collection workflow runs at 00:17, 05:05, 09:53, 14:41 and 19:29
 Europe/Copenhagen time. Each scheduled run commits changed validated article
 metadata and fills eligible missing editions for the previous local calendar
 day across all five media perspectives. Each draft has a $0.02 estimate ceiling
-including verification, with a $0.10 combined ceiling per run. Unavailable or
+including verification, with a $0.10 combined ceiling per run. Verification
+allows up to 1,000 output tokens, including model reasoning. Unavailable or
 flagged synthesis falls back to a labeled headline edition from the frozen
 input IDs. Days with too few records remain unpublished. Previously published
 editions stay frozen.
