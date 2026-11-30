@@ -1,6 +1,6 @@
 # NewsAggregator
 
-**Статус:** Python CLI поддерживает ручной сбор DR Nyheder, TV 2 Nyheder, обеих редакций NewsMaker, русской редакции Meduza, УНІАН и Суспільне Новини. Метаданные выпусков «России 24» поступают в тот же публичный каталог. Angular News Reader показывает версионированный снимок реальных новостей из репозитория. GitHub Actions запускает сбор пять раз в сутки по времени Копенгагена и готовит ежедневные черновики по доступным медиаперспективам. Данные и сводки публикуются после редакторской проверки через коммиты.
+**Статус:** Python CLI поддерживает ручной сбор DR Nyheder, TV 2 Nyheder, обеих редакций NewsMaker, русской редакции Meduza, УНІАН и Суспільне Новини. Метаданные выпусков «России 24» поступают в тот же публичный каталог. Angular News Reader показывает версионированный снимок реальных новостей из репозитория. GitHub Actions запускает сбор пять раз в сутки по времени Копенгагена и формирует ежедневные сводки по доступным медиаперспективам. Бот автоматически коммитит проверенные метаданные и запускает публикацию GitHub Pages.
 
 NewsAggregator — персональный агрегатор мировых новостей с возможностью смотреть не только **что произошло**, но и **что разные медиасреды считают важным**. Пользователь самостоятельно формирует реестр источников, включая официальные, независимые, ангажированные и пропагандистские медиа. Система должна показывать их повестку с атрибуцией, а не незаметно нормализовать её под единый «объективный» обзор.
 
@@ -50,15 +50,15 @@ NewsAggregator — персональный агрегатор мировых н
 | Этап | Режим |
 | --- | --- |
 | Сбор по восьми источникам | Пять плановых окон в сутки по времени Копенгагена. Состояние хранится между запусками в зашифрованном архиве Actions. |
-| Черновик за завершившийся день | В 00:17 готовятся черновики по перспективам, для которых собраны материалы за завершившийся день. Возможен ручной запуск за выбранный день. |
-| Публикация | Редактор проверяет материалы и сводку. GitHub Pages обновляет сайт после коммита в `main`. |
+| Сводка за завершившийся день | Запуски проверяют, есть ли материалы по ещё не опубликованным перспективам за вчера. При сбое синтеза публикуется подборка исходных заголовков. |
+| Публикация | Бот автоматически коммитит проверенные данные в `main` и запускает GitHub Pages. |
 
 Откройте [ленту](https://vokerg.github.io/NewsAggregator/#/news) или
 [дневные сводки](https://vokerg.github.io/NewsAggregator/#/digests).
 Публичная лента показывает метаданные и ссылки на издателей. Редактор отмечает географию событий ABOUT, когда её можно подтвердить.
 Остальные записи сохраняют неизвестную географию. Первый источник из
 диктовки требует подтверждения имени и URL.
-[Инструкция для редактора](docs/LLM_DIGESTS.md#review-a-scheduled-edition).
+[Как работает автоматическая публикация](docs/LLM_DIGESTS.md#automatic-publication).
 
 ## Collector foundation (issue #8)
 
@@ -141,7 +141,8 @@ documents. The reader lazily requests one page at a time; selected filters
 apply to the complete archive discovery index. The preserved original URL, captured perspective,
 language and publisher provenance remain distinct from ABOUT geography.
 
-On `main` pushes, `.github/workflows/pages.yml` builds the Pages artifact
+On human pushes to `main` and explicit dispatches from the collection workflow,
+`.github/workflows/pages.yml` builds the Pages artifact
 from any committed `data/public/items.ndjson`, otherwise preserving the
 clearly labelled synthetic demo. This workflow does **not** collect real
 news or commit publisher data itself. With GitHub Actions selected under
@@ -150,7 +151,7 @@ manifest serves the same revision as the validated build.
 
 Open the [GitHub Pages reader](https://vokerg.github.io/NewsAggregator/).
 The committed metadata and coverage report describe a bounded collection
-snapshot. Each subsequent data update is a reviewed commit to the same paths.
+snapshot. The scheduled bot writes updates to the same paths.
 
 Optional: also commit the matching reviewed `data/public/status.json`.
 The publisher validates it and includes aggregate coverage in the manifest and

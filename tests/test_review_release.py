@@ -1,5 +1,6 @@
 from datetime import datetime, timezone
 import json
+import shutil
 from pathlib import Path
 import tempfile
 import unittest
@@ -59,20 +60,20 @@ class ReviewReleaseTests(unittest.TestCase):
         )
         self.draft = self.write_draft("valid")
 
-    def write_draft(self, name, *, revision=None):
+    def write_draft(self, name, *, revision=None, count=1):
         root = self.bundle / name
         root.mkdir()
         frozen = dict(self.snapshot)
         if revision:
             frozen["input_revision"] = revision
-        id_ = frozen["inputs"][0]["id"]
+        ids = [entry["id"] for entry in frozen["inputs"][:count]]
         synthesis = {"model": "gpt-6-luna", "prompt_version": "fixture-v1",
-                     "shortlist": [id_], "body_item_ids": []}
+                     "shortlist": ids, "body_item_ids": []}
         document = {"schema_version": 1, "digests": [{
             **frozen, "synthesis": synthesis,
-            "groups": [{"label": "Reviewed topic", "summary": "Reviewed prose.", "item_ids": [id_]}],
+            "groups": [{"label": "Reviewed topic", "summary": "Reviewed prose.", "item_ids": ids}],
         }]}
-        journal = {**synthesis, "body_status": {id_: "unavailable"}}
+        journal = {**synthesis, "body_status": {id_: "unavailable" for id_ in ids}}
         for filename, data in (("draft.json", document), ("snapshot.json", frozen), ("run.json", journal)):
             (root / filename).write_text(json.dumps(data), encoding="utf-8")
         return root / "draft.json"
@@ -101,3 +102,21 @@ class ReviewReleaseTests(unittest.TestCase):
             stage_release(self.bundle, self.base, self.registry, output, [self.draft, invalid])
         self.assertFalse(output.exists())
         self.assertEqual(json.loads((self.base / "digests.json").read_bytes())["digests"], [])
+
+    def test_automatic_release_requires_a_clean_verification_or_uses_headlines(self):
+        planned = {"day": self.snapshot["day"], "perspective": "dk-media", "reason": ""}
+        (self.bundle / "digest-plan.json").write_text(json.dumps([planned]), encoding="utf-8")
+        run = self.bundle / "luna-runs/dk-media"
+        shutil.copytree(self.write_draft("multi-article", count=2).parent, run)
+        for name, issues in (("verified", []), ("flagged", ["Unclear attribution"])):
+            (run / "verification.json").write_text(json.dumps({"issues": issues}), encoding="utf-8")
+            output = self.root / name
+            stage_release(self.bundle, self.base, self.registry, output, [], automatic=True)
+            editions = json.loads((output / "data-public/digests.json").read_bytes())["digests"]
+            self.assertEqual(len(editions), 1)
+            self.assertEqual("synthesis" in editions[0], not issues)
+            if issues:
+                group, = editions[0]["groups"]
+                self.assertEqual(group["label"], "Publisher headlines")
+                self.assertGreaterEqual(len(group["item_ids"]), 2)
+                self.assertEqual(set(group["item_ids"]), {entry["id"] for entry in self.snapshot["inputs"]})

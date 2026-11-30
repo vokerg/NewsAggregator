@@ -81,7 +81,7 @@ Unknown fields, duplicate IDs, invalid timezone and unsafe URLs fail schema vali
 - All requests use HTTPS:443, no credentials in URLs, cookies, proxies, or Authorization headers. Explicit host allowlist checked at **every redirect**. DNS is resolved and **all** returned IP addresses must be public; live HTTPS transport connects to a vetted IP while TLS verifies the original hostname, preventing a second unvalidated DNS resolution. Non-public hosts are rejected.
 - `robots.txt` is requested safely and parsed per host with `urllib.robotparser`. A 404 allows access; robots retrieval errors/non-200 deny. The initial URL **and every redirect target** are checked *before* fetching target content. A disallow does not get fetched.
 - Max 4 redirects, 8s per socket operation (the OS DNS lookup is not separately time-bounded), 1 MB/body, at least 1s between same-host requests; one bounded retry on 429/503 with capped `Retry-After`. No interactive login or protection bypass. Only XML/HTML/plain text MIME types are accepted; HTML parsing is deliberately minimal. Live retry and real-site legal/coverage verification are **not** asserted from mocks.
-- Generated records accept only allowlisted keys and reject suspicious credential-looking strings in public headlines and original links; public errors record categories, not raw exception messages. This reduces accidental leaks, but no offline filter can promise to detect arbitrary secrets embedded in normal-looking editorial text. Review generated changes before committing to a public repo.
+- Generated records accept only allowlisted keys and reject suspicious credential-looking strings in public headlines and original links; public errors record categories, not raw exception messages. This reduces accidental leaks, but no offline filter can promise to detect arbitrary secrets embedded in normal-looking editorial text. The automatic release validates this projection before committing public data.
 
 ## Foundation evidence and limitations — 2026-11-18
 
@@ -115,7 +115,7 @@ This review covered the offline foundation. Later sections record the
 hosted rollout and live evidence. DNS resolution still lacks a separate
 wall-clock deadline. Publisher-specific extraction and language detection
 vary by adapter. The advisory cursor records observed progress. Public
-metadata publishing requires operator review.
+metadata publishing now uses automated validation and a separate bot write job.
 
 ## Scheduled collection
 
@@ -123,9 +123,9 @@ The **Scheduled news collection** workflow offers five Copenhagen-local
 collection times. Enabled sources currently have a 270-minute minimum between
 attempts, giving the nominal 288-minute slots room for ordinary scheduler
 delays. The collector continues to honor each source's adapter, robots policy
-and cadence. A manual dispatch runs collection; enabling the review option
-also prepares a review bundle for eligible perspectives. Supply a closed
-day to backfill an older edition.
+and cadence. Every scheduled run publishes validated changed metadata.
+It also fills eligible missing digests from the previous day. A manual
+dispatch can request a closed-day backfill using the same path.
 
 The workflow restores its most recent collection checkpoint and merges new
 reviewed public records before collecting. Checkpoints contain archive

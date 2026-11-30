@@ -29,6 +29,8 @@
     <p>{{ group.summary }}</p>
     }
   </div>
+  } @else if (view.digest.groups.length) {
+  <p>Headline edition</p>
   } @if (view.digest.groups.length) {
   <details class="digest-sources" [open]="!view.digest.synthesis">
     <summary>Sources ({{ view.digest.selectedCount }})</summary>
@@ -69,9 +71,8 @@
     </p>
     } @else {
     <p>
-      Editors grouped {{ view.digest.selectedCount }} of {{
-      view.digest.inputCount }} collected headlines. Each headline is attributed
-      to its publisher.
+      {{ view.digest.selectedCount }} of {{ view.digest.inputCount }} frozen
+      headlines. Each headline links to its original publisher.
     </p>
     }
     <dl>

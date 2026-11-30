@@ -20,6 +20,7 @@ jobs:
       - name: Syntax and unit tests (stdlib only)
         run: |
           bash -n scripts/restore-collection.sh
+          bash -n scripts/publish-news-release.sh
           python -m compileall -q newsagg tests
           python -m unittest discover -s tests -v
       - name: Two consecutive offline fixture runs

@@ -232,26 +232,29 @@ shortlists frozen IDs, fetches selected excerpts, and produces ordered
 prose for review. [Luna runbook](LLM_DIGESTS.md). Its reviewed draft extends the digest projection
 with synthesis text, model and prompt provenance, and body availability.
 
-## Hosted collection and daily draft generation
+## Hosted collection and automatic publication
 
-GitHub Actions runs five Copenhagen-local collection opportunities a day.
-Read-only workflow jobs carry the collector's cumulative metadata archives
-and cadence state between runners in an encrypted checkpoint. Reviewed
-committed items are also merged into that checkpoint before the next
-collection. The checkpoint is temporary, while reviewed commits remain the
-durable public catalog.
+GitHub Actions schedules five Copenhagen-local collection opportunities.
+The read-only collector restores an encrypted checkpoint, merges the
+committed archive and validates the new metadata. It plans unpublished
+perspectives for the previous closed day. It publishes frozen headline
+editions when model synthesis or verification fails and at least two
+eligible articles exist. The browser shows synthesized prose before the
+expandable citations.
 
-The after-midnight run plans a draft for each eligible configured
-perspective for the fixed prior local day. Frozen IDs, publisher metadata,
-draft and journal are packaged to the reviewer's certificate. A separate
-reviewed commit promotes the selected digest and its matching metadata.
-The reader shows the model-assisted prose before the expandable source list.
+A separate write job receives only the three validated public data files
+and checks their hashes. It commits changed files to `main`, with bounded
+non-force retries if the branch advances. It explicitly dispatches Pages
+because a `GITHUB_TOKEN` push does not trigger a Pages build. The same
+publish job can recover a missed dispatch when the current commit has no
+successful or running Pages build.
+[War Reporter collection pattern](https://github.com/vokerg/war_reporter/blob/0df6462f9e9f7e889c32f1521ff48840e13e08a7/.github/workflows/collect.yml) ·
+[GitHub token triggers](https://docs.github.com/en/actions/concepts/security/github_token#when-github_token-triggers-workflow-runs).
 
-Each scheduled run selects the prior calendar day from the workflow
-creation timestamp in the configured timezone. A manual dispatch accepts
-an explicit closed day. A missed trigger requires a manual backfill. Published windows
-keep their frozen inputs until an explicit reviewed revision. Checkpoints
-expire after 30 days and nightly review bundles after seven days. Reviewed
-public commits are durable. The current shared digest schema accepts 2,000
-published editions. Subject geography is an editorial tag on the archive
-record. An unclassified record remains unknown.
+Each scheduled run selects the prior local day from its creation time.
+Later slots pick up still-unpublished perspectives for that day. A dispatch
+can select an older closed date. Published windows keep their frozen inputs
+until an explicit correction. Checkpoints expire after 30 days, and
+encrypted draft diagnostics expire after seven days. Public commits retain
+the metadata archive. Subject geography remains a separate editorial tag.
+The current shared digest schema accepts 2,000 published editions.
