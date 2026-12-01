@@ -1,7 +1,7 @@
 {
   "configured_count": 8,
   "enabled_count": 8,
-  "run_at": "2026-12-01T04:13:57Z",
+  "run_at": "2026-12-01T11:54:29Z",
   "schema_version": 1,
   "sources": {
     "dr-nyheder": {
@@ -33,35 +33,35 @@
       "status": "ok"
     },
     "rossiya-24": {
-      "discovered": 30,
-      "error_code": null,
-      "extracted": 0,
-      "skipped": 0,
-      "status": "ok"
-    },
-    "suspilne-novyny": {
       "discovered": 0,
-      "error_code": "robots_unavailable",
+      "error_code": "network_error",
       "extracted": 0,
       "skipped": 0,
       "status": "failed"
     },
-    "tv2-nyheder": {
-      "discovered": 50,
+    "suspilne-novyny": {
+      "discovered": 20,
       "error_code": "body_unavailable",
-      "extracted": 49,
+      "extracted": 19,
       "skipped": 0,
       "status": "partial"
     },
+    "tv2-nyheder": {
+      "discovered": 50,
+      "error_code": null,
+      "extracted": 50,
+      "skipped": 0,
+      "status": "ok"
+    },
     "unian-uk": {
-      "discovered": 19,
-      "error_code": "bad_item",
-      "extracted": 19,
-      "skipped": 1,
-      "status": "partial"
+      "discovered": 20,
+      "error_code": null,
+      "extracted": 20,
+      "skipped": 0,
+      "status": "ok"
     }
   },
   "status": "partial",
   "timezone": "Europe/Copenhagen",
-  "total_item_count": 563
+  "total_item_count": 655
 }
