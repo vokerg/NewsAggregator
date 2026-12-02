@@ -2498,19 +2498,53 @@
       ],
       "groups": [
         {
-          "label": "Publisher headlines",
+          "label": "War coverage",
+          "summary": "In a headline about Kolomiitsy, Rossiya 24 used the word “liberation” and said Russia’s Eastern Grouping had disclosed details. The channel separately reported Russian strikes in Ukraine and said power and heating outages persisted after strikes on energy facilities. The headlines give no independent confirmation of the battlefield claims.",
           "item_ids": [
-            "rossiya-24-b1d9c46d7045b7df59a9243e",
-            "rossiya-24-c6da217baf33a8036507379c",
-            "rossiya-24-b143d2bcc9e3b6322c154924",
-            "rossiya-24-b5d0537acf69dcf6b5cfd57b",
-            "rossiya-24-414f69b19dc5c2a26807a3a6",
-            "rossiya-24-c0ba135389a033b6686db5ec",
-            "rossiya-24-896a34dedc960440435e4a93",
-            "rossiya-24-d7698eae05ed18c3e81abda2"
+            "rossiya-24-3b6ddf4763b88f6db06a649d",
+            "rossiya-24-e420439bc0b5b38448df2edb",
+            "rossiya-24-205b505ee502cc041e2d1e83"
+          ]
+        },
+        {
+          "label": "Ukrainian recruitment",
+          "summary": "The channel also claimed that nearly 1,500 people a day were being detained in Ukraine for transfer to military recruitment offices. The available headline gives no source for the figure.",
+          "item_ids": [
+            "rossiya-24-5dbb5b4137a2fcc822363445"
+          ]
+        },
+        {
+          "label": "European security",
+          "summary": "The channel pointed to two developments in Europe. It cited Bild’s reporting on a German military plan for a possible conflict with Russia and separately reported that Estonia was closing vehicle checkpoints on its border with Russia.",
+          "item_ids": [
+            "rossiya-24-39fb5186d21ef9fa3d10127f",
+            "rossiya-24-c0ba135389a033b6686db5ec"
+          ]
+        },
+        {
+          "label": "Putin’s year-end programme and USAID",
+          "summary": "The broadcaster reported that the call centre for Vladimir Putin’s year-end programme was taking questions around the clock. In a separate story, it claimed that new documents in the United States confirmed what it described as subversive activity by USAID. The available headline does not describe the documents.",
+          "item_ids": [
+            "rossiya-24-399e2ac75cc16a34d50db48e",
+            "rossiya-24-896a34dedc960440435e4a93"
           ]
         }
-      ]
+      ],
+      "synthesis": {
+        "body_item_ids": [],
+        "model": "gpt-6-luna",
+        "prompt_version": "perspective-digest-v5",
+        "shortlist": [
+          "rossiya-24-3b6ddf4763b88f6db06a649d",
+          "rossiya-24-e420439bc0b5b38448df2edb",
+          "rossiya-24-205b505ee502cc041e2d1e83",
+          "rossiya-24-5dbb5b4137a2fcc822363445",
+          "rossiya-24-39fb5186d21ef9fa3d10127f",
+          "rossiya-24-c0ba135389a033b6686db5ec",
+          "rossiya-24-399e2ac75cc16a34d50db48e",
+          "rossiya-24-896a34dedc960440435e4a93"
+        ]
+      }
     },
     {
       "day": "2026-11-30",
