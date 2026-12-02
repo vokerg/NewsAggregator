@@ -128,18 +128,21 @@ closed window. The original freeze remains in the repository history.
 
 The collection workflow runs at 00:17, 05:05, 09:53, 14:41 and 19:29
 Europe/Copenhagen time. Each scheduled run commits changed validated article
-metadata and fills eligible missing editions for the previous local calendar
-day across all five media perspectives. Each draft has a $0.02 estimate ceiling
-including verification, with a $0.10 combined ceiling per run. Verification
-allows up to 1,000 output tokens, including model reasoning. Unavailable or
-flagged synthesis falls back to a labeled headline edition from the frozen
-input IDs. Days with too few records remain unpublished. Previously published
-editions stay frozen.
+metadata and looks for missing editions across the three most recent closed
+local calendar days. It gives the newest day priority and attempts up to five
+editions per run. Each draft has a $0.02 estimated spend ceiling, with a
+$0.10 combined ceiling per run. A flagged draft can use two extra requests
+within that ceiling, one revision using the original shortlist and one
+recheck. Verification allows up to 1,000 output tokens, including model
+reasoning. If an edition still has no verified story, it uses the validated
+shortlist for a labeled headline edition, or rotates through eligible
+publishers if no valid shortlist is available. Days with fewer than two
+eligible records remain unpublished. Previously published editions stay frozen.
 
 A dedicated bot job commits the validated projection to `main` and starts
 the Pages workflow. The Pages release verifies the live revisions. GitHub can
-delay or drop scheduled runs. Later slots fill the remaining eligible
-perspectives for that day. To backfill an earlier day, dispatch **Scheduled
+delay or drop scheduled runs. The next available slot can recover earlier
+eligible editions within the three-day window. To backfill an earlier day, dispatch **Scheduled
 news collection** with `review=true` and the explicit closed date.
 The separate Luna workflow still produces a private draft for one perspective.
 [GitHub Actions scheduling](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule).
@@ -154,7 +157,8 @@ Use the same review key and download procedure above. The nightly bundle's
 `collection/public/` directory contains the exact candidate metadata and
 coverage used for the drafts. Read `digest-plan.json` for disposition by
 perspective. Review the prose, verification findings and cited publishers
-in each available `luna-runs/PERSPECTIVE/` folder. If synthesis output fails
+in each available `luna-runs/DAY/PERSPECTIVE/` folder. Older bundles omit the
+day directory. If synthesis output fails
 validation, the encrypted bundle may include `unvalidated-draft.json`.
 Treat that file as a private candidate. Repair the prose, labels or source
 lists in a separate copy alongside its original journal and frozen snapshot.

@@ -100,7 +100,7 @@ jobs:
           path: ${{ runner.temp }}/checkpoint.gpg
           if-no-files-found: error
           retention-days: 30
-      - name: Plan the closed day across media perspectives
+      - name: Plan editions for recent closed days
         if: env.PLAN_DIGESTS == 'true'
         id: nightly
         env:
@@ -109,7 +109,7 @@ jobs:
         shell: bash
         run: |
           dispatch=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" --jq '.created_at')
-          args=(plan --archive "$RUNNER_TEMP/collection/public/items.ndjson"
+          args=(plan --recover --archive "$RUNNER_TEMP/collection/public/items.ndjson"
                 --status "$RUNNER_TEMP/collection/public/status.json" --dispatched-at "$dispatch")
           if [[ -n "$BACKFILL_DAY" ]]; then
             args+=(--day "$BACKFILL_DAY")
@@ -137,10 +137,10 @@ jobs:
           result=0
           while IFS=$'\t' read -r day perspective; do
             if ! python -m newsagg.llm_digest --archive "$RUNNER_TEMP/collection/public/items.ndjson" \
-              run --day "$day" --perspective "$perspective" --live --verify --max-usd 0.02 \
+              run --day "$day" --perspective "$perspective" --live --verify --repair --max-usd 0.02 \
               --status "$RUNNER_TEMP/collection/public/status.json" \
-              --run-dir "$RUNNER_TEMP/luna-runs/$perspective"; then
-              echo "::warning::Digest generation failed for $perspective."
+              --run-dir "$RUNNER_TEMP/luna-runs/$day/$perspective"; then
+              echo "::warning::Digest generation failed for $day $perspective."
               result=1
             fi
           done < <(jq -r '.[] | select(.reason == "") | [.day, .perspective] | @tsv' "$plan")

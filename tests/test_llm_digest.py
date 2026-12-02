@@ -42,7 +42,7 @@ class DigestExperimentTests(unittest.TestCase):
         )
         self.selection = selection_payload(self.snapshot, self.items, 8)
 
-    def run_experiment(self, replies, verify=False):
+    def run_experiment(self, replies, verify=False, repair_budget=None):
         calls, fetched = [], []
         ids = self.ids
 
@@ -62,7 +62,7 @@ class DigestExperimentTests(unittest.TestCase):
         folder = self.root / "run"
         generate(self.snapshot, self.items, self.sources, client=Client(), fetcher=Fetcher(),
                  run_dir=folder, estimate=plan(self.snapshot, self.selection, verify),
-                 verify=verify, selection=self.selection)
+                 verify=verify, selection=self.selection, repair_budget=repair_budget)
         return folder, calls, fetched
 
     def test_two_passes_only_fetch_shortlist_then_publish_reviewed_draft(self):
@@ -151,6 +151,29 @@ class DigestExperimentTests(unittest.TestCase):
             self.assertIn("exceeds --max-usd", error.getvalue())
             send.assert_not_called()
         self.assertLess(Decimal(plan(self.snapshot, self.selection, True)["estimated_upper_usd"]), Decimal("0.02"))
+
+    def test_flagged_draft_is_repaired_once_and_checked_again(self):
+        original = {"groups": [{"label": "Coverage", "summary": "A disputed claim.", "item_ids": self.ids[:2]}]}
+        repaired = {"groups": [{"label": "Coverage", "summary": "The outlet made a disputed claim.",
+                                "item_ids": self.ids[:2]}]}
+        folder, calls, fetched = self.run_experiment([
+            {"item_ids": self.ids[:2]}, original, {"issues": ["Attribute the disputed claim."]},
+            repaired, {"issues": []},
+        ], verify=True, repair_budget=Decimal("0.02"))
+        self.assertEqual(len(calls), 5)
+        self.assertEqual(len(fetched), 2)
+        self.assertEqual(json.loads(calls[3]["input"])["findings"], ["Attribute the disputed claim."])
+        self.assertEqual(json.loads((folder / "draft.json").read_text())["digests"][0]["groups"],
+                         repaired["groups"])
+        self.assertEqual(json.loads((folder / "verification.json").read_text()), {"issues": []})
+
+    def test_underfunded_repair_keeps_failed_verification(self):
+        draft = {"groups": [{"label": "Coverage", "summary": "A disputed claim.", "item_ids": self.ids[:2]}]}
+        with self.assertRaisesRegex(ValidationError, "remaining budget"):
+            self.run_experiment([{"item_ids": self.ids[:2]}, draft, {"issues": ["Attribution"]}],
+                                verify=True, repair_budget=Decimal("0.0001"))
+        self.assertEqual(json.loads((self.root / "run/verification.json").read_text()),
+                         {"issues": ["Attribution"]})
 
 
 class ResponsesTransportTests(unittest.TestCase):

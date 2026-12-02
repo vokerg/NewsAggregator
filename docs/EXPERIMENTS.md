@@ -317,3 +317,25 @@ frozen headlines and cited eight. It retrieved no article bodies. This
 run exercised the constrained citation schema and completed all three
 passes for an estimated $0.0009481. Editorial review retained attribution
 to the broadcaster. The repaired Moldovan edition needed no model rerun.
+
+## 2026-12-02 — missed-slot catch-up and draft repair
+
+The overnight December 2 slots produced no run before 06:44 Copenhagen time.
+A one-time dispatch published December 1 with four verified stories and one
+headline edition. The November 30 Russian state edition initially used headlines
+after verification flagged the draft’s wording about a contested claim.
+[December 1 backfill](https://github.com/vokerg/NewsAggregator/actions/runs/46819305757) ·
+[November 30 correction](https://github.com/vokerg/NewsAggregator/pull/40).
+
+Scheduled runs now inspect the last three closed calendar days and limit each
+run to five eligible editions, with the latest day first. A local replay removed
+one edition on each of two dates from a copy of the real catalog. The normal
+planner and release stager recovered both and retained the other 18 snapshots
+unchanged. Fixture tests cover the edition budget, explicit single-day backfill,
+one revision and recheck within the existing estimated spending limit, and
+shortlist validation for the headline edition.
+
+A live Luna replay used the 29 Russia 24 inputs captured for November 30.
+It completed selection, synthesis, verification, revision and recheck. The
+final four-paragraph draft had zero remaining findings. Standard-rate
+usage was estimated at $0.0016343. The replay produced a private draft.

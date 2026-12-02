@@ -237,10 +237,12 @@ with synthesis text, model and prompt provenance, and body availability.
 GitHub Actions schedules five Copenhagen-local collection opportunities.
 The read-only collector restores an encrypted checkpoint, merges the
 committed archive and validates the new metadata. It plans unpublished
-perspectives for the previous closed day. It publishes frozen headline
-editions when model synthesis or verification fails and at least two
-eligible articles exist. The browser shows synthesized prose before the
-expandable citations.
+perspectives across the three most recent closed days. A draft flagged by
+verification gets one revision and a fresh verification when the remaining
+per-edition estimate allows. The published story has at most five paragraphs.
+If the model still cannot produce a publishable story, the release uses
+validated shortlisted headlines. If no valid shortlist survived, it rotates
+among contributing sources in newest-first order.
 
 A separate write job receives only the three validated public data files
 and checks their hashes. It commits changed files to `main`, with bounded
@@ -251,10 +253,11 @@ successful or running Pages build.
 [War Reporter collection pattern](https://github.com/vokerg/war_reporter/blob/0df6462f9e9f7e889c32f1521ff48840e13e08a7/.github/workflows/collect.yml) ·
 [GitHub token triggers](https://docs.github.com/en/actions/concepts/security/github_token#when-github_token-triggers-workflow-runs).
 
-Each scheduled run selects the prior local day from its creation time.
-Later slots pick up still-unpublished perspectives for that day. A dispatch
-can select an older closed date. Published windows keep their frozen inputs
-until an explicit correction. Checkpoints expire after 30 days, and
+Each scheduled run determines the closed days from its creation time in
+Copenhagen, gives the most recent day priority, and targets up to five
+editions per run. Later slots continue the backlog within that three-day
+window. A dispatch can select an older closed date. Published windows keep
+their frozen inputs until an explicit correction. Checkpoints expire after 30 days, and
 encrypted draft diagnostics expire after seven days. Public commits retain
 the metadata archive. Subject geography remains a separate editorial tag.
 The current shared digest schema accepts 2,000 published editions.

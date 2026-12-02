@@ -2,14 +2,14 @@
 from __future__ import annotations
 
 import argparse
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 import json
 from pathlib import Path
 import shutil
 import tempfile
 
-from .digests import PERSPECTIVE, freeze_digest, project_digests
-from .llm_digest import approve
+from .digests import PERSPECTIVE, _evidence_ids, freeze_digest, project_digests
+from .llm_digest import MAX_SHORTLIST, MAX_STORY_PARAGRAPHS, approve
 from .models import ValidationError, load_registry, utc_iso
 from .publish import _coverage, _load_rows, catalog_revision, publish
 from .scheduled import seed_archive
@@ -33,7 +33,29 @@ def _approve_bundle_draft(draft: Path, digests: Path, candidate_rows: list[dict]
             raise ValidationError("draft does not match the planned edition")
         if sum(len(group["item_ids"]) for group in edition["groups"]) < 2:
             raise ValidationError("automatic synthesis requires multiple citations")
+        if len(edition["groups"]) > MAX_STORY_PARAGRAPHS:
+            raise ValidationError("automatic synthesis exceeds the paragraph limit")
     approve(draft, digests, rows, replace=False)
+
+
+def _fallback_headlines(root: Path, snapshot: dict, rows: list[dict]) -> list[str]:
+    eligible = {entry["id"] for entry in snapshot["inputs"]}
+    try:
+        journal = json.loads((root / "run.json").read_text(encoding="utf-8"))
+        keys = ("day", "perspective_id", "input_revision", "window_start", "window_end")
+        if all(journal[key] == snapshot[key] for key in keys):
+            ids = journal["shortlist"]
+            _evidence_ids(ids, eligible, required=True)
+            if 2 <= len(ids) <= MAX_SHORTLIST:
+                return ids
+    except (ValidationError, OSError, ValueError, TypeError, KeyError):
+        pass
+    by_source: dict[str, list[str]] = {}
+    for row in rows:
+        if row["id"] in eligible:
+            by_source.setdefault(row["source_id"], []).append(row["id"])
+    return [ids[rank] for rank in range(MAX_SHORTLIST) for ids in by_source.values()
+            if rank < len(ids)][:MAX_SHORTLIST]
 
 
 def _stage_automatic_editions(bundle: Path, digests: Path, candidate_rows: list[dict],
@@ -46,12 +68,14 @@ def _stage_automatic_editions(bundle: Path, digests: Path, candidate_rows: list[
     for entry in json.loads(plan.read_text(encoding="utf-8")):
         day, perspective = entry["day"], entry["perspective"]
         key = day, perspective
-        if not PERSPECTIVE.fullmatch(perspective):
-            raise ValidationError("invalid planned perspective")
+        if not PERSPECTIVE.fullmatch(perspective) or date.fromisoformat(day).isoformat() != day:
+            raise ValidationError("invalid planned edition")
         if entry["reason"] or key in published:
             print(f"{day} {perspective}: {'already published' if key in published else entry['reason']}")
             continue
-        root = bundle / "luna-runs" / perspective
+        root = bundle / "luna-runs" / day / perspective
+        if not root.is_dir():
+            root = bundle / "luna-runs" / perspective  # Earlier single-day bundles.
         draft, verification = root / "draft.json", root / "verification.json"
         # The model's verifier is one gate. Provenance and citation checks
         # run again in the same approval path used by the manual tool.
@@ -70,11 +94,10 @@ def _stage_automatic_editions(bundle: Path, digests: Path, candidate_rows: list[
             frozen_at=utc_iso(datetime.now(timezone.utc)), revision=revision,
             coverage=coverage, groups=[],
         )
-        frozen_ids = {entry["id"] for entry in snapshot["inputs"]}
-        if len(frozen_ids) < 2:
+        if len(snapshot["inputs"]) < 2:
             print(f"{day} {perspective}: fewer than two eligible articles")
             continue
-        headline_ids = [row["id"] for row in candidate_rows if row["id"] in frozen_ids][:8]
+        headline_ids = _fallback_headlines(root, snapshot, candidate_rows)
         snapshot["groups"] = [{"label": "Publisher headlines", "item_ids": headline_ids}]
         archive = json.loads(digests.read_text(encoding="utf-8"))
         archive["digests"].append(snapshot)
