@@ -3,6 +3,7 @@ import json
 import tempfile
 from pathlib import Path
 import unittest
+from unittest.mock import patch
 
 from newsagg.__main__ import FixtureFetcher
 from newsagg.models import ValidationError, load_registry
@@ -68,3 +69,16 @@ class ScheduledNewsTest(unittest.TestCase):
             self.assertEqual(earlier[0]["day"], "2026-11-16")
             with self.assertRaises(ValidationError):
                 digest_plans(*paths, dispatched, freeze, day="2026-11-18")
+
+            cutoff = datetime.fromisoformat("2026-11-19T08:00:00+00:00")
+            published.write_text('{"digests": []}', encoding="utf-8")
+            with patch("newsagg.scheduled.MAX_EDITIONS_PER_RUN", 1):
+                caught_up = digest_plans(*paths, cutoff, freeze, recover=True)
+            self.assertEqual(list(dict.fromkeys(entry["day"] for entry in caught_up)),
+                             ["2026-11-18", "2026-11-17", "2026-11-16"])
+            old = next(entry for entry in caught_up if entry["day"] == "2026-11-17"
+                       and entry["perspective"] == "dk-media")
+            self.assertEqual(old["reason"], "deferred to the next run")
+            self.assertEqual(sum(not entry["reason"] for entry in caught_up), 1)
+            explicit = digest_plans(*paths, cutoff, freeze, day="2026-11-17", recover=True)
+            self.assertEqual({entry["day"] for entry in explicit}, {"2026-11-17"})

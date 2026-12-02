@@ -10,7 +10,7 @@ from newsagg.adapters import Candidate
 from newsagg.digests import freeze_digest
 from newsagg.models import ValidationError, load_registry
 from newsagg.publish import _load_rows, catalog_revision
-from newsagg.review_release import stage_release
+from newsagg.review_release import _fallback_headlines, stage_release
 from newsagg.runtime import _read_items, _write_items, make_item, run
 
 
@@ -106,7 +106,7 @@ class ReviewReleaseTests(unittest.TestCase):
     def test_automatic_release_requires_a_clean_verification_or_uses_headlines(self):
         planned = {"day": self.snapshot["day"], "perspective": "dk-media", "reason": ""}
         (self.bundle / "digest-plan.json").write_text(json.dumps([planned]), encoding="utf-8")
-        run = self.bundle / "luna-runs/dk-media"
+        run = self.bundle / "luna-runs" / self.snapshot["day"] / "dk-media"
         shutil.copytree(self.write_draft("multi-article", count=2).parent, run)
         for name, issues in (("verified", []), ("flagged", ["Unclear attribution"])):
             (run / "verification.json").write_text(json.dumps({"issues": issues}), encoding="utf-8")
@@ -120,3 +120,14 @@ class ReviewReleaseTests(unittest.TestCase):
                 self.assertEqual(group["label"], "Publisher headlines")
                 self.assertGreaterEqual(len(group["item_ids"]), 2)
                 self.assertEqual(set(group["item_ids"]), {entry["id"] for entry in self.snapshot["inputs"]})
+
+    def test_fallback_uses_in_window_shortlist_or_mixes_publishers(self):
+        rows = [{"id": id_, "source_id": publisher}
+                for id_, publisher in (("a", "one"), ("b", "one"), ("c", "one"), ("d", "two"))]
+        snapshot = {**self.snapshot, "inputs": [{"id": row["id"]} for row in rows]}
+        journal = self.root / "run.json"
+        self.assertEqual(_fallback_headlines(self.root, snapshot, rows), ["a", "d", "b", "c"])
+        journal.write_text(json.dumps({**snapshot, "shortlist": ["c", "b"]}), encoding="utf-8")
+        self.assertEqual(_fallback_headlines(self.root, snapshot, rows), ["c", "b"])
+        journal.write_text(json.dumps({**snapshot, "shortlist": ["c", "outside"]}), encoding="utf-8")
+        self.assertEqual(_fallback_headlines(self.root, snapshot, rows), ["a", "d", "b", "c"])
