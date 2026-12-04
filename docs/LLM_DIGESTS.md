@@ -140,7 +140,13 @@ publishers if no valid shortlist is available. Days with fewer than two
 eligible records remain unpublished. Previously published editions stay frozen.
 
 A dedicated bot job commits the validated projection to `main` and starts
-the Pages workflow. The Pages release verifies the live revisions. GitHub can
+the Pages workflow. The Pages release verifies the live revisions.
+Serialized collection runs resolve `main` when collection begins, not at
+trigger time. Publication checks out that exact collection revision. It can
+rebase over unrelated code changes, but refuses to combine a staged release
+with newer changes under `data/public/`. If that happens, dispatch a fresh
+collection run to restore the checkpoint and stage against current `main`;
+do not force-push or rerun the old attempt. GitHub can
 delay or drop scheduled runs. The next available slot can recover earlier
 eligible editions within the three-day window. To backfill an earlier day, dispatch **Scheduled
 news collection** with `review=true` and the explicit closed date.
