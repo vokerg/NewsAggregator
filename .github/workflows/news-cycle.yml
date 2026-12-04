@@ -41,6 +41,7 @@ jobs:
     timeout-minutes: 25
     outputs:
       artifact_id: ${{ steps.release.outputs.artifact-id }}
+      base_sha: ${{ steps.checkout.outputs.commit }}
     env:
       PLAN_DIGESTS: ${{ github.event_name == 'schedule' || inputs.review }}
     steps:
@@ -49,8 +50,11 @@ jobs:
         run: |
           echo '::error::Dispatch a new run to resume from the most recent checkpoint.'
           exit 1
+      # Resolve main when the serialized job starts, not when it was queued.
       - uses: actions/checkout@v4
+        id: checkout
         with:
+          ref: refs/heads/main
           persist-credentials: false
       - uses: actions/setup-python@v5
         with:
@@ -194,8 +198,10 @@ jobs:
       contents: write
       actions: write
     steps:
+      # Publish against the exact revision used to assemble the release.
       - uses: actions/checkout@v4
         with:
+          ref: ${{ needs.collect.outputs.base_sha }}
           fetch-depth: 0
           persist-credentials: false
       - uses: actions/setup-python@v5
