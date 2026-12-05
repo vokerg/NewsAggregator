@@ -2,6 +2,7 @@
 set -euo pipefail
 
 release="$1"
+base=$(git rev-parse HEAD)
 files=(items.ndjson status.json digests.json)
 (
   cd "$release"
@@ -19,7 +20,18 @@ if ! git diff --cached --quiet; then
   git commit -m "data: publish news collection ($(date -u +%FT%TZ))"
   pushed=false
   for attempt in 1 2 3; do
-    if git fetch origin main && git rebase origin/main; then
+    if ! git fetch origin main; then
+      sleep "$((attempt * 3))"
+      continue
+    fi
+    # The release is a complete validated projection, not a mergeable patch.
+    # Never overwrite or combine a newer public dataset with this staged one.
+    if ! git merge-base --is-ancestor "$base" origin/main ||
+      ! git diff --quiet "$base" origin/main -- data/public; then
+      echo '::error::Public release base changed. Dispatch a new run to stage against current main.'
+      exit 1
+    fi
+    if git rebase origin/main; then
       python -m newsagg.publish --archive data/public/items.ndjson \
         --status data/public/status.json --digests data/public/digests.json \
         --output "$RUNNER_TEMP/publish-validation"
