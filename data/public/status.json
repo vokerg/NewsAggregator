@@ -1,7 +1,7 @@
 {
   "configured_count": 8,
   "enabled_count": 8,
-  "run_at": "2026-12-06T03:59:34Z",
+  "run_at": "2026-12-06T13:15:53Z",
   "schema_version": 1,
   "sources": {
     "dr-nyheder": {
@@ -14,7 +14,7 @@
     "meduza-ru": {
       "discovered": 30,
       "error_code": "body_unavailable",
-      "extracted": 29,
+      "extracted": 28,
       "skipped": 0,
       "status": "partial"
     },
@@ -33,11 +33,11 @@
       "status": "ok"
     },
     "rossiya-24": {
-      "discovered": 30,
-      "error_code": null,
+      "discovered": 0,
+      "error_code": "network_error",
       "extracted": 0,
       "skipped": 0,
-      "status": "ok"
+      "status": "failed"
     },
     "suspilne-novyny": {
       "discovered": 0,
@@ -49,7 +49,7 @@
     "tv2-nyheder": {
       "discovered": 49,
       "error_code": "body_unavailable",
-      "extracted": 47,
+      "extracted": 46,
       "skipped": 1,
       "status": "partial"
     },
@@ -63,5 +63,5 @@
   },
   "status": "partial",
   "timezone": "Europe/Copenhagen",
-  "total_item_count": 1768
+  "total_item_count": 1835
 }
