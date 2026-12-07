@@ -9831,6 +9831,98 @@
       "timezone": "Europe/Copenhagen",
       "window_end": "2026-12-06T23:00:00Z",
       "window_start": "2026-12-05T23:00:00Z"
+    },
+    {
+      "coverage_status": "partial",
+      "day": "2026-12-06",
+      "frozen_at": "2026-12-07T04:23:41Z",
+      "groups": [
+        {
+          "item_ids": [
+            "rossiya-24-bf89ccbe63b764d0718a3902"
+          ],
+          "label": "Putin at party congress",
+          "summary": "Russia 24’s headline says Vladimir Putin attended the United Russia congress and praised the actions of troops on the front line. No further details are available in the supplied material."
+        },
+        {
+          "item_ids": [
+            "rossiya-24-da666070913ca6cf505c7e7c"
+          ],
+          "label": "Reported strikes in western Ukraine",
+          "summary": "Russia 24’s headline reports that Russian forces struck a training ground near Lviv and a site holding heavy equipment in Ivano-Frankivsk. The supplied material contains no body text to substantiate or further assess the report."
+        },
+        {
+          "item_ids": [
+            "rossiya-24-ee1d5118c6181ea65db040e1"
+          ],
+          "label": "European response",
+          "summary": "Russia 24’s headline characterizes statements in Paris, Tallinn, Riga and Vilnius as effectively calling for Russia’s capitulation; it does not identify who made those statements. No further details are supplied."
+        },
+        {
+          "item_ids": [
+            "rossiya-24-1edc661f344fd4b72abe6db2"
+          ],
+          "label": "French media report on intelligence assessment",
+          "summary": "Russia 24’s headline says a French media outlet reported on MI6 conclusions concerning a transcript of a conversation between Burnham and Macron. The supplied material provides no further details."
+        }
+      ],
+      "input_revision": "data-2e412743769d8e05a09c5406",
+      "inputs": [
+        {
+          "id": "rossiya-24-1edc661f344fd4b72abe6db2",
+          "timestamp": "2026-12-06T13:45:01Z"
+        },
+        {
+          "id": "rossiya-24-22e37cb1cb6d41b495b71311",
+          "timestamp": "2026-12-06T13:49:28Z"
+        },
+        {
+          "id": "rossiya-24-46c88fc1827105d54e1e81a6",
+          "timestamp": "2026-12-06T18:42:11Z"
+        },
+        {
+          "id": "rossiya-24-a66c7493d576014fc3fc5c5c",
+          "timestamp": "2026-12-06T16:30:52Z"
+        },
+        {
+          "id": "rossiya-24-bf89ccbe63b764d0718a3902",
+          "timestamp": "2026-12-06T14:39:22Z"
+        },
+        {
+          "id": "rossiya-24-da666070913ca6cf505c7e7c",
+          "timestamp": "2026-12-06T13:15:07Z"
+        },
+        {
+          "id": "rossiya-24-e8f7876bc30e3367c7096f13",
+          "timestamp": "2026-12-06T06:31:24Z"
+        },
+        {
+          "id": "rossiya-24-ee1d5118c6181ea65db040e1",
+          "timestamp": "2026-12-06T18:36:20Z"
+        },
+        {
+          "id": "rossiya-24-ee5e45c9b6aeea170f05fc05",
+          "timestamp": "2026-12-06T13:53:40Z"
+        }
+      ],
+      "perspective_id": "ru-state-media",
+      "synthesis": {
+        "body_item_ids": [],
+        "model": "gpt-6-luna",
+        "prompt_version": "perspective-digest-v6",
+        "shortlist": [
+          "rossiya-24-bf89ccbe63b764d0718a3902",
+          "rossiya-24-da666070913ca6cf505c7e7c",
+          "rossiya-24-ee1d5118c6181ea65db040e1",
+          "rossiya-24-1edc661f344fd4b72abe6db2",
+          "rossiya-24-a66c7493d576014fc3fc5c5c",
+          "rossiya-24-46c88fc1827105d54e1e81a6",
+          "rossiya-24-ee5e45c9b6aeea170f05fc05"
+        ]
+      },
+      "timezone": "Europe/Copenhagen",
+      "window_end": "2026-12-06T23:00:00Z",
+      "window_start": "2026-12-05T23:00:00Z"
     }
   ]
 }
