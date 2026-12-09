@@ -1,7 +1,7 @@
 {
   "configured_count": 8,
   "enabled_count": 8,
-  "run_at": "2026-12-08T20:57:45Z",
+  "run_at": "2026-12-09T03:51:47Z",
   "schema_version": 1,
   "sources": {
     "dr-nyheder": {
@@ -40,11 +40,11 @@
       "status": "ok"
     },
     "suspilne-novyny": {
-      "discovered": 0,
-      "error_code": "robots_unavailable",
-      "extracted": 0,
+      "discovered": 20,
+      "error_code": "body_unavailable",
+      "extracted": 11,
       "skipped": 0,
-      "status": "failed"
+      "status": "partial"
     },
     "tv2-nyheder": {
       "discovered": 50,
@@ -63,5 +63,5 @@
   },
   "status": "partial",
   "timezone": "Europe/Copenhagen",
-  "total_item_count": 2361
+  "total_item_count": 2409
 }
