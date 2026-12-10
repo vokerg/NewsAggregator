@@ -1,7 +1,7 @@
 {
   "configured_count": 8,
   "enabled_count": 8,
-  "run_at": "2026-12-10T11:20:16Z",
+  "run_at": "2026-12-10T19:30:48Z",
   "schema_version": 1,
   "sources": {
     "dr-nyheder": {
@@ -13,10 +13,10 @@
     },
     "meduza-ru": {
       "discovered": 30,
-      "error_code": null,
-      "extracted": 30,
+      "error_code": "body_unavailable",
+      "extracted": 29,
       "skipped": 0,
-      "status": "ok"
+      "status": "partial"
     },
     "newsmaker-ro": {
       "discovered": 10,
@@ -41,7 +41,7 @@
     },
     "suspilne-novyny": {
       "discovered": 0,
-      "error_code": "http_error",
+      "error_code": "robots_unavailable",
       "extracted": 0,
       "skipped": 0,
       "status": "failed"
@@ -63,5 +63,5 @@
   },
   "status": "partial",
   "timezone": "Europe/Copenhagen",
-  "total_item_count": 2715
+  "total_item_count": 2786
 }
