@@ -1,7 +1,7 @@
 {
   "configured_count": 8,
   "enabled_count": 8,
-  "run_at": "2026-12-10T19:30:48Z",
+  "run_at": "2026-12-11T02:04:26Z",
   "schema_version": 1,
   "sources": {
     "dr-nyheder": {
@@ -54,14 +54,14 @@
       "status": "ok"
     },
     "unian-uk": {
-      "discovered": 20,
-      "error_code": null,
-      "extracted": 20,
-      "skipped": 0,
-      "status": "ok"
+      "discovered": 19,
+      "error_code": "bad_item",
+      "extracted": 19,
+      "skipped": 1,
+      "status": "partial"
     }
   },
   "status": "partial",
   "timezone": "Europe/Copenhagen",
-  "total_item_count": 2786
+  "total_item_count": 2829
 }
