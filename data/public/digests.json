@@ -16837,6 +16837,956 @@
       "timezone": "Europe/Copenhagen",
       "window_end": "2026-12-12T23:00:00Z",
       "window_start": "2026-12-11T23:00:00Z"
+    },
+    {
+      "coverage_status": "partial",
+      "day": "2026-12-13",
+      "frozen_at": "2026-12-14T00:17:30Z",
+      "groups": [
+        {
+          "item_ids": [
+            "tv2-nyheder-fa333dbbf5c4e37500bf0aa4"
+          ],
+          "label": "Ukraine peace talks",
+          "summary": "TV 2, citing reports by the Financial Times and Axios, says Donald Trump raised his voice during a call with Volodymyr Zelenskyy and pressed him to negotiate directly with Vladimir Putin. Trump described the conversation as positive. Zelenskyy said he backed Trump’s proposed holiday ceasefire and invited him to Kyiv. A TV 2 correspondent said Ukraine has become less dependent on the United States."
+        },
+        {
+          "item_ids": [
+            "tv2-nyheder-24bf16c6eec5511683a2f214"
+          ],
+          "label": "Putin and the G20",
+          "summary": "Donald Trump said Vladimir Putin would join next week’s G20 summit in Florida remotely, though Russia had not confirmed the announcement, according to TV 2. Russia had previously said it would send Foreign Minister Sergei Lavrov. Trump is also expected to host China’s Xi Jinping for dinner during the summit."
+        },
+        {
+          "item_ids": [
+            "tv2-nyheder-35cadb5de4f7154c26288e69"
+          ],
+          "label": "Canada–India trade",
+          "summary": "Canada and India agreed to reduce or eliminate tariffs on more than 95% of their bilateral trade, according to Canadian Prime Minister Mark Carney. The agreement follows efforts to repair relations after a diplomatic rupture over the 2023 killing of Sikh leader Hardeep Singh Nijjar. Carney has presented closer trade ties as a way to reduce Canada’s reliance on the United States."
+        },
+        {
+          "item_ids": [
+            "tv2-nyheder-ec5cb6601c55b5ac2bd6477e"
+          ],
+          "label": "Former prince under scrutiny",
+          "summary": "TV 2, citing British newspaper reports, says police are reviewing Andrew Mountbatten-Windsor’s 2010 trip to Libya and material relating to his correspondence with Jeffrey Epstein. The report separately describes wider official scrutiny of Andrew’s relationship with Muammar Gaddafi’s regime; it does not establish that police are specifically investigating that connection. Possible misconduct is under examination, with no finding of wrongdoing reported."
+        }
+      ],
+      "input_revision": "data-41695b1e53ea326f79b9a18f",
+      "inputs": [
+        {
+          "id": "dr-nyheder-33ecebba1789da556ad667e3",
+          "timestamp": "2026-12-13T09:19:59Z"
+        },
+        {
+          "id": "dr-nyheder-3b90a709dd8f9526149e94f0",
+          "timestamp": "2026-12-13T14:38:23Z"
+        },
+        {
+          "id": "dr-nyheder-560f91a46fc14bbaa8c7ca59",
+          "timestamp": "2026-12-13T20:59:47Z"
+        },
+        {
+          "id": "dr-nyheder-6d016575c1bd20f8241b14a5",
+          "timestamp": "2026-12-13T03:31:23Z"
+        },
+        {
+          "id": "dr-nyheder-6e783c5b9ce8d4e4198e69ac",
+          "timestamp": "2026-12-13T14:01:44Z"
+        },
+        {
+          "id": "dr-nyheder-85af978f8296652c5c2b0f9d",
+          "timestamp": "2026-12-13T12:22:45Z"
+        },
+        {
+          "id": "dr-nyheder-b7a0978843324436c11f7a09",
+          "timestamp": "2026-12-13T15:58:28Z"
+        },
+        {
+          "id": "dr-nyheder-bfbd9693df2842e3114898b4",
+          "timestamp": "2026-12-13T09:20:43Z"
+        },
+        {
+          "id": "dr-nyheder-cda1e8bbc93a46ab0688ea17",
+          "timestamp": "2026-12-13T18:51:16Z"
+        },
+        {
+          "id": "dr-nyheder-ce28c2f52f0e32ae82075abb",
+          "timestamp": "2026-12-13T18:52:44Z"
+        },
+        {
+          "id": "dr-nyheder-f257a930ee42fabc3618806f",
+          "timestamp": "2026-12-13T18:08:59Z"
+        },
+        {
+          "id": "tv2-nyheder-24bf16c6eec5511683a2f214",
+          "timestamp": "2026-12-13T04:37:55Z"
+        },
+        {
+          "id": "tv2-nyheder-311ce57d5eaf6c2bfa7186e0",
+          "timestamp": "2026-12-13T05:38:34Z"
+        },
+        {
+          "id": "tv2-nyheder-3577b1be74091d5f70bc1381",
+          "timestamp": "2026-12-13T09:14:47Z"
+        },
+        {
+          "id": "tv2-nyheder-35cadb5de4f7154c26288e69",
+          "timestamp": "2026-12-13T04:40:31Z"
+        },
+        {
+          "id": "tv2-nyheder-41edf67acbf3e257be46ac1c",
+          "timestamp": "2026-12-13T04:15:42Z"
+        },
+        {
+          "id": "tv2-nyheder-720368016a83f4e89e3b5956",
+          "timestamp": "2026-12-13T17:27:24Z"
+        },
+        {
+          "id": "tv2-nyheder-bc272ddcae513f3b3e39fe96",
+          "timestamp": "2026-12-13T04:30:29Z"
+        },
+        {
+          "id": "tv2-nyheder-d67bb3ae50d2c202f1157c64",
+          "timestamp": "2026-12-13T15:38:36Z"
+        },
+        {
+          "id": "tv2-nyheder-dad8bf12d187c06f19e29318",
+          "timestamp": "2026-12-13T12:00:42Z"
+        },
+        {
+          "id": "tv2-nyheder-ea76586723a3bf63ebf23ea8",
+          "timestamp": "2026-12-13T07:08:37Z"
+        },
+        {
+          "id": "tv2-nyheder-ec5cb6601c55b5ac2bd6477e",
+          "timestamp": "2026-12-13T11:44:57Z"
+        },
+        {
+          "id": "tv2-nyheder-fa333dbbf5c4e37500bf0aa4",
+          "timestamp": "2026-12-13T08:55:06Z"
+        }
+      ],
+      "perspective_id": "dk-media",
+      "synthesis": {
+        "body_item_ids": [
+          "tv2-nyheder-fa333dbbf5c4e37500bf0aa4",
+          "tv2-nyheder-24bf16c6eec5511683a2f214",
+          "dr-nyheder-3b90a709dd8f9526149e94f0",
+          "dr-nyheder-6d016575c1bd20f8241b14a5",
+          "tv2-nyheder-35cadb5de4f7154c26288e69",
+          "tv2-nyheder-ec5cb6601c55b5ac2bd6477e",
+          "dr-nyheder-ce28c2f52f0e32ae82075abb",
+          "dr-nyheder-33ecebba1789da556ad667e3"
+        ],
+        "model": "gpt-6-luna",
+        "prompt_version": "perspective-digest-v6",
+        "shortlist": [
+          "tv2-nyheder-fa333dbbf5c4e37500bf0aa4",
+          "tv2-nyheder-24bf16c6eec5511683a2f214",
+          "dr-nyheder-3b90a709dd8f9526149e94f0",
+          "dr-nyheder-6d016575c1bd20f8241b14a5",
+          "tv2-nyheder-35cadb5de4f7154c26288e69",
+          "tv2-nyheder-ec5cb6601c55b5ac2bd6477e",
+          "dr-nyheder-ce28c2f52f0e32ae82075abb",
+          "dr-nyheder-33ecebba1789da556ad667e3"
+        ]
+      },
+      "timezone": "Europe/Copenhagen",
+      "window_end": "2026-12-13T23:00:00Z",
+      "window_start": "2026-12-12T23:00:00Z"
+    },
+    {
+      "coverage_status": "partial",
+      "day": "2026-12-13",
+      "frozen_at": "2026-12-14T00:17:59Z",
+      "groups": [
+        {
+          "item_ids": [
+            "newsmaker-ru-cddb6374398ca786065d18b5"
+          ],
+          "label": "Reported cyberattack",
+          "summary": "Russian media reported that hackers claimed to have breached Moldova’s EVO state platform and accessed personal data linked to about 750,000 people, including senior officials. Moldovan authorities had not commented on the latest report; the country previously investigated a large cyberattack involving data associated with a similar number of identity records."
+        },
+        {
+          "item_ids": [
+            "newsmaker-ru-b7ceb038b159e25a967ceb4a",
+            "newsmaker-ru-abc610bf96dcdbc840fd21fb"
+          ],
+          "label": "Transnistria vote",
+          "summary": "Voting concluded in the unrecognized Transnistrian region to choose a successor to Vadim Krasnoselsky, who was ineligible to run again. NewsMaker reported that observers saw little genuine competition and that the vote is not recognized by Chisinau or internationally. Krasnoselsky, after voting, criticized Moldova’s coverage and said Russia viewed the election positively."
+        },
+        {
+          "item_ids": [
+            "newsmaker-ru-db11957d3a917df284507b05",
+            "newsmaker-ru-672667f8517d22688b28bdcd"
+          ],
+          "label": "Energy costs and supply",
+          "summary": "Several hundred people protested in Chisinau against high prices, energy tariffs and the authorities, with some calling for the president and government to resign. Separately, Moldova received Australian coal for the first time amid reported supply difficulties: customs figures cited by NewsMaker showed imports had fallen sharply compared with the same period a year earlier."
+        }
+      ],
+      "input_revision": "data-41695b1e53ea326f79b9a18f",
+      "inputs": [
+        {
+          "id": "newsmaker-ru-59267ba5664186a86a04605f",
+          "timestamp": "2026-12-13T08:00:00Z"
+        },
+        {
+          "id": "newsmaker-ru-672667f8517d22688b28bdcd",
+          "timestamp": "2026-12-13T13:06:01Z"
+        },
+        {
+          "id": "newsmaker-ru-9447afab3ec784500fbec4bc",
+          "timestamp": "2026-12-13T08:20:44Z"
+        },
+        {
+          "id": "newsmaker-ru-abc610bf96dcdbc840fd21fb",
+          "timestamp": "2026-12-13T11:51:19Z"
+        },
+        {
+          "id": "newsmaker-ru-b27b19452df3dfde97b1b5c8",
+          "timestamp": "2026-12-13T09:34:08Z"
+        },
+        {
+          "id": "newsmaker-ru-b7ceb038b159e25a967ceb4a",
+          "timestamp": "2026-12-13T07:37:09Z"
+        },
+        {
+          "id": "newsmaker-ru-cddb6374398ca786065d18b5",
+          "timestamp": "2026-12-13T10:41:06Z"
+        },
+        {
+          "id": "newsmaker-ru-d1039f7372e9b602c84c90e7",
+          "timestamp": "2026-12-13T16:43:37Z"
+        },
+        {
+          "id": "newsmaker-ru-db11957d3a917df284507b05",
+          "timestamp": "2026-12-13T15:57:52Z"
+        }
+      ],
+      "perspective_id": "md-media",
+      "synthesis": {
+        "body_item_ids": [
+          "newsmaker-ru-cddb6374398ca786065d18b5",
+          "newsmaker-ru-b7ceb038b159e25a967ceb4a",
+          "newsmaker-ru-db11957d3a917df284507b05",
+          "newsmaker-ru-672667f8517d22688b28bdcd",
+          "newsmaker-ru-abc610bf96dcdbc840fd21fb",
+          "newsmaker-ru-9447afab3ec784500fbec4bc",
+          "newsmaker-ru-b27b19452df3dfde97b1b5c8"
+        ],
+        "model": "gpt-6-luna",
+        "prompt_version": "perspective-digest-v6",
+        "shortlist": [
+          "newsmaker-ru-cddb6374398ca786065d18b5",
+          "newsmaker-ru-b7ceb038b159e25a967ceb4a",
+          "newsmaker-ru-db11957d3a917df284507b05",
+          "newsmaker-ru-672667f8517d22688b28bdcd",
+          "newsmaker-ru-abc610bf96dcdbc840fd21fb",
+          "newsmaker-ru-9447afab3ec784500fbec4bc",
+          "newsmaker-ru-b27b19452df3dfde97b1b5c8"
+        ]
+      },
+      "timezone": "Europe/Copenhagen",
+      "window_end": "2026-12-13T23:00:00Z",
+      "window_start": "2026-12-12T23:00:00Z"
+    },
+    {
+      "coverage_status": "partial",
+      "day": "2026-12-13",
+      "frozen_at": "2026-12-14T00:18:13Z",
+      "groups": [
+        {
+          "item_ids": [
+            "meduza-ru-ecccf3e5b9d6a9983fe8a211"
+          ],
+          "label": "Power outage in Zhytomyr",
+          "summary": "Zhytomyr region was fully without electricity on December 13 during work on high-voltage networks following a Russian attack on energy infrastructure the previous day, Ukrainian public broadcaster Suspilne reported. The outage was expected to last up to three hours; the supplied report did not confirm when power was restored."
+        },
+        {
+          "item_ids": [
+            "meduza-ru-bc8298927de76cfb76022f8f"
+          ],
+          "label": "Investigation into Kyiv car bombing",
+          "summary": "A Ukrainian investigative outlet, citing law-enforcement sources, reported that the car that exploded in Kyiv on December 11 was registered to a Russian-Ukrainian citizen who had obtained a Russian passport in occupied Crimea. The report said he left Ukraine for Poland shortly before the blast. The supplied account does not establish his role in the explosion."
+        },
+        {
+          "item_ids": [
+            "meduza-ru-3d8687ad3328ee96aa521794"
+          ],
+          "label": "Putin to join G20 remotely",
+          "summary": "Donald Trump said Vladimir Putin would participate by video in the December 14–15 G20 summit in Miami. Volodymyr Zelensky had not been invited, according to the report. Reuters reported that Putin had received an invitation but chose not to attend in person; Russian Foreign Minister Sergei Lavrov and envoy Kirill Dmitriev were expected to attend."
+        },
+        {
+          "item_ids": [
+            "meduza-ru-f6a152203c97adbf5f4f74c3"
+          ],
+          "label": "War in Russian schools",
+          "summary": "A Meduza headline describes how the war is becoming more embedded in Russian school life through “Heroes’ desks,” museums devoted to the war and combat-training lessons. The article body was unavailable, so no further details are established here."
+        }
+      ],
+      "input_revision": "data-41695b1e53ea326f79b9a18f",
+      "inputs": [
+        {
+          "id": "meduza-ru-0b4862e99786b22026694293",
+          "timestamp": "2026-12-13T17:19:12Z"
+        },
+        {
+          "id": "meduza-ru-1381a034a267737c75e137cd",
+          "timestamp": "2026-12-13T17:19:48Z"
+        },
+        {
+          "id": "meduza-ru-14722b0fb0475c3953800087",
+          "timestamp": "2026-12-13T07:10:56Z"
+        },
+        {
+          "id": "meduza-ru-1ea5f68b2cd6d37d1bdda9c8",
+          "timestamp": "2026-12-13T11:52:46Z"
+        },
+        {
+          "id": "meduza-ru-23dadc848cd1d040fd9697fa",
+          "timestamp": "2026-12-13T18:18:12Z"
+        },
+        {
+          "id": "meduza-ru-31be75d75cd849c16bde4536",
+          "timestamp": "2026-12-13T13:50:17Z"
+        },
+        {
+          "id": "meduza-ru-37948c9f42dc66c855713b2b",
+          "timestamp": "2026-12-13T08:15:05Z"
+        },
+        {
+          "id": "meduza-ru-3d8687ad3328ee96aa521794",
+          "timestamp": "2026-12-13T07:53:23Z"
+        },
+        {
+          "id": "meduza-ru-6791fff23f3733ed2421af75",
+          "timestamp": "2026-12-13T11:42:48Z"
+        },
+        {
+          "id": "meduza-ru-8aaf992aa84ac50382abaf6c",
+          "timestamp": "2026-12-13T12:55:51Z"
+        },
+        {
+          "id": "meduza-ru-bc8298927de76cfb76022f8f",
+          "timestamp": "2026-12-13T14:52:34Z"
+        },
+        {
+          "id": "meduza-ru-db45cbdf4cddc04dee6e6e34",
+          "timestamp": "2026-12-13T06:11:51Z"
+        },
+        {
+          "id": "meduza-ru-ecccf3e5b9d6a9983fe8a211",
+          "timestamp": "2026-12-13T14:09:36Z"
+        },
+        {
+          "id": "meduza-ru-f6a152203c97adbf5f4f74c3",
+          "timestamp": "2026-12-13T07:28:13Z"
+        },
+        {
+          "id": "meduza-ru-f8183426e661e4099bd7a482",
+          "timestamp": "2026-12-13T15:59:47Z"
+        }
+      ],
+      "perspective_id": "ru-independent-media",
+      "synthesis": {
+        "body_item_ids": [
+          "meduza-ru-bc8298927de76cfb76022f8f",
+          "meduza-ru-ecccf3e5b9d6a9983fe8a211",
+          "meduza-ru-3d8687ad3328ee96aa521794",
+          "meduza-ru-0b4862e99786b22026694293",
+          "meduza-ru-1ea5f68b2cd6d37d1bdda9c8",
+          "meduza-ru-f8183426e661e4099bd7a482"
+        ],
+        "model": "gpt-6-luna",
+        "prompt_version": "perspective-digest-v6",
+        "shortlist": [
+          "meduza-ru-bc8298927de76cfb76022f8f",
+          "meduza-ru-ecccf3e5b9d6a9983fe8a211",
+          "meduza-ru-f6a152203c97adbf5f4f74c3",
+          "meduza-ru-31be75d75cd849c16bde4536",
+          "meduza-ru-3d8687ad3328ee96aa521794",
+          "meduza-ru-0b4862e99786b22026694293",
+          "meduza-ru-1ea5f68b2cd6d37d1bdda9c8",
+          "meduza-ru-f8183426e661e4099bd7a482"
+        ]
+      },
+      "timezone": "Europe/Copenhagen",
+      "window_end": "2026-12-13T23:00:00Z",
+      "window_start": "2026-12-12T23:00:00Z"
+    },
+    {
+      "day": "2026-12-13",
+      "perspective_id": "ru-state-media",
+      "timezone": "Europe/Copenhagen",
+      "window_start": "2026-12-12T23:00:00Z",
+      "window_end": "2026-12-13T23:00:00Z",
+      "frozen_at": "2026-12-14T00:19:02Z",
+      "input_revision": "data-41695b1e53ea326f79b9a18f",
+      "coverage_status": "partial",
+      "inputs": [
+        {
+          "id": "rossiya-24-0eccce9ac60a7a9fb9668f1c",
+          "timestamp": "2026-12-13T09:02:31Z"
+        },
+        {
+          "id": "rossiya-24-11a40f74e3ec9e533f6dd4cd",
+          "timestamp": "2026-12-13T11:38:02Z"
+        },
+        {
+          "id": "rossiya-24-12c756215c7c888f1e1b2c33",
+          "timestamp": "2026-12-13T03:34:36Z"
+        },
+        {
+          "id": "rossiya-24-14988f1ad67f11f1023cb682",
+          "timestamp": "2026-12-13T12:33:00Z"
+        },
+        {
+          "id": "rossiya-24-16dfe68220e4b96c085b5298",
+          "timestamp": "2026-12-13T14:48:29Z"
+        },
+        {
+          "id": "rossiya-24-1a2d84100cceb1a6cf2cffd3",
+          "timestamp": "2026-12-13T00:33:00Z"
+        },
+        {
+          "id": "rossiya-24-3f6e13a2cb4d5f7bedf8fc62",
+          "timestamp": "2026-12-13T11:38:31Z"
+        },
+        {
+          "id": "rossiya-24-60566c73acef7ef845b49b41",
+          "timestamp": "2026-12-13T14:45:28Z"
+        },
+        {
+          "id": "rossiya-24-673a14e752d5835c6bda2542",
+          "timestamp": "2026-12-13T00:26:39Z"
+        },
+        {
+          "id": "rossiya-24-74e222b18632154b368974bd",
+          "timestamp": "2026-12-13T04:12:57Z"
+        },
+        {
+          "id": "rossiya-24-766edb5dada75a51cc89d74f",
+          "timestamp": "2026-12-13T20:14:46Z"
+        },
+        {
+          "id": "rossiya-24-768a37f1daccafacb9072180",
+          "timestamp": "2026-12-13T09:01:01Z"
+        },
+        {
+          "id": "rossiya-24-7b3b5f417fc66d86fa7f5291",
+          "timestamp": "2026-12-13T13:43:31Z"
+        },
+        {
+          "id": "rossiya-24-8062a50684d2e06093387a2d",
+          "timestamp": "2026-12-13T16:33:51Z"
+        },
+        {
+          "id": "rossiya-24-8232715455a3f57687d947fb",
+          "timestamp": "2026-12-13T04:25:42Z"
+        },
+        {
+          "id": "rossiya-24-944b0f6abafe786ce5c95e71",
+          "timestamp": "2026-12-13T14:50:10Z"
+        },
+        {
+          "id": "rossiya-24-96b75f7f55ba3a4da8e19edd",
+          "timestamp": "2026-12-13T09:53:50Z"
+        },
+        {
+          "id": "rossiya-24-9dba1071a6112dcb3b3393a5",
+          "timestamp": "2026-12-13T09:02:35Z"
+        },
+        {
+          "id": "rossiya-24-a4f81fbac41db42de762e4e8",
+          "timestamp": "2026-12-13T01:12:44Z"
+        },
+        {
+          "id": "rossiya-24-a54ef579498aa4d7c5a0d3d1",
+          "timestamp": "2026-12-13T03:33:04Z"
+        },
+        {
+          "id": "rossiya-24-abfea489ee5927d5d24be1d2",
+          "timestamp": "2026-12-13T01:15:06Z"
+        },
+        {
+          "id": "rossiya-24-b58a647435bc46ad73654591",
+          "timestamp": "2026-12-13T06:58:43Z"
+        },
+        {
+          "id": "rossiya-24-b76b3b88ab9c688c921a72c8",
+          "timestamp": "2026-12-13T04:20:36Z"
+        },
+        {
+          "id": "rossiya-24-bc9bdf34102c115e193d6729",
+          "timestamp": "2026-12-13T14:42:43Z"
+        },
+        {
+          "id": "rossiya-24-c8d9aa17ecee10dbf8982a2f",
+          "timestamp": "2026-12-13T04:18:38Z"
+        },
+        {
+          "id": "rossiya-24-cc12287725ad43f90fb00c82",
+          "timestamp": "2026-12-13T03:26:54Z"
+        },
+        {
+          "id": "rossiya-24-d992dbeccbc90c6cbc3806af",
+          "timestamp": "2026-12-13T12:31:33Z"
+        },
+        {
+          "id": "rossiya-24-e14b52ddecf1d1b764f3e79f",
+          "timestamp": "2026-12-13T03:48:15Z"
+        },
+        {
+          "id": "rossiya-24-e5a6c28efb25d1d4a8567412",
+          "timestamp": "2026-12-13T04:26:54Z"
+        },
+        {
+          "id": "rossiya-24-eb261598103f5f537bdb17af",
+          "timestamp": "2026-12-13T03:31:11Z"
+        },
+        {
+          "id": "rossiya-24-ecbbcbd1d811b1b17735c7f1",
+          "timestamp": "2026-12-13T03:38:29Z"
+        },
+        {
+          "id": "rossiya-24-f2db6170fed94637b1a217ce",
+          "timestamp": "2026-12-13T03:45:34Z"
+        },
+        {
+          "id": "rossiya-24-f52004f2d03557ceac857ed3",
+          "timestamp": "2026-12-13T02:19:16Z"
+        },
+        {
+          "id": "rossiya-24-fe54b67ffe15a90f59147be1",
+          "timestamp": "2026-12-13T04:15:28Z"
+        }
+      ],
+      "groups": [
+        {
+          "label": "Publisher headlines",
+          "item_ids": [
+            "rossiya-24-bc9bdf34102c115e193d6729",
+            "rossiya-24-8062a50684d2e06093387a2d",
+            "rossiya-24-74e222b18632154b368974bd",
+            "rossiya-24-eb261598103f5f537bdb17af",
+            "rossiya-24-768a37f1daccafacb9072180",
+            "rossiya-24-96b75f7f55ba3a4da8e19edd",
+            "rossiya-24-cc12287725ad43f90fb00c82",
+            "rossiya-24-b58a647435bc46ad73654591"
+          ]
+        }
+      ]
+    },
+    {
+      "coverage_status": "partial",
+      "day": "2026-12-13",
+      "frozen_at": "2026-12-14T00:18:45Z",
+      "groups": [
+        {
+          "item_ids": [
+            "suspilne-novyny-1504bc78a03ca361571b0491",
+            "unian-uk-57980f67fc02f27983985163"
+          ],
+          "label": "Overnight strikes",
+          "summary": "Ukrainian air defenses reportedly neutralized 80 of 105 Russian drones, including 98 described as jet-powered Shaheds. Separate reports said overnight attacks in Ivano-Frankivsk, Rivne and Poltava regions caused injuries and damage to homes and other buildings; local officials said several people were hospitalized or rescued."
+        },
+        {
+          "item_ids": [
+            "unian-uk-a9cd2d4a8ba5a666825afe98"
+          ],
+          "label": "Museum destroyed",
+          "summary": "Ukraine’s Culture Ministry said a Russian drone attack on Zaporizhzhia destroyed the Khortytsia National Reserve’s shipping museum. The ministry reported repeated direct hits and a major fire, and said some collection items had been evacuated earlier, while moving other large or fragile objects had not been feasible."
+        },
+        {
+          "item_ids": [
+            "unian-uk-f819655e5b391c3b5a9d4a7c",
+            "suspilne-novyny-bf79760fa4500014477e36b2"
+          ],
+          "label": "Energy infrastructure",
+          "summary": "A Ukrainian energy expert told Espreso that Russia’s campaign increasingly seeks to isolate cities and regions by first striking local power generation and then connections to outside electricity supplies. He said the approach had become more pronounced this year and that Russia had more means to attack energy infrastructure. Separately, Suspilne’s headline reported damage to critical infrastructure and power lines in Vinnytsia region, without further details."
+        }
+      ],
+      "input_revision": "data-41695b1e53ea326f79b9a18f",
+      "inputs": [
+        {
+          "id": "suspilne-novyny-04658a7ae88d3b6dd1c663fa",
+          "timestamp": "2026-12-13T09:12:00Z"
+        },
+        {
+          "id": "suspilne-novyny-05bdd7ddfbba655d68445fec",
+          "timestamp": "2026-12-13T07:06:47Z"
+        },
+        {
+          "id": "suspilne-novyny-07dd7c57c9dcc6e942ce6a50",
+          "timestamp": "2026-12-13T07:46:09Z"
+        },
+        {
+          "id": "suspilne-novyny-13f7d8bec1d4d2b99828d13d",
+          "timestamp": "2026-12-13T09:21:10Z"
+        },
+        {
+          "id": "suspilne-novyny-1504bc78a03ca361571b0491",
+          "timestamp": "2026-12-13T05:51:46Z"
+        },
+        {
+          "id": "suspilne-novyny-1cc59297a8c43b2b4c05d6ed",
+          "timestamp": "2026-12-13T06:55:00Z"
+        },
+        {
+          "id": "suspilne-novyny-30884afacf4df39f128be17c",
+          "timestamp": "2026-12-13T05:36:00Z"
+        },
+        {
+          "id": "suspilne-novyny-34a5f39b2afedf0b8ef51111",
+          "timestamp": "2026-12-13T08:17:07Z"
+        },
+        {
+          "id": "suspilne-novyny-43af51af8ac26ec7246ea17b",
+          "timestamp": "2026-12-13T07:53:05Z"
+        },
+        {
+          "id": "suspilne-novyny-59119c652d6e43e2d326d667",
+          "timestamp": "2026-12-13T09:09:00Z"
+        },
+        {
+          "id": "suspilne-novyny-8903a1fc284bbd35d81cc170",
+          "timestamp": "2026-12-13T09:45:12Z"
+        },
+        {
+          "id": "suspilne-novyny-8bad271f8fe3fbc432590f5d",
+          "timestamp": "2026-12-13T08:54:13Z"
+        },
+        {
+          "id": "suspilne-novyny-94d3697577c66df7e95158e2",
+          "timestamp": "2026-12-13T09:55:12Z"
+        },
+        {
+          "id": "suspilne-novyny-a02bb3cd7a1ea97e28c440fb",
+          "timestamp": "2026-12-13T04:30:00Z"
+        },
+        {
+          "id": "suspilne-novyny-bf79760fa4500014477e36b2",
+          "timestamp": "2026-12-13T09:55:44Z"
+        },
+        {
+          "id": "suspilne-novyny-c29c86a230dc4d07209a57de",
+          "timestamp": "2026-12-13T08:47:40Z"
+        },
+        {
+          "id": "suspilne-novyny-e2f9c73f1095aab1a14c2680",
+          "timestamp": "2026-12-13T07:34:00Z"
+        },
+        {
+          "id": "suspilne-novyny-eaef4db35365367bfe4a117a",
+          "timestamp": "2026-12-13T09:32:32Z"
+        },
+        {
+          "id": "unian-uk-040b5a060c55a7db9bcb92a2",
+          "timestamp": "2026-12-13T21:05:00Z"
+        },
+        {
+          "id": "unian-uk-06ab960dbd370430006530ba",
+          "timestamp": "2026-12-13T20:18:00Z"
+        },
+        {
+          "id": "unian-uk-0a88c742b2fb4b2409e15fe6",
+          "timestamp": "2026-12-13T02:44:00Z"
+        },
+        {
+          "id": "unian-uk-0d19778d8fcd29db209f2512",
+          "timestamp": "2026-12-13T00:59:00Z"
+        },
+        {
+          "id": "unian-uk-0f214cc843193d5e33064ee6",
+          "timestamp": "2026-12-13T19:56:00Z"
+        },
+        {
+          "id": "unian-uk-12f05ec9b87853424aa8f593",
+          "timestamp": "2026-12-13T20:53:00Z"
+        },
+        {
+          "id": "unian-uk-138f06a802c416ea1eecd56b",
+          "timestamp": "2026-12-12T23:58:00Z"
+        },
+        {
+          "id": "unian-uk-15c104eb59340eafaacb22b8",
+          "timestamp": "2026-12-13T09:02:00Z"
+        },
+        {
+          "id": "unian-uk-1b48ea974afc46dbf184d8b8",
+          "timestamp": "2026-12-13T06:55:00Z"
+        },
+        {
+          "id": "unian-uk-1d71ace6c2e9ea005299a4c0",
+          "timestamp": "2026-12-13T16:07:00Z"
+        },
+        {
+          "id": "unian-uk-1ffd04b089d862ea84e7081b",
+          "timestamp": "2026-12-13T07:24:00Z"
+        },
+        {
+          "id": "unian-uk-25a4d21b4d9c61ad6508efe6",
+          "timestamp": "2026-12-13T18:09:00Z"
+        },
+        {
+          "id": "unian-uk-2ba33d208c4679e120a2bd28",
+          "timestamp": "2026-12-13T03:14:00Z"
+        },
+        {
+          "id": "unian-uk-2ea04bded49b81f444d3e289",
+          "timestamp": "2026-12-13T19:11:00Z"
+        },
+        {
+          "id": "unian-uk-2f7f2204725415438841be63",
+          "timestamp": "2026-12-13T07:32:00Z"
+        },
+        {
+          "id": "unian-uk-36328783b0c45934a14c205a",
+          "timestamp": "2026-12-13T15:04:00Z"
+        },
+        {
+          "id": "unian-uk-36b1e54c501e7758c40a5414",
+          "timestamp": "2026-12-13T09:30:00Z"
+        },
+        {
+          "id": "unian-uk-39fefb25f8df4c6f6357d8a1",
+          "timestamp": "2026-12-13T08:00:00Z"
+        },
+        {
+          "id": "unian-uk-3fa07a795400339b98d1d972",
+          "timestamp": "2026-12-13T08:48:00Z"
+        },
+        {
+          "id": "unian-uk-4039edf3aec8afb490c90bc5",
+          "timestamp": "2026-12-13T09:38:00Z"
+        },
+        {
+          "id": "unian-uk-405e70dfc67545f64acf0ea5",
+          "timestamp": "2026-12-13T19:56:00Z"
+        },
+        {
+          "id": "unian-uk-420cf405893a4cb7e4468eff",
+          "timestamp": "2026-12-13T05:15:00Z"
+        },
+        {
+          "id": "unian-uk-44c7596d5de7ebbef55b98f8",
+          "timestamp": "2026-12-13T20:08:00Z"
+        },
+        {
+          "id": "unian-uk-48d9d6b3895265c7980188fd",
+          "timestamp": "2026-12-13T19:15:00Z"
+        },
+        {
+          "id": "unian-uk-4cee19065026c320b28b350c",
+          "timestamp": "2026-12-13T21:21:00Z"
+        },
+        {
+          "id": "unian-uk-4fc7959f37e53c5af049bbb8",
+          "timestamp": "2026-12-13T17:27:00Z"
+        },
+        {
+          "id": "unian-uk-50e4fb70b952ecc0ae53737e",
+          "timestamp": "2026-12-13T08:31:00Z"
+        },
+        {
+          "id": "unian-uk-57980f67fc02f27983985163",
+          "timestamp": "2026-12-13T07:50:00Z"
+        },
+        {
+          "id": "unian-uk-597dc53697713400a1c81a37",
+          "timestamp": "2026-12-13T16:44:00Z"
+        },
+        {
+          "id": "unian-uk-5c5d680e54abbdccb1f596e2",
+          "timestamp": "2026-12-13T14:59:00Z"
+        },
+        {
+          "id": "unian-uk-69f47e3c21410ba501552b80",
+          "timestamp": "2026-12-13T06:30:00Z"
+        },
+        {
+          "id": "unian-uk-6d8d4f4b560be2a33a078383",
+          "timestamp": "2026-12-13T20:00:27Z"
+        },
+        {
+          "id": "unian-uk-6f8fd29c1a1c5bae09c8d2e3",
+          "timestamp": "2026-12-13T08:15:00Z"
+        },
+        {
+          "id": "unian-uk-722704c8b14ae4eac5c7a3ca",
+          "timestamp": "2026-12-13T17:30:00Z"
+        },
+        {
+          "id": "unian-uk-74aedae8173079d0ae7845a4",
+          "timestamp": "2026-12-13T16:13:00Z"
+        },
+        {
+          "id": "unian-uk-74f27d1163b69da72e69d2ef",
+          "timestamp": "2026-12-13T08:26:00Z"
+        },
+        {
+          "id": "unian-uk-782bbbc5b9a66f387fac31a3",
+          "timestamp": "2026-12-13T08:15:00Z"
+        },
+        {
+          "id": "unian-uk-7f580565e26b1e56e1f0ab20",
+          "timestamp": "2026-12-13T04:00:00Z"
+        },
+        {
+          "id": "unian-uk-89668a05bd7bcf05cc768362",
+          "timestamp": "2026-12-13T21:31:00Z"
+        },
+        {
+          "id": "unian-uk-9d9e319405846b315c2131ef",
+          "timestamp": "2026-12-13T16:00:00Z"
+        },
+        {
+          "id": "unian-uk-9e8b0d0d246856dcd04f6ab6",
+          "timestamp": "2026-12-13T08:33:00Z"
+        },
+        {
+          "id": "unian-uk-9eee89f8fa9f2ed44ec8760a",
+          "timestamp": "2026-12-13T18:33:26Z"
+        },
+        {
+          "id": "unian-uk-9f97b24958f780d1d86e1274",
+          "timestamp": "2026-12-13T16:31:00Z"
+        },
+        {
+          "id": "unian-uk-9ff60989bbe7e246292b24ca",
+          "timestamp": "2026-12-13T03:55:00Z"
+        },
+        {
+          "id": "unian-uk-a32f6a34b73329bbec65c5dd",
+          "timestamp": "2026-12-13T05:12:00Z"
+        },
+        {
+          "id": "unian-uk-a3bdc864cdc4417f4fdf9606",
+          "timestamp": "2026-12-13T18:10:00Z"
+        },
+        {
+          "id": "unian-uk-a91865f750e9edf800cadf0c",
+          "timestamp": "2026-12-13T17:19:00Z"
+        },
+        {
+          "id": "unian-uk-a9cd2d4a8ba5a666825afe98",
+          "timestamp": "2026-12-13T15:18:00Z"
+        },
+        {
+          "id": "unian-uk-aaf8421dc90d223aae78d894",
+          "timestamp": "2026-12-12T23:23:00Z"
+        },
+        {
+          "id": "unian-uk-ac73c989fc00ad10a5ba4bf0",
+          "timestamp": "2026-12-13T15:33:00Z"
+        },
+        {
+          "id": "unian-uk-ac9fa7283039710f95829643",
+          "timestamp": "2026-12-13T16:04:00Z"
+        },
+        {
+          "id": "unian-uk-accf3a43a322bc2e0eceac90",
+          "timestamp": "2026-12-13T15:00:00Z"
+        },
+        {
+          "id": "unian-uk-af8e27ef8dbbe4459c364e04",
+          "timestamp": "2026-12-13T22:13:00Z"
+        },
+        {
+          "id": "unian-uk-b5c20b9e3e50e48941f6df0e",
+          "timestamp": "2026-12-13T07:28:00Z"
+        },
+        {
+          "id": "unian-uk-bce20ae52153cfc7e8883516",
+          "timestamp": "2026-12-13T07:59:00Z"
+        },
+        {
+          "id": "unian-uk-c245aec5b30b3f86c71bbcd3",
+          "timestamp": "2026-12-13T01:40:00Z"
+        },
+        {
+          "id": "unian-uk-ca47d615a0b9dff77a01cc3c",
+          "timestamp": "2026-12-13T16:05:00Z"
+        },
+        {
+          "id": "unian-uk-d1b62f7de818c5fdf31b9136",
+          "timestamp": "2026-12-13T00:31:00Z"
+        },
+        {
+          "id": "unian-uk-d80a942514e1db0e64909789",
+          "timestamp": "2026-12-13T09:14:00Z"
+        },
+        {
+          "id": "unian-uk-daf85f83aa0a15a01cac0bbf",
+          "timestamp": "2026-12-13T03:32:00Z"
+        },
+        {
+          "id": "unian-uk-eb04a897c5b90092ce6a4380",
+          "timestamp": "2026-12-13T21:12:00Z"
+        },
+        {
+          "id": "unian-uk-ec7febbc11f9b1cd72b4c1e0",
+          "timestamp": "2026-12-13T09:20:00Z"
+        },
+        {
+          "id": "unian-uk-f1dab2d871f53432d43538ad",
+          "timestamp": "2026-12-13T15:25:19Z"
+        },
+        {
+          "id": "unian-uk-f393a237983083a0b96d887b",
+          "timestamp": "2026-12-13T18:38:00Z"
+        },
+        {
+          "id": "unian-uk-f5393d353ae6154431b15e7a",
+          "timestamp": "2026-12-13T20:12:00Z"
+        },
+        {
+          "id": "unian-uk-f61e81da7c07939f4a79530f",
+          "timestamp": "2026-12-13T03:51:00Z"
+        },
+        {
+          "id": "unian-uk-f6325996549dac3ed9ae6a2d",
+          "timestamp": "2026-12-12T23:24:00Z"
+        },
+        {
+          "id": "unian-uk-f819655e5b391c3b5a9d4a7c",
+          "timestamp": "2026-12-13T00:26:00Z"
+        },
+        {
+          "id": "unian-uk-f9d9b80e09387ef12bfab6c5",
+          "timestamp": "2026-12-13T22:12:00Z"
+        },
+        {
+          "id": "unian-uk-fbcd1525847eea2bffae6e5c",
+          "timestamp": "2026-12-13T09:47:00Z"
+        }
+      ],
+      "perspective_id": "ua-media",
+      "synthesis": {
+        "body_item_ids": [
+          "unian-uk-57980f67fc02f27983985163",
+          "unian-uk-f819655e5b391c3b5a9d4a7c",
+          "unian-uk-1d71ace6c2e9ea005299a4c0",
+          "unian-uk-6d8d4f4b560be2a33a078383",
+          "unian-uk-a9cd2d4a8ba5a666825afe98"
+        ],
+        "model": "gpt-6-luna",
+        "prompt_version": "perspective-digest-v6",
+        "shortlist": [
+          "suspilne-novyny-1504bc78a03ca361571b0491",
+          "unian-uk-57980f67fc02f27983985163",
+          "suspilne-novyny-bf79760fa4500014477e36b2",
+          "unian-uk-f819655e5b391c3b5a9d4a7c",
+          "suspilne-novyny-a02bb3cd7a1ea97e28c440fb",
+          "unian-uk-1d71ace6c2e9ea005299a4c0",
+          "unian-uk-6d8d4f4b560be2a33a078383",
+          "unian-uk-a9cd2d4a8ba5a666825afe98"
+        ]
+      },
+      "timezone": "Europe/Copenhagen",
+      "window_end": "2026-12-13T23:00:00Z",
+      "window_start": "2026-12-12T23:00:00Z"
     }
   ]
 }
