@@ -1,7 +1,7 @@
 {
   "configured_count": 8,
   "enabled_count": 8,
-  "run_at": "2026-12-16T00:13:52Z",
+  "run_at": "2026-12-16T06:47:57Z",
   "schema_version": 1,
   "sources": {
     "dr-nyheder": {
@@ -41,7 +41,7 @@
     },
     "suspilne-novyny": {
       "discovered": 0,
-      "error_code": "robots_unavailable",
+      "error_code": "http_error",
       "extracted": 0,
       "skipped": 0,
       "status": "failed"
@@ -55,13 +55,13 @@
     },
     "unian-uk": {
       "discovered": 20,
-      "error_code": null,
-      "extracted": 20,
+      "error_code": "body_unavailable",
+      "extracted": 19,
       "skipped": 0,
-      "status": "ok"
+      "status": "partial"
     }
   },
   "status": "partial",
   "timezone": "Europe/Copenhagen",
-  "total_item_count": 3879
+  "total_item_count": 3930
 }
