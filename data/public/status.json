@@ -1,7 +1,7 @@
 {
   "configured_count": 8,
   "enabled_count": 8,
-  "run_at": "2026-12-23T16:03:27Z",
+  "run_at": "2026-12-23T23:21:42Z",
   "schema_version": 1,
   "sources": {
     "dr-nyheder": {
@@ -48,10 +48,10 @@
     },
     "tv2-nyheder": {
       "discovered": 50,
-      "error_code": "body_unavailable",
-      "extracted": 49,
+      "error_code": null,
+      "extracted": 50,
       "skipped": 0,
-      "status": "partial"
+      "status": "ok"
     },
     "unian-uk": {
       "discovered": 20,
@@ -63,5 +63,5 @@
   },
   "status": "partial",
   "timezone": "Europe/Copenhagen",
-  "total_item_count": 5527
+  "total_item_count": 5579
 }
