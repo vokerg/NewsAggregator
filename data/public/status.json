@@ -1,7 +1,7 @@
 {
   "configured_count": 8,
   "enabled_count": 8,
-  "run_at": "2026-12-26T18:23:51Z",
+  "run_at": "2026-12-27T02:38:30Z",
   "schema_version": 1,
   "sources": {
     "dr-nyheder": {
@@ -41,7 +41,7 @@
     },
     "suspilne-novyny": {
       "discovered": 0,
-      "error_code": "http_error",
+      "error_code": "robots_unavailable",
       "extracted": 0,
       "skipped": 0,
       "status": "failed"
@@ -63,5 +63,5 @@
   },
   "status": "partial",
   "timezone": "Europe/Copenhagen",
-  "total_item_count": 6054
+  "total_item_count": 6087
 }
