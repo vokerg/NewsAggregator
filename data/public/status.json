@@ -1,7 +1,7 @@
 {
   "configured_count": 8,
   "enabled_count": 8,
-  "run_at": "2026-12-27T02:38:30Z",
+  "run_at": "2026-12-27T11:04:32Z",
   "schema_version": 1,
   "sources": {
     "dr-nyheder": {
@@ -14,7 +14,7 @@
     "meduza-ru": {
       "discovered": 30,
       "error_code": "body_unavailable",
-      "extracted": 27,
+      "extracted": 26,
       "skipped": 0,
       "status": "partial"
     },
@@ -49,7 +49,7 @@
     "tv2-nyheder": {
       "discovered": 50,
       "error_code": "body_unavailable",
-      "extracted": 49,
+      "extracted": 48,
       "skipped": 0,
       "status": "partial"
     },
@@ -63,5 +63,5 @@
   },
   "status": "partial",
   "timezone": "Europe/Copenhagen",
-  "total_item_count": 6087
+  "total_item_count": 6134
 }
