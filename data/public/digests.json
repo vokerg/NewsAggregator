@@ -32628,6 +32628,928 @@
       "timezone": "Europe/Copenhagen",
       "window_end": "2026-12-27T23:00:00Z",
       "window_start": "2026-12-26T23:00:00Z"
+    },
+    {
+      "coverage_status": "idle",
+      "day": "2026-12-28",
+      "frozen_at": "2026-12-28T23:31:29Z",
+      "groups": [
+        {
+          "item_ids": [
+            "dr-nyheder-bc48374eb3fe4bd8e2525179"
+          ],
+          "label": "Building collapse",
+          "summary": "Rescue teams in Leverkusen, Germany, were continuing overnight searches after a four-storey apartment block collapsed. Two people were reported dead, four injured and at least ten missing. The cause had not been established."
+        },
+        {
+          "item_ids": [
+            "tv2-nyheder-0ab3c8cee5ef6f604868129e"
+          ],
+          "label": "Threats on train",
+          "summary": "A 25-year-old man has been remanded in custody for four weeks after alleged threats on a train between Skanderborg and Aarhus. He denies the charges. Prosecutors also requested a mental assessment, and police said the train was evacuated as a precaution, with no danger found to passengers."
+        },
+        {
+          "item_ids": [
+            "tv2-nyheder-1a98018f3798b5d1209c0730"
+          ],
+          "label": "Military inquiry",
+          "summary": "Denmark’s military prosecutor is investigating social-media images appearing to show Danish soldiers posing with a Rhodesian flag. The Defence Command said the images’ authenticity had not been established, but that such conduct, if confirmed, would be unacceptable; it noted the flag is used in far-right circles."
+        },
+        {
+          "item_ids": [
+            "dr-nyheder-63655b695112ece167148311"
+          ],
+          "label": "Bridge collision",
+          "summary": "A foreign container ship struck a support of the Dronning Margrethe II Bridge over Storstrømmen, causing superficial damage to both vessel and bridge, police said. The Russian captain was fined 10,000 kroner after police said he reported the collision more than 90 minutes later, beyond the required 30-minute deadline."
+        },
+        {
+          "item_ids": [
+            "dr-nyheder-e75dca9db6ce8ed9b1fde207"
+          ],
+          "label": "Japan executions",
+          "summary": "Japan executed two men, the justice minister said, including Satoshi Uematsu, who was sentenced to death for killing 19 people and injuring 26 at a care home for people with disabilities in 2016. The other man had been convicted of killing a woman during a robbery in 1992."
+        }
+      ],
+      "input_revision": "data-1c94dab2c0555dc6062d8296",
+      "inputs": [
+        {
+          "id": "dr-nyheder-20af1af24770c22d5d37b5b2",
+          "timestamp": "2026-12-28T17:31:41Z"
+        },
+        {
+          "id": "dr-nyheder-3b4501b601f316c9be62ba3b",
+          "timestamp": "2026-12-28T06:47:27Z"
+        },
+        {
+          "id": "dr-nyheder-5a07aed5e40f998ae494bca0",
+          "timestamp": "2026-12-28T16:40:41Z"
+        },
+        {
+          "id": "dr-nyheder-63655b695112ece167148311",
+          "timestamp": "2026-12-28T10:12:21Z"
+        },
+        {
+          "id": "dr-nyheder-65899bb970d1e75ae9b75d8c",
+          "timestamp": "2026-12-28T03:24:15Z"
+        },
+        {
+          "id": "dr-nyheder-70cc30d51b0a3fbcaf438e12",
+          "timestamp": "2026-12-28T12:23:10Z"
+        },
+        {
+          "id": "dr-nyheder-7f5059012649477029fab6d9",
+          "timestamp": "2026-12-28T17:33:54Z"
+        },
+        {
+          "id": "dr-nyheder-849b098c82975f275efe8760",
+          "timestamp": "2026-12-28T09:25:53Z"
+        },
+        {
+          "id": "dr-nyheder-8bba9bf565619426418345ae",
+          "timestamp": "2026-12-28T16:15:13Z"
+        },
+        {
+          "id": "dr-nyheder-a0504d3ad46ae1c9715ad3e3",
+          "timestamp": "2026-12-28T08:52:41Z"
+        },
+        {
+          "id": "dr-nyheder-a61606118a18e0b4bf43b0f5",
+          "timestamp": "2026-12-28T07:31:33Z"
+        },
+        {
+          "id": "dr-nyheder-aebef8c17058b3371fcef70a",
+          "timestamp": "2026-12-28T14:11:21Z"
+        },
+        {
+          "id": "dr-nyheder-b89bf8325e516f6035b4294e",
+          "timestamp": "2026-12-28T08:43:39Z"
+        },
+        {
+          "id": "dr-nyheder-bc48374eb3fe4bd8e2525179",
+          "timestamp": "2026-12-28T18:48:36Z"
+        },
+        {
+          "id": "dr-nyheder-bfb6eee4ffe40020b64e1305",
+          "timestamp": "2026-12-28T14:39:11Z"
+        },
+        {
+          "id": "dr-nyheder-c1a88ca4b958cd8c0691e2ea",
+          "timestamp": "2026-12-28T12:43:12Z"
+        },
+        {
+          "id": "dr-nyheder-e75dca9db6ce8ed9b1fde207",
+          "timestamp": "2026-12-28T05:28:18Z"
+        },
+        {
+          "id": "tv2-nyheder-0ab3c8cee5ef6f604868129e",
+          "timestamp": "2026-12-28T18:01:10Z"
+        },
+        {
+          "id": "tv2-nyheder-141af5af8fef2503107d1694",
+          "timestamp": "2026-12-28T05:02:23Z"
+        },
+        {
+          "id": "tv2-nyheder-1a98018f3798b5d1209c0730",
+          "timestamp": "2026-12-28T12:38:48Z"
+        },
+        {
+          "id": "tv2-nyheder-38c4f7ffc9ed105e8a6bc70a",
+          "timestamp": "2026-12-28T06:58:06Z"
+        },
+        {
+          "id": "tv2-nyheder-4f9044879e82d3f4b5554390",
+          "timestamp": "2026-12-28T17:06:27Z"
+        },
+        {
+          "id": "tv2-nyheder-5453169fc02d4d98e0688c46",
+          "timestamp": "2026-12-28T09:47:07Z"
+        },
+        {
+          "id": "tv2-nyheder-639163468cef09f26f9c73f1",
+          "timestamp": "2026-12-28T07:33:45Z"
+        }
+      ],
+      "perspective_id": "dk-media",
+      "synthesis": {
+        "body_item_ids": [
+          "dr-nyheder-bc48374eb3fe4bd8e2525179",
+          "dr-nyheder-a61606118a18e0b4bf43b0f5",
+          "tv2-nyheder-0ab3c8cee5ef6f604868129e",
+          "tv2-nyheder-1a98018f3798b5d1209c0730",
+          "dr-nyheder-7f5059012649477029fab6d9",
+          "dr-nyheder-20af1af24770c22d5d37b5b2",
+          "dr-nyheder-63655b695112ece167148311",
+          "dr-nyheder-e75dca9db6ce8ed9b1fde207"
+        ],
+        "model": "gpt-6-luna",
+        "prompt_version": "perspective-digest-v6",
+        "shortlist": [
+          "dr-nyheder-bc48374eb3fe4bd8e2525179",
+          "dr-nyheder-a61606118a18e0b4bf43b0f5",
+          "tv2-nyheder-0ab3c8cee5ef6f604868129e",
+          "tv2-nyheder-1a98018f3798b5d1209c0730",
+          "dr-nyheder-7f5059012649477029fab6d9",
+          "dr-nyheder-20af1af24770c22d5d37b5b2",
+          "dr-nyheder-63655b695112ece167148311",
+          "dr-nyheder-e75dca9db6ce8ed9b1fde207"
+        ]
+      },
+      "timezone": "Europe/Copenhagen",
+      "window_end": "2026-12-28T23:00:00Z",
+      "window_start": "2026-12-27T23:00:00Z"
+    },
+    {
+      "coverage_status": "idle",
+      "day": "2026-12-28",
+      "frozen_at": "2026-12-28T23:31:51Z",
+      "groups": [
+        {
+          "item_ids": [
+            "newsmaker-ro-0a6a86591739aaefb371c163"
+          ],
+          "label": "Public-sector cuts",
+          "summary": "Moldova’s government approved the first round of public-administration reductions, affecting more than 1,000 positions across 27 institutions. The government estimates at least 168 people will lose their jobs and says the changes could save 106 million lei annually. Further cuts and agency mergers are planned for 2027."
+        },
+        {
+          "item_ids": [
+            "newsmaker-ro-2ecb5737ef660731c07857da"
+          ],
+          "label": "Russian warning",
+          "summary": "Russia’s Foreign Intelligence Service said that, in a direct conflict with NATO, Russian strikes would target planned German radar installations in Romania and Poland. The warning and its claims about the radar project were reported by NewsMaker; the project is intended to support an early-warning system for missile attacks."
+        },
+        {
+          "item_ids": [
+            "newsmaker-ro-ff8ec9ba0f3ec32309040f4f"
+          ],
+          "label": "Health-sector pay",
+          "summary": "The government approved salary increases from January 2027 for more than 45,000 public health-sector workers. The plan includes raises of 15–23% for some staff with shorter service, and supplements of up to 100% of base pay for posts designated as priorities amid medical staff shortages."
+        },
+        {
+          "item_ids": [
+            "newsmaker-ro-a87f1ddb31e3b5c0f6953dc6"
+          ],
+          "label": "Farmers’ protest",
+          "summary": "Farmers protested outside the government over authorities’ refusal to extend licensing requirements for imports of Ukrainian grain and sunflower seeds into 2027. Agriculture Minister Eugeniu Osmochescu defended the decision, citing legal and financial risks; a farmers’ association leader argued that licensing had helped support domestic prices."
+        },
+        {
+          "item_ids": [
+            "newsmaker-ro-805dbddb0b4c01a150304548",
+            "newsmaker-ro-8028c4abf43eee520396619d"
+          ],
+          "label": "Court proceedings",
+          "summary": "The Supreme Court ruled that anticorruption prosecutor Vasile Plevan had failed external vetting, overturning the prosecutors’ council’s decision in his favor. Plevan disputed the ruling and said he would appeal to the European Court of Human Rights. Separately, former president Igor Dodon’s testimony in the “Kuliok” case was postponed until January 12, 2027, after he asked for more time to prepare; he also accused prosecutors of trying to delay the case, which the Anti-Corruption Prosecutor’s Office rejected as unfounded."
+        }
+      ],
+      "input_revision": "data-1c94dab2c0555dc6062d8296",
+      "inputs": [
+        {
+          "id": "newsmaker-ro-0a6a86591739aaefb371c163",
+          "timestamp": "2026-12-28T08:06:38Z"
+        },
+        {
+          "id": "newsmaker-ro-0d0dff9a45c6ae740daa4cde",
+          "timestamp": "2026-12-28T08:02:07Z"
+        },
+        {
+          "id": "newsmaker-ro-1e8bb33f6929e0bc4a0e2d9f",
+          "timestamp": "2026-12-28T15:01:51Z"
+        },
+        {
+          "id": "newsmaker-ro-2456b765cef2a07f648cb86a",
+          "timestamp": "2026-12-28T17:45:17Z"
+        },
+        {
+          "id": "newsmaker-ro-2ecb5737ef660731c07857da",
+          "timestamp": "2026-12-28T16:45:01Z"
+        },
+        {
+          "id": "newsmaker-ro-411107e1952a3aa0a9dee7fb",
+          "timestamp": "2026-12-28T12:07:18Z"
+        },
+        {
+          "id": "newsmaker-ro-4424be59a1c90840764aa53f",
+          "timestamp": "2026-12-28T15:09:05Z"
+        },
+        {
+          "id": "newsmaker-ro-4e4a1887a92901745dadc531",
+          "timestamp": "2026-12-28T14:23:50Z"
+        },
+        {
+          "id": "newsmaker-ro-5ce211655939007e639ea643",
+          "timestamp": "2026-12-28T14:59:08Z"
+        },
+        {
+          "id": "newsmaker-ro-747fa28c261eeed8ebcca943",
+          "timestamp": "2026-12-28T17:10:25Z"
+        },
+        {
+          "id": "newsmaker-ro-7ef77b3d3e0bb342441ba8e8",
+          "timestamp": "2026-12-28T08:41:37Z"
+        },
+        {
+          "id": "newsmaker-ro-8028c4abf43eee520396619d",
+          "timestamp": "2026-12-28T16:23:05Z"
+        },
+        {
+          "id": "newsmaker-ro-805dbddb0b4c01a150304548",
+          "timestamp": "2026-12-28T09:37:28Z"
+        },
+        {
+          "id": "newsmaker-ro-8df2a6d45e75c550f74025a0",
+          "timestamp": "2026-12-28T14:18:12Z"
+        },
+        {
+          "id": "newsmaker-ro-997f511beb0a92872679ab09",
+          "timestamp": "2026-12-28T11:29:32Z"
+        },
+        {
+          "id": "newsmaker-ro-a87f1ddb31e3b5c0f6953dc6",
+          "timestamp": "2026-12-28T10:45:55Z"
+        },
+        {
+          "id": "newsmaker-ro-af3888278e59006d0f6a6031",
+          "timestamp": "2026-12-28T10:21:22Z"
+        },
+        {
+          "id": "newsmaker-ro-c5c098c3d575e88e46954f19",
+          "timestamp": "2026-12-28T17:00:32Z"
+        },
+        {
+          "id": "newsmaker-ro-e62dc103ab1af7eb1e0917fa",
+          "timestamp": "2026-12-28T07:46:31Z"
+        },
+        {
+          "id": "newsmaker-ro-ff8ec9ba0f3ec32309040f4f",
+          "timestamp": "2026-12-28T09:30:43Z"
+        },
+        {
+          "id": "newsmaker-ru-0e75076d82b05fdfda7e9860",
+          "timestamp": "2026-12-28T12:04:40Z"
+        },
+        {
+          "id": "newsmaker-ru-12cde6e84a7d91c92d948812",
+          "timestamp": "2026-12-28T15:01:58Z"
+        },
+        {
+          "id": "newsmaker-ru-18225ddf4bce3e24f134a087",
+          "timestamp": "2026-12-28T15:39:18Z"
+        },
+        {
+          "id": "newsmaker-ru-1f2b23a282ee41b033a2fd0f",
+          "timestamp": "2026-12-28T10:55:12Z"
+        },
+        {
+          "id": "newsmaker-ru-431ea5ca910a81c81d374254",
+          "timestamp": "2026-12-28T18:00:32Z"
+        },
+        {
+          "id": "newsmaker-ru-4396351b79da2fcf2011ca7d",
+          "timestamp": "2026-12-28T09:59:58Z"
+        },
+        {
+          "id": "newsmaker-ru-634cd12b850df0f420b0d0bc",
+          "timestamp": "2026-12-28T09:37:08Z"
+        },
+        {
+          "id": "newsmaker-ru-766a1c1fcaec50ad8a3706b8",
+          "timestamp": "2026-12-28T13:17:41Z"
+        },
+        {
+          "id": "newsmaker-ru-7dfaa57f69fe81217898eaca",
+          "timestamp": "2026-12-28T13:08:52Z"
+        },
+        {
+          "id": "newsmaker-ru-8e224a283f64924af663efd6",
+          "timestamp": "2026-12-28T13:42:39Z"
+        },
+        {
+          "id": "newsmaker-ru-8f0edbf797ff22af38794637",
+          "timestamp": "2026-12-28T18:19:37Z"
+        },
+        {
+          "id": "newsmaker-ru-8f1bde1079d04890c41524f2",
+          "timestamp": "2026-12-28T10:28:22Z"
+        },
+        {
+          "id": "newsmaker-ru-9c3994eb783b52e101a9e9d9",
+          "timestamp": "2026-12-28T11:36:54Z"
+        },
+        {
+          "id": "newsmaker-ru-ace605d7cd48de0e4a8a557e",
+          "timestamp": "2026-12-28T14:02:26Z"
+        },
+        {
+          "id": "newsmaker-ru-b8be0a4ee0764f582c6e853e",
+          "timestamp": "2026-12-28T08:57:28Z"
+        },
+        {
+          "id": "newsmaker-ru-c7388b33ba219736c3416b92",
+          "timestamp": "2026-12-28T17:43:43Z"
+        },
+        {
+          "id": "newsmaker-ru-e282b3557e07d22652e0da2b",
+          "timestamp": "2026-12-28T11:30:38Z"
+        },
+        {
+          "id": "newsmaker-ru-e9dc2b91bdd1ad0f07570cd0",
+          "timestamp": "2026-12-28T16:54:59Z"
+        },
+        {
+          "id": "newsmaker-ru-eb4a48a03c1dbbe836239381",
+          "timestamp": "2026-12-28T10:02:14Z"
+        },
+        {
+          "id": "newsmaker-ru-ee10cf1271a6804c273b2eaa",
+          "timestamp": "2026-12-28T11:59:54Z"
+        }
+      ],
+      "perspective_id": "md-media",
+      "synthesis": {
+        "body_item_ids": [
+          "newsmaker-ro-0a6a86591739aaefb371c163",
+          "newsmaker-ro-a87f1ddb31e3b5c0f6953dc6",
+          "newsmaker-ro-8028c4abf43eee520396619d",
+          "newsmaker-ro-805dbddb0b4c01a150304548",
+          "newsmaker-ro-ff8ec9ba0f3ec32309040f4f",
+          "newsmaker-ro-5ce211655939007e639ea643",
+          "newsmaker-ro-c5c098c3d575e88e46954f19",
+          "newsmaker-ro-2ecb5737ef660731c07857da"
+        ],
+        "model": "gpt-6-luna",
+        "prompt_version": "perspective-digest-v6",
+        "shortlist": [
+          "newsmaker-ro-0a6a86591739aaefb371c163",
+          "newsmaker-ro-a87f1ddb31e3b5c0f6953dc6",
+          "newsmaker-ro-8028c4abf43eee520396619d",
+          "newsmaker-ro-805dbddb0b4c01a150304548",
+          "newsmaker-ro-ff8ec9ba0f3ec32309040f4f",
+          "newsmaker-ro-5ce211655939007e639ea643",
+          "newsmaker-ro-c5c098c3d575e88e46954f19",
+          "newsmaker-ro-2ecb5737ef660731c07857da"
+        ]
+      },
+      "timezone": "Europe/Copenhagen",
+      "window_end": "2026-12-28T23:00:00Z",
+      "window_start": "2026-12-27T23:00:00Z"
+    },
+    {
+      "coverage_status": "idle",
+      "day": "2026-12-28",
+      "frozen_at": "2026-12-28T23:32:15Z",
+      "groups": [
+        {
+          "item_ids": [
+            "meduza-ru-9945f972b8527f70acb89cc8",
+            "meduza-ru-ced1404504877b90c5bb4c65"
+          ],
+          "label": "US-Cuba rupture",
+          "summary": "Cuba announced it was severing diplomatic relations with the United States after President Donald Trump said US forces had struck a target in Havana. Cuban Foreign Minister Bruno Rodríguez denied that the two governments had been negotiating, contradicting US claims of contacts. Trump said the strike targeted a facility linked to offensive drones and missiles; Cuba’s president said one person was injured. Meduza says Trump’s broader aim may be to pressure Cuba’s government, though Washington has not officially confirmed that."
+        },
+        {
+          "item_ids": [
+            "meduza-ru-0962062d625dc3a968a43f34"
+          ],
+          "label": "Missile over Finland",
+          "summary": "Vladimir Putin told Finnish President Alexander Stubb that a Russian Kh-101 cruise missile entered Finnish airspace because of a technical malfunction, according to Meduza’s account of the call. Finland said Stubb demanded an explanation and Russian cooperation with its investigation, and stressed Moscow’s responsibility for the incident. Putin said Russia would investigate."
+        },
+        {
+          "item_ids": [
+            "meduza-ru-67113c353dc239ac40fdf11e"
+          ],
+          "label": "Drone attacks in Russia",
+          "summary": "Ukrainian drones struck areas in Smolensk, Rostov and Stavropol, according to Meduza’s daily war report. Local officials reported damage to buildings and more than ten people seeking medical care or being injured across Rostov and Stavropol. Smolensk’s governor said an industrial site was damaged but did not identify it; other outlets and Ukrainian monitoring channels said the target was an aircraft plant, a claim not confirmed by the governor."
+        },
+        {
+          "item_ids": [
+            "meduza-ru-06bce9f8f6f4fa1a2120f062"
+          ],
+          "label": "Dudinka service outage",
+          "summary": "Putin called the prolonged utility failure in the Arctic city of Dudinka a case of “obvious negligence.” Local authorities said that, as of December 28, heating had been restored to 91 of the city’s 126 apartment buildings. The outage began nearly a week earlier, and a state of emergency and criminal investigation were in place."
+        }
+      ],
+      "input_revision": "data-1c94dab2c0555dc6062d8296",
+      "inputs": [
+        {
+          "id": "meduza-ru-06bce9f8f6f4fa1a2120f062",
+          "timestamp": "2026-12-28T16:51:56Z"
+        },
+        {
+          "id": "meduza-ru-078b2547700e7df9bc51be76",
+          "timestamp": "2026-12-28T15:52:51Z"
+        },
+        {
+          "id": "meduza-ru-0962062d625dc3a968a43f34",
+          "timestamp": "2026-12-28T15:50:25Z"
+        },
+        {
+          "id": "meduza-ru-146ca5412dc7cb542a8a60aa",
+          "timestamp": "2026-12-28T05:00:30Z"
+        },
+        {
+          "id": "meduza-ru-1b0854e84d5772533d38b19f",
+          "timestamp": "2026-12-28T09:27:39Z"
+        },
+        {
+          "id": "meduza-ru-1f29523eb09158b994d94a6b",
+          "timestamp": "2026-12-28T06:03:16Z"
+        },
+        {
+          "id": "meduza-ru-3e49f81e8092effb34e8adbd",
+          "timestamp": "2026-12-28T18:08:32Z"
+        },
+        {
+          "id": "meduza-ru-43ac9bb17e41cbb3f5890e2d",
+          "timestamp": "2026-12-28T12:59:50Z"
+        },
+        {
+          "id": "meduza-ru-540d7c3778b51afd76a293c0",
+          "timestamp": "2026-12-28T09:56:08Z"
+        },
+        {
+          "id": "meduza-ru-5499eb3f4fa372922fbbd9d6",
+          "timestamp": "2026-12-28T08:42:37Z"
+        },
+        {
+          "id": "meduza-ru-66120bf16d635ed8a76397b2",
+          "timestamp": "2026-12-28T05:37:12Z"
+        },
+        {
+          "id": "meduza-ru-67113c353dc239ac40fdf11e",
+          "timestamp": "2026-12-28T12:17:53Z"
+        },
+        {
+          "id": "meduza-ru-6956b28b12115b88d602c549",
+          "timestamp": "2026-12-28T14:11:28Z"
+        },
+        {
+          "id": "meduza-ru-7eca6d7f8c46688f0856c8ae",
+          "timestamp": "2026-12-28T09:09:20Z"
+        },
+        {
+          "id": "meduza-ru-8137a1103f4734ba68e0e602",
+          "timestamp": "2026-12-28T05:29:25Z"
+        },
+        {
+          "id": "meduza-ru-9945f972b8527f70acb89cc8",
+          "timestamp": "2026-12-28T14:24:21Z"
+        },
+        {
+          "id": "meduza-ru-bfc0330a91e95347d7cf25dc",
+          "timestamp": "2026-12-28T19:25:16Z"
+        },
+        {
+          "id": "meduza-ru-c6eae59565d998cc1358582a",
+          "timestamp": "2026-12-28T07:14:28Z"
+        },
+        {
+          "id": "meduza-ru-c9c1032a35f643f07e027a4d",
+          "timestamp": "2026-12-28T07:23:56Z"
+        },
+        {
+          "id": "meduza-ru-ced1404504877b90c5bb4c65",
+          "timestamp": "2026-12-28T11:20:57Z"
+        },
+        {
+          "id": "meduza-ru-d8042aa24f86cd2f705c9d25",
+          "timestamp": "2026-12-28T15:04:07Z"
+        },
+        {
+          "id": "meduza-ru-e546c373d42fa33749a1e9d9",
+          "timestamp": "2026-12-28T11:46:02Z"
+        },
+        {
+          "id": "meduza-ru-e815de383a2235d5da474d9e",
+          "timestamp": "2026-12-28T10:23:25Z"
+        },
+        {
+          "id": "meduza-ru-e9f2427d14ce4463a968d08c",
+          "timestamp": "2026-12-28T13:11:36Z"
+        },
+        {
+          "id": "meduza-ru-efd1fd8765029e698d6382ea",
+          "timestamp": "2026-12-28T09:51:37Z"
+        }
+      ],
+      "perspective_id": "ru-independent-media",
+      "synthesis": {
+        "body_item_ids": [
+          "meduza-ru-ced1404504877b90c5bb4c65",
+          "meduza-ru-0962062d625dc3a968a43f34",
+          "meduza-ru-67113c353dc239ac40fdf11e",
+          "meduza-ru-06bce9f8f6f4fa1a2120f062",
+          "meduza-ru-9945f972b8527f70acb89cc8",
+          "meduza-ru-43ac9bb17e41cbb3f5890e2d",
+          "meduza-ru-bfc0330a91e95347d7cf25dc",
+          "meduza-ru-3e49f81e8092effb34e8adbd"
+        ],
+        "model": "gpt-6-luna",
+        "prompt_version": "perspective-digest-v6",
+        "shortlist": [
+          "meduza-ru-ced1404504877b90c5bb4c65",
+          "meduza-ru-0962062d625dc3a968a43f34",
+          "meduza-ru-67113c353dc239ac40fdf11e",
+          "meduza-ru-06bce9f8f6f4fa1a2120f062",
+          "meduza-ru-9945f972b8527f70acb89cc8",
+          "meduza-ru-43ac9bb17e41cbb3f5890e2d",
+          "meduza-ru-bfc0330a91e95347d7cf25dc",
+          "meduza-ru-3e49f81e8092effb34e8adbd"
+        ]
+      },
+      "timezone": "Europe/Copenhagen",
+      "window_end": "2026-12-28T23:00:00Z",
+      "window_start": "2026-12-27T23:00:00Z"
+    },
+    {
+      "day": "2026-12-28",
+      "perspective_id": "ru-state-media",
+      "timezone": "Europe/Copenhagen",
+      "window_start": "2026-12-27T23:00:00Z",
+      "window_end": "2026-12-28T23:00:00Z",
+      "frozen_at": "2026-12-28T23:33:19Z",
+      "input_revision": "data-1c94dab2c0555dc6062d8296",
+      "coverage_status": "idle",
+      "inputs": [
+        {
+          "id": "rossiya-24-0ba2330399f170213d4b32a3",
+          "timestamp": "2026-12-28T04:08:21Z"
+        },
+        {
+          "id": "rossiya-24-1f0ce6d660be9c5d30f3c25d",
+          "timestamp": "2026-12-28T13:04:26Z"
+        },
+        {
+          "id": "rossiya-24-27d6da50264872dcef19abef",
+          "timestamp": "2026-12-28T13:51:02Z"
+        },
+        {
+          "id": "rossiya-24-2cc911604664d288599fa57d",
+          "timestamp": "2026-12-28T02:11:25Z"
+        },
+        {
+          "id": "rossiya-24-37b094a447e18e0fcb224dce",
+          "timestamp": "2026-12-28T02:18:11Z"
+        },
+        {
+          "id": "rossiya-24-37df05dee79077642c10e6af",
+          "timestamp": "2026-12-28T11:02:14Z"
+        },
+        {
+          "id": "rossiya-24-3cd442e4245f592eb6229aac",
+          "timestamp": "2026-12-28T03:41:52Z"
+        },
+        {
+          "id": "rossiya-24-4ab8520c512c41b92b8167b4",
+          "timestamp": "2026-12-28T02:19:24Z"
+        },
+        {
+          "id": "rossiya-24-5ff75f63ba96731c41f424bd",
+          "timestamp": "2026-12-28T13:21:20Z"
+        },
+        {
+          "id": "rossiya-24-6e16a29bc2b5b9686b64f27a",
+          "timestamp": "2026-12-28T03:19:44Z"
+        },
+        {
+          "id": "rossiya-24-76694f8239e3aa2284646bcb",
+          "timestamp": "2026-12-28T04:03:26Z"
+        },
+        {
+          "id": "rossiya-24-77fda8a6f5b85ad06b12ef64",
+          "timestamp": "2026-12-28T05:28:02Z"
+        },
+        {
+          "id": "rossiya-24-848c4c760a60fc423772cb10",
+          "timestamp": "2026-12-28T03:17:29Z"
+        },
+        {
+          "id": "rossiya-24-8820cb706d5b99baaa85e711",
+          "timestamp": "2026-12-28T03:43:24Z"
+        },
+        {
+          "id": "rossiya-24-892e7b536c2fe03b2df87645",
+          "timestamp": "2026-12-28T02:12:31Z"
+        },
+        {
+          "id": "rossiya-24-8a374b4ad5b023cf7bb4401d",
+          "timestamp": "2026-12-28T03:19:38Z"
+        },
+        {
+          "id": "rossiya-24-8f7aa21894a49b4b198fc16f",
+          "timestamp": "2026-12-28T03:53:53Z"
+        },
+        {
+          "id": "rossiya-24-90f12e5b45823ab0132ea7a3",
+          "timestamp": "2026-12-28T03:52:23Z"
+        },
+        {
+          "id": "rossiya-24-9612b87001e38076ce7500f3",
+          "timestamp": "2026-12-28T13:27:30Z"
+        },
+        {
+          "id": "rossiya-24-a5e570906aa7245dca3c3942",
+          "timestamp": "2026-12-28T02:15:25Z"
+        },
+        {
+          "id": "rossiya-24-c399ea9bca8e858ab65ff139",
+          "timestamp": "2026-12-28T06:44:53Z"
+        },
+        {
+          "id": "rossiya-24-cb2ca7fe10b6349bbefce586",
+          "timestamp": "2026-12-28T04:12:16Z"
+        },
+        {
+          "id": "rossiya-24-cc63b85ace18954443ba1c22",
+          "timestamp": "2026-12-28T03:40:05Z"
+        },
+        {
+          "id": "rossiya-24-d3c7936ee580a3d48b880aea",
+          "timestamp": "2026-12-28T03:38:41Z"
+        },
+        {
+          "id": "rossiya-24-d42e1bbd2087516f02db6888",
+          "timestamp": "2026-12-28T05:32:00Z"
+        },
+        {
+          "id": "rossiya-24-d824b6b208f3cc101d0e2739",
+          "timestamp": "2026-12-28T06:46:16Z"
+        },
+        {
+          "id": "rossiya-24-e49346c24e9c7d5f8370e18a",
+          "timestamp": "2026-12-28T08:23:45Z"
+        },
+        {
+          "id": "rossiya-24-ec391434d173bfa4d30d08f5",
+          "timestamp": "2026-12-28T06:46:01Z"
+        }
+      ],
+      "groups": [
+        {
+          "label": "Publisher headlines",
+          "item_ids": [
+            "rossiya-24-27d6da50264872dcef19abef",
+            "rossiya-24-2cc911604664d288599fa57d",
+            "rossiya-24-1f0ce6d660be9c5d30f3c25d",
+            "rossiya-24-d824b6b208f3cc101d0e2739",
+            "rossiya-24-c399ea9bca8e858ab65ff139",
+            "rossiya-24-8a374b4ad5b023cf7bb4401d",
+            "rossiya-24-d42e1bbd2087516f02db6888",
+            "rossiya-24-5ff75f63ba96731c41f424bd"
+          ]
+        }
+      ]
+    },
+    {
+      "coverage_status": "idle",
+      "day": "2026-12-28",
+      "frozen_at": "2026-12-28T23:32:56Z",
+      "groups": [
+        {
+          "item_ids": [
+            "unian-uk-a84e2b3124b262a3454f032b",
+            "unian-uk-e2fab8ad8450066f304a3110"
+          ],
+          "label": "Expected Russian strike",
+          "summary": "President Volodymyr Zelensky said Ukrainian intelligence reports that Russia may be preparing an attack involving about 70 missiles, potentially targeting energy, water-supply and transport infrastructure. An energy expert separately warned that a large strike could cause widespread outages over the New Year, with regional impacts depending in part on local generation capacity. These are reported assessments, not confirmation that an attack will occur."
+        },
+        {
+          "item_ids": [
+            "unian-uk-eb1b125d0aaaf4c4083bdd0d"
+          ],
+          "label": "Air-defence supplies delayed",
+          "summary": "Zelensky said a previously agreed large shipment of air-defence interceptor missiles, particularly for NASAMS systems, had not yet arrived. He said Ukraine was informing the United States and European partners about Russia’s reported preparations for another strike."
+        }
+      ],
+      "input_revision": "data-1c94dab2c0555dc6062d8296",
+      "inputs": [
+        {
+          "id": "unian-uk-0d581e3b08cc496406e5fce1",
+          "timestamp": "2026-12-28T12:00:00Z"
+        },
+        {
+          "id": "unian-uk-0ffdd1b7525c48adbddde143",
+          "timestamp": "2026-12-28T12:27:35Z"
+        },
+        {
+          "id": "unian-uk-1350efb9fe9caaa2744beb4f",
+          "timestamp": "2026-12-28T19:26:11Z"
+        },
+        {
+          "id": "unian-uk-160138e3d54c29fcc4557bda",
+          "timestamp": "2026-12-28T12:47:00Z"
+        },
+        {
+          "id": "unian-uk-18fc520a0ff7c59f35053502",
+          "timestamp": "2026-12-28T11:35:00Z"
+        },
+        {
+          "id": "unian-uk-1d8b72b9425ce3b9c72105ff",
+          "timestamp": "2026-12-28T17:11:00Z"
+        },
+        {
+          "id": "unian-uk-1e8bca3fe762e33cb809dee8",
+          "timestamp": "2026-12-28T12:24:00Z"
+        },
+        {
+          "id": "unian-uk-28acd838a326ee432c11e640",
+          "timestamp": "2026-12-28T18:29:00Z"
+        },
+        {
+          "id": "unian-uk-3698687aa040d8bc887d011b",
+          "timestamp": "2026-12-28T18:15:00Z"
+        },
+        {
+          "id": "unian-uk-407f6b4addf4f1b029dbd4a9",
+          "timestamp": "2026-12-28T11:41:00Z"
+        },
+        {
+          "id": "unian-uk-4249bccd846580627b252914",
+          "timestamp": "2026-12-28T11:54:05Z"
+        },
+        {
+          "id": "unian-uk-57a94526d0ee55d425a8ac62",
+          "timestamp": "2026-12-28T12:47:01Z"
+        },
+        {
+          "id": "unian-uk-5eec6e05813469c46575aa91",
+          "timestamp": "2026-12-28T12:16:56Z"
+        },
+        {
+          "id": "unian-uk-5f38c62738937493ffdac9e5",
+          "timestamp": "2026-12-28T17:58:28Z"
+        },
+        {
+          "id": "unian-uk-64249b25240282380b6300a1",
+          "timestamp": "2026-12-28T17:17:42Z"
+        },
+        {
+          "id": "unian-uk-6a26dac0232ee541b6f0a440",
+          "timestamp": "2026-12-28T17:25:00Z"
+        },
+        {
+          "id": "unian-uk-7c3e249149fb7abf23c66813",
+          "timestamp": "2026-12-28T17:30:00Z"
+        },
+        {
+          "id": "unian-uk-7d370694e5082e5675aea463",
+          "timestamp": "2026-12-28T11:32:00Z"
+        },
+        {
+          "id": "unian-uk-84f4336657a2bfecf6bd53eb",
+          "timestamp": "2026-12-28T18:33:00Z"
+        },
+        {
+          "id": "unian-uk-87c5f78321a9dadccc4aeb32",
+          "timestamp": "2026-12-28T18:01:00Z"
+        },
+        {
+          "id": "unian-uk-9cf6dbcc4f07dd16f1537e3a",
+          "timestamp": "2026-12-28T12:32:00Z"
+        },
+        {
+          "id": "unian-uk-9eb86308b58f5402066d7fdb",
+          "timestamp": "2026-12-28T12:29:00Z"
+        },
+        {
+          "id": "unian-uk-a04c45d7aade2d8ac8ec2c4a",
+          "timestamp": "2026-12-28T17:07:00Z"
+        },
+        {
+          "id": "unian-uk-a29afea8eabaf92669f14161",
+          "timestamp": "2026-12-28T11:30:00Z"
+        },
+        {
+          "id": "unian-uk-a3da52f6a79289cf0100f6b1",
+          "timestamp": "2026-12-28T19:17:00Z"
+        },
+        {
+          "id": "unian-uk-a7cefc4c203d16a3568c60fa",
+          "timestamp": "2026-12-28T17:20:00Z"
+        },
+        {
+          "id": "unian-uk-a84e2b3124b262a3454f032b",
+          "timestamp": "2026-12-28T12:36:00Z"
+        },
+        {
+          "id": "unian-uk-afef5e84fc31cb804d3794b1",
+          "timestamp": "2026-12-28T17:38:00Z"
+        },
+        {
+          "id": "unian-uk-bdbc4c1549a77740f96e8b53",
+          "timestamp": "2026-12-28T18:57:00Z"
+        },
+        {
+          "id": "unian-uk-ce95eec0637111d37392efcc",
+          "timestamp": "2026-12-28T12:34:00Z"
+        },
+        {
+          "id": "unian-uk-d1414c718a1b21102c3d8ecf",
+          "timestamp": "2026-12-28T17:55:21Z"
+        },
+        {
+          "id": "unian-uk-d24606636d4d3ee32e8f9aac",
+          "timestamp": "2026-12-28T17:00:00Z"
+        },
+        {
+          "id": "unian-uk-d3c00d62fb71a4810112bad7",
+          "timestamp": "2026-12-28T12:44:00Z"
+        },
+        {
+          "id": "unian-uk-deb0a25728fec783ab5db6f4",
+          "timestamp": "2026-12-28T12:13:49Z"
+        },
+        {
+          "id": "unian-uk-e2fab8ad8450066f304a3110",
+          "timestamp": "2026-12-28T17:28:00Z"
+        },
+        {
+          "id": "unian-uk-eb1b125d0aaaf4c4083bdd0d",
+          "timestamp": "2026-12-28T18:52:00Z"
+        },
+        {
+          "id": "unian-uk-efa84676d408212b5680d49a",
+          "timestamp": "2026-12-28T11:31:00Z"
+        },
+        {
+          "id": "unian-uk-f8f659bfa13e1e4cbea99757",
+          "timestamp": "2026-12-28T12:13:38Z"
+        },
+        {
+          "id": "unian-uk-f9aee88a8b868a24c3851141",
+          "timestamp": "2026-12-28T17:20:29Z"
+        },
+        {
+          "id": "unian-uk-fa2372847fbb7937694bc471",
+          "timestamp": "2026-12-28T11:54:00Z"
+        }
+      ],
+      "perspective_id": "ua-media",
+      "synthesis": {
+        "body_item_ids": [
+          "unian-uk-a84e2b3124b262a3454f032b",
+          "unian-uk-eb1b125d0aaaf4c4083bdd0d",
+          "unian-uk-e2fab8ad8450066f304a3110",
+          "unian-uk-3698687aa040d8bc887d011b",
+          "unian-uk-a3da52f6a79289cf0100f6b1",
+          "unian-uk-9eb86308b58f5402066d7fdb",
+          "unian-uk-ce95eec0637111d37392efcc",
+          "unian-uk-a04c45d7aade2d8ac8ec2c4a"
+        ],
+        "model": "gpt-6-luna",
+        "prompt_version": "perspective-digest-v6",
+        "shortlist": [
+          "unian-uk-a84e2b3124b262a3454f032b",
+          "unian-uk-eb1b125d0aaaf4c4083bdd0d",
+          "unian-uk-e2fab8ad8450066f304a3110",
+          "unian-uk-3698687aa040d8bc887d011b",
+          "unian-uk-a3da52f6a79289cf0100f6b1",
+          "unian-uk-9eb86308b58f5402066d7fdb",
+          "unian-uk-ce95eec0637111d37392efcc",
+          "unian-uk-a04c45d7aade2d8ac8ec2c4a"
+        ]
+      },
+      "timezone": "Europe/Copenhagen",
+      "window_end": "2026-12-28T23:00:00Z",
+      "window_start": "2026-12-27T23:00:00Z"
     }
   ]
 }
