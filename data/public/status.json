@@ -1,7 +1,7 @@
 {
   "configured_count": 8,
   "enabled_count": 8,
-  "run_at": "2026-12-28T19:29:51Z",
+  "run_at": "2026-12-29T02:01:24Z",
   "schema_version": 1,
   "sources": {
     "dr-nyheder": {
@@ -63,5 +63,5 @@
   },
   "status": "partial",
   "timezone": "Europe/Copenhagen",
-  "total_item_count": 6374
+  "total_item_count": 6421
 }
